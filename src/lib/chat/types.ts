@@ -17,6 +17,7 @@ export interface ChatMessage {
   content: string;
   timestamp: number;
   sources?: ChatSource[];
+  responseCacheId?: string;
   usage?: {
     modelUsed: string;
     promptTokens: number;

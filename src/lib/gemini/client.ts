@@ -115,7 +115,11 @@ export async function generateEmbedding(
   options?: ProviderOptions
 ): Promise<number[]> {
   if (Buffer.byteLength(text, "utf8") > 100000) throw new OperationError("The embedding input is too large.", 413);
-  return executeProvider(EMBEDDING_MODEL, "embedding", options, async (mode, signal) => {
+  return executeProvider(
+    EMBEDDING_MODEL,
+    options?.requestType ?? "embedding",
+    options,
+    async (mode, signal) => {
     if (mode === "mock") return { value: getMockEmbedding(text) };
     const response = await getClient().models.embedContent({
       model: EMBEDDING_MODEL,
@@ -127,7 +131,8 @@ export async function generateEmbedding(
       throw new Error("Invalid embedding");
     }
     return { value: values, promptTokens: Math.ceil(text.length / 4), completionTokens: 0, tokenSource: "estimated" };
-  });
+    }
+  );
 }
 
 export async function extractImageText(

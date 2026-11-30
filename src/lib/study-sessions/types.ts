@@ -8,6 +8,7 @@ export type StudySessionMessage = {
   content: string;
   createdAt: string;
   sources?: ChatSource[];
+  responseCacheId?: string;
 };
 
 export type StudySessionRecord = {
