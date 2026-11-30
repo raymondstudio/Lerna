@@ -13,6 +13,7 @@ import {
   Copy, 
   Check, 
   ThumbsUp,
+  ThumbsDown,
   Clipboard, 
   ClipboardCheck,
   FileText
@@ -94,12 +95,20 @@ export function ChatMessage({
 }) {
   const [copied, setCopied] = useState(false);
   const [liked, setLiked] = useState(false);
+  const [feedback, setFeedback] = useState<-1 | 1 | null>(null);
+  const [feedbackSaving, setFeedbackSaving] = useState(false);
+  const [feedbackError, setFeedbackError] = useState<string | null>(null);
+  const responseCacheId = typeof message?.responseCacheId === "string" &&
+    /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(message.responseCacheId)
+    ? message.responseCacheId
+    : undefined;
   const safeMessage = {
     id: typeof message?.id === "string" ? message.id : "unknown-message",
     role: message?.role === "assistant" ? "assistant" : "user",
     content: safeMessageContent(message?.content),
     timestamp: safeTimestamp(message?.timestamp),
     sources: Array.isArray(message?.sources) ? message.sources : [],
+    ...(responseCacheId ? { responseCacheId } : {}),
   } satisfies MsgType;
 
   const isUser = safeMessage.role === "user";
@@ -111,6 +120,25 @@ export function ChatMessage({
       setTimeout(() => setCopied(false), 2000);
     } catch (err) {
       console.error("Failed to copy message:", err);
+    }
+  };
+
+  const submitCacheFeedback = async (rating: -1 | 1) => {
+    if (!safeMessage.responseCacheId || feedbackSaving) return;
+    setFeedbackSaving(true);
+    setFeedbackError(null);
+    try {
+      const response = await fetch("/api/response-cache/feedback", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ cacheId: safeMessage.responseCacheId, rating }),
+      });
+      if (!response.ok) throw new Error("Feedback could not be saved.");
+      setFeedback(rating);
+    } catch {
+      setFeedbackError("Feedback could not be saved. Try again.");
+    } finally {
+      setFeedbackSaving(false);
     }
   };
 
@@ -260,16 +288,48 @@ export function ChatMessage({
             <RotateCw className="h-3.5 w-3.5" />
           </button>
         )}
-        <button
-          type="button"
-          onClick={() => setLiked(!liked)}
-          title={liked ? "Helpful" : "Good response"}
-          className={`flex h-7 w-7 items-center justify-center rounded-lg transition-colors ${
-            liked ? "text-cyan-400 bg-cyan-500/10" : "text-slate-400 hover:bg-white/5 hover:text-white"
-          }`}
-        >
-          <ThumbsUp className="h-3.5 w-3.5" />
-        </button>
+        {safeMessage.responseCacheId ? (
+          <>
+            <button
+              type="button"
+              onClick={() => void submitCacheFeedback(1)}
+              disabled={feedbackSaving}
+              aria-label="Mark cached answer helpful"
+              aria-pressed={feedback === 1}
+              title="Helpful"
+              className={`flex h-7 w-7 items-center justify-center rounded-lg transition-colors disabled:opacity-50 ${
+                feedback === 1 ? "text-cyan-400 bg-cyan-500/10" : "text-slate-400 hover:bg-white/5 hover:text-white"
+              }`}
+            >
+              <ThumbsUp className="h-3.5 w-3.5" />
+            </button>
+            <button
+              type="button"
+              onClick={() => void submitCacheFeedback(-1)}
+              disabled={feedbackSaving}
+              aria-label="Mark cached answer not helpful"
+              aria-pressed={feedback === -1}
+              title="Not helpful"
+              className={`flex h-7 w-7 items-center justify-center rounded-lg transition-colors disabled:opacity-50 ${
+                feedback === -1 ? "text-rose-400 bg-rose-500/10" : "text-slate-400 hover:bg-white/5 hover:text-white"
+              }`}
+            >
+              <ThumbsDown className="h-3.5 w-3.5" />
+            </button>
+            {feedbackError && <span role="status" className="text-xs text-rose-400">{feedbackError}</span>}
+          </>
+        ) : (
+          <button
+            type="button"
+            onClick={() => setLiked(!liked)}
+            title={liked ? "Helpful" : "Good response"}
+            className={`flex h-7 w-7 items-center justify-center rounded-lg transition-colors ${
+              liked ? "text-cyan-400 bg-cyan-500/10" : "text-slate-400 hover:bg-white/5 hover:text-white"
+            }`}
+          >
+            <ThumbsUp className="h-3.5 w-3.5" />
+          </button>
+        )}
       </div>
     </motion.div>
   );

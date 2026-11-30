@@ -48,4 +48,18 @@ describe("reserved provider boundary with synthetic SDK (zero network calls)", (
     expect(fake.reserve).toHaveBeenCalledWith("gemini-embedding-001", "embedding", "live", "fixture-owner", "fixture-stable-id");
     expect(fake.embed).toHaveBeenCalledWith(expect.objectContaining({ model: "gemini-embedding-001", config: expect.objectContaining({ outputDimensionality: 768 }) }));
   });
+  it("accounts cache embeddings as their own provider request type", async () => {
+    fake.embed.mockResolvedValue({ embeddings: [{ values: Array(768).fill(0.1) }] });
+    await generateEmbedding("Fixture cache question", "RETRIEVAL_QUERY", {
+      userId: "fixture-owner",
+      requestType: "response_cache_embedding",
+    });
+    expect(fake.reserve).toHaveBeenCalledWith(
+      "gemini-embedding-001",
+      "response_cache_embedding",
+      "live",
+      "fixture-owner",
+      undefined
+    );
+  });
 });

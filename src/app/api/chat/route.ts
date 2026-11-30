@@ -325,12 +325,18 @@ export async function POST(req: Request) {
       assistantMessageLength: aiMessage.content.length,
     });
 
+    const mappedSession = mapStudySessionRow(latestSession);
+    const lastAssistantMessage = [...mappedSession.messages].reverse().find((message) => message.role === "assistant");
+    if (lastAssistantMessage && aiMessage.responseCacheId) {
+      lastAssistantMessage.responseCacheId = aiMessage.responseCacheId;
+    }
+
     return NextResponse.json({
       success: true,
       requestId,
       data: {
         message: aiMessage,
-        session: mapStudySessionRow(latestSession),
+        session: mappedSession,
       },
     });
   } catch (error) {
