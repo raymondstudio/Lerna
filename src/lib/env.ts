@@ -26,6 +26,7 @@ const envSchema = z.object({
   // Semantic response cache
   RESPONSE_CACHE_ENABLED: z.string().optional(),
   RESPONSE_CACHE_SIMILARITY_THRESHOLD: z.string().optional(),
+  RESPONSE_CACHE_CANDIDATE_THRESHOLD: z.string().optional(),
   RESPONSE_CACHE_TTL_DAYS: z.string().optional(),
 });
 
@@ -54,5 +55,6 @@ export const env = envSchema.parse({
   RESEND_WEBHOOK_SECRET: process.env.RESEND_WEBHOOK_SECRET,
   RESPONSE_CACHE_ENABLED: process.env.RESPONSE_CACHE_ENABLED,
   RESPONSE_CACHE_SIMILARITY_THRESHOLD: process.env.RESPONSE_CACHE_SIMILARITY_THRESHOLD,
+  RESPONSE_CACHE_CANDIDATE_THRESHOLD: process.env.RESPONSE_CACHE_CANDIDATE_THRESHOLD,
   RESPONSE_CACHE_TTL_DAYS: process.env.RESPONSE_CACHE_TTL_DAYS,
 });

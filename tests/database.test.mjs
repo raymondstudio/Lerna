@@ -40,7 +40,16 @@ before(async () => {
       await sql("update public.user_roles set role='owner' where user_id=$1", [OWNER]);
       await sql("update public.user_roles set role='admin' where user_id=$1", [ADMIN]);
     }
-    try { await db.exec(await readFile(path.join(root, 'supabase/migrations', file), 'utf8')); }
+    let sqlContent = await readFile(path.join(root, 'supabase/migrations', file), 'utf8');
+    if (sqlContent.includes('vector') && !sqlContent.includes('vector_cosine_ops_stub')) {
+      sqlContent = sqlContent
+        .replace(/CREATE EXTENSION IF NOT EXISTS vector;/gi, '-- PGlite synthetic vector stub')
+        .replace(/\bVECTOR(?:\(\d+\))?/gi, 'TEXT')
+        .replace(/CREATE INDEX IF NOT EXISTS ai_response_cache_embedding_idx[\s\S]*?WITH \(lists = \d+\);/gi, 'CREATE INDEX IF NOT EXISTS ai_response_cache_embedding_idx ON ai_response_cache (question_hash);')
+        .replace(/ORDER BY (?:[a-z_][a-z0-9_]*\.)?embedding\s*<=>[^\n;]+/gi, 'ORDER BY created_at DESC')
+        .replace(/(?:[a-z_][a-z0-9_]*\.)?embedding\s*<=>[^)\n]+/gi, '0.0');
+    }
+    try { await db.exec(sqlContent); }
     catch (error) { throw new Error(`Actual migration failed: ${file}: ${error.message} (SQLSTATE ${error.code}; position ${error.position ?? 'unknown'})`); }
     if (file === '20261017120000_stabilization_activity.sql') await sql("insert into private.activity_runtime(singleton,environment,release_id) values(true,'local','synthetic-database-tests')");
   }
@@ -72,6 +81,58 @@ test('hard deletion removes account identifiers from activity deduplication and 
 test('actual migration chain compiles against synthetic Auth/Storage provider schemas', async () => {
   const { rows } = await adminSql("select count(*)::int n from pg_proc where proname in ('save_session_notes','reserve_operation','authorize_recovery_intent','save_practice_quiz')");
   assert.equal(rows[0].n, 4);
+});
+test('response cache inserts are concurrency-safe and leave new answers unverified', async () => {
+  const hash = 'f'.repeat(64);
+  const args = [hash, 'What is a synthetic concept?', 'synthetic-embedding', 'Synthetic answer', 'fixture-model', 'cache-concurrency-test', null, 'concept_explanation', 'computer_science', 'synthetic-topic'];
+  await role('postgres');
+  const insert = "select public.store_response_cache_answer($1,$2,$3,$4,$5,$6,$7,$8,$9,$10) id";
+  const results = await Promise.all([sql(insert, args), sql(insert, args)]);
+  assert.equal(results[0].rows[0].id, results[1].rows[0].id);
+  const { rows } = await adminSql('select status, answer_version from public.ai_response_cache where question_hash=$1 and request_type=$2', [hash, 'cache-concurrency-test']);
+  assert.deepEqual(rows[0], { status: 'pending_verification', answer_version: 1 });
+  assert.equal((await adminSql('select count(*)::int n from public.ai_response_cache where question_hash=$1 and request_type=$2', [hash, 'cache-concurrency-test'])).rows[0].n, 1);
+});
+test('response cache serving, question statistics, versioning and answer feedback are atomic', async () => {
+  const hash = 'e'.repeat(64);
+  const args = [hash, 'What is another synthetic concept?', 'synthetic-embedding', 'Original synthetic answer', 'fixture-model', 'cache-rpc-test', null, 'concept_explanation', 'computer_science', 'synthetic-topic'];
+  const cacheId = (await adminSql('select public.store_response_cache_answer($1,$2,$3,$4,$5,$6,$7,$8,$9,$10) id', args)).rows[0].id;
+  await adminSql("update public.ai_response_cache set status='verified' where id=$1", [cacheId]);
+  await adminSql(`insert into public.ai_response_cache_variants
+    (question_hash,request_type,question_text,embedding,canonical_question_id,intent_category,subject,topic)
+    values($1,'cache-rpc-test','Explain the other synthetic concept','synthetic-embedding',$2,'concept_explanation','computer_science','synthetic-topic')`, [hash, cacheId]);
+  assert.equal((await adminSql("select public.record_response_cache_question_ask($1,'cache-rpc-test',false) ok", [hash])).rows[0].ok, true);
+  const match = await adminSql("select id,similarity from public.find_cached_response('synthetic-embedding',0.92,'cache-rpc-test','concept_explanation','computer_science','synthetic-topic')");
+  assert.equal(match.rows[0].id, cacheId);
+  assert.equal((await adminSql("select public.record_response_cache_hit($1,$2,'cache-rpc-test',0.97,'semantic') ok", [cacheId, hash])).rows[0].ok, true);
+  assert.equal((await adminSql('select asked_count,hit_count,semantic_hit_count,ai_generations_avoided from public.ai_response_cache where id=$1', [cacheId])).rows[0].ai_generations_avoided, 1);
+  assert.equal((await adminSql("select public.update_response_cache_answer($1,'verified','Corrected synthetic answer',null,true,false) id", [cacheId])).rows[0].id, cacheId);
+  assert.equal((await adminSql('select answer_version from public.ai_response_cache where id=$1', [cacheId])).rows[0].answer_version, 2);
+  assert.equal((await adminSql('select count(*)::int n from public.ai_response_cache_versions where cache_id=$1', [cacheId])).rows[0].n, 1);
+  assert.equal((await adminSql('select public.record_response_cache_feedback($1,$2,1::smallint) ok', [cacheId, A])).rows[0].ok, true);
+  assert.equal((await adminSql('select public.record_response_cache_feedback($1,$2,-1::smallint) ok', [cacheId, B])).rows[0].ok, true);
+  const counts = (await adminSql('select positive_feedback_count,negative_feedback_count from public.ai_response_cache where id=$1', [cacheId])).rows[0];
+  assert.deepEqual(counts, { positive_feedback_count: 1, negative_feedback_count: 1 });
+  const analytics = (await adminSql('select public.get_response_cache_analytics() data')).rows[0].data;
+  assert.ok(analytics.totalCanonicalQuestions >= 1);
+  assert.ok(analytics.totalQuestionVariants >= 1);
+  assert.ok(analytics.semanticHits >= 1);
+  assert.ok(Array.isArray(analytics.answerReviewQueue));
+  assert.ok(Array.isArray(analytics.topQuestionVariants));
+});
+test('response cache serving rejects expired and disabled answers and private table reads', async () => {
+  const expiredHash = 'd'.repeat(64), disabledHash = 'c'.repeat(64);
+  const expiredArgs = [expiredHash, 'Expired synthetic question?', 'synthetic-embedding', 'Expired answer', 'fixture-model', 'expired-cache-test', '2000-01-01T00:00:00Z', 'concept_explanation', null, null];
+  const disabledArgs = [disabledHash, 'Disabled synthetic question?', 'synthetic-embedding', 'Disabled answer', 'fixture-model', 'disabled-cache-test', null, 'concept_explanation', null, null];
+  const expiredId = (await adminSql('select public.store_response_cache_answer($1,$2,$3,$4,$5,$6,$7,$8,$9,$10) id', expiredArgs)).rows[0].id;
+  const disabledId = (await adminSql('select public.store_response_cache_answer($1,$2,$3,$4,$5,$6,$7,$8,$9,$10) id', disabledArgs)).rows[0].id;
+  await adminSql("update public.ai_response_cache set status='verified' where id=$1", [expiredId]);
+  await adminSql("update public.ai_response_cache set status='disabled' where id=$1", [disabledId]);
+  assert.equal((await adminSql("select count(*)::int n from public.find_cached_response('synthetic-embedding',0.92,'expired-cache-test','concept_explanation',null,null)")).rows[0].n, 0);
+  assert.equal((await adminSql("select count(*)::int n from public.find_cached_response('synthetic-embedding',0.92,'disabled-cache-test','concept_explanation',null,null)")).rows[0].n, 0);
+  await role('authenticated', A);
+  await rejectsSql('select * from public.ai_response_cache_variants');
+  await rejectsSql('select * from public.ai_response_cache_feedback');
 });
 test('ordinary A/B session reads have a positive control and no cross-owner visibility', async () => {
   await role('authenticated', A); assert.equal((await sql('select id from public.study_sessions where id=$1', [SA])).rows.length, 1);
