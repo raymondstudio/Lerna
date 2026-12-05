@@ -2,6 +2,7 @@
 import { uploadCourseMaterial } from "@/lib/uploads/course-upload";
 
 import React, { useState, useEffect, useCallback, use } from 'react';
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import {
   BookOpen,
@@ -50,6 +51,12 @@ type Quiz = {
   total_questions: number;
 };
 
+type CourseStudyGuide = {
+  id: string;
+  title: string;
+  created_at: string;
+};
+
 interface PageProps {
   params: Promise<{ id: string }>;
 }
@@ -68,6 +75,8 @@ function CourseDetailsContent({ courseId }: { courseId: string }) {
   const [materials, setMaterials] = useState<Material[]>([]);
   const [sessions, setSessions] = useState<StudySession[]>([]);
   const [quizzes, setQuizzes] = useState<Quiz[]>([]);
+  const [studyGuides, setStudyGuides] = useState<CourseStudyGuide[]>([]);
+  const [studyGuidesError, setStudyGuidesError] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
 
   // Modal / UI states
@@ -96,6 +105,24 @@ function CourseDetailsContent({ courseId }: { courseId: string }) {
       .finally(() => { if (!controller.signal.aborted) setLoading(false); });
     return () => controller.abort();
   }, [courseId, user?.id, router]);
+
+  useEffect(() => {
+    if (!user?.id) return;
+    const controller = new AbortController();
+    void fetch(`/api/course-materials?courseId=${encodeURIComponent(courseId)}`, {
+      signal: controller.signal,
+      cache: 'no-store',
+    })
+      .then(async response => {
+        const payload = await response.json();
+        if (!response.ok || !Array.isArray(payload.data?.packs)) throw new Error(payload.error?.message || 'Study guides could not be loaded.');
+        setStudyGuides(payload.data.packs);
+      })
+      .catch((error: unknown) => {
+        if (!controller.signal.aborted) setStudyGuidesError(error instanceof Error ? error.message : 'Study guides could not be loaded.');
+      });
+    return () => controller.abort();
+  }, [courseId, user?.id]);
 
   // Auth check
   useEffect(() => {
@@ -330,7 +357,7 @@ function CourseDetailsContent({ courseId }: { courseId: string }) {
           </div>
 
           {/* Workspace launch zones */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
             <div
               onClick={() => router.push(`/study?courseId=${courseId}`)}
               className="bg-[#141414] border border-white/5 hover:border-cyan-500/30 rounded-2xl p-6 cursor-pointer group transition-all"
@@ -357,7 +384,41 @@ function CourseDetailsContent({ courseId }: { courseId: string }) {
               <h3 className="text-sm font-semibold text-white group-hover:text-cyan-400 transition-colors">Chat with AI Tutor</h3>
               <p className="text-xs text-slate-500 mt-1 leading-relaxed">Ask study questions and retrieve references from uploaded course materials.</p>
             </div>
+            <Link
+              href="/course-materials"
+              className="rounded-2xl border border-white/5 bg-[#141414] p-6 transition-all hover:border-cyan-500/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 group"
+            >
+              <FileText size={22} className="mb-3 text-cyan-400 transition-transform group-hover:scale-110" aria-hidden="true" />
+              <h3 className="text-sm font-semibold text-white transition-colors group-hover:text-cyan-400">Generate from Past Questions</h3>
+              <p className="mt-1 text-xs leading-relaxed text-slate-500">Upload question papers to create source-cited study guides.</p>
+            </Link>
           </div>
+
+          <section className="rounded-2xl border border-white/5 bg-[#141414] p-6" aria-labelledby="generated-guides-heading">
+            <h2 id="generated-guides-heading" className="flex items-center gap-2 text-lg font-bold text-white">
+              <FileText size={18} className="text-cyan-400" aria-hidden="true" />
+              Generated study guides
+            </h2>
+            {studyGuidesError ? (
+              <p role="alert" className="mt-4 text-sm text-red-200">{studyGuidesError}</p>
+            ) : studyGuides.length === 0 ? (
+              <p className="mt-4 text-sm text-slate-500">Guides you explicitly save to this course will appear here.</p>
+            ) : (
+              <ul className="mt-4 space-y-2">
+                {studyGuides.map(guide => (
+                  <li key={guide.id}>
+                    <Link
+                      href={`/course-materials?packId=${encodeURIComponent(guide.id)}`}
+                      className="flex min-h-11 items-center justify-between gap-3 rounded-lg border border-white/5 bg-[#0a0a0a] px-3 py-2 text-sm text-slate-200 hover:border-cyan-400/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+                    >
+                      <span className="min-w-0 truncate">{guide.title}</span>
+                      <span className="shrink-0 text-xs text-slate-500">Open guide</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
 
           {/* Materials Section */}
           <div className="bg-[#141414] border border-white/5 rounded-2xl p-6 space-y-6">
