@@ -43,22 +43,20 @@ proposed scope, and be able to correct or regenerate the result.
 
 ### First release
 
-- Start from one existing course and a learner-selected set of their own past
-  questions and follow-ups.
-- Let the learner optionally add course details (level, syllabus/module
-  outline, learning goals) and select their own relevant uploaded materials.
-- Generate a proposed topic map and learning outline from the selected
-  questions, course context and research findings.
+- Start from a learner-uploaded past-question file. Do not select or fetch a
+  course, saved questions, or existing course materials during generation.
+- Infer the subject and topic from the uploaded questions and use them to
+  guide bounded research and a question-to-topic coverage map.
 - Research a bounded set of relevant published sources; prefer authoritative
   and educational sources appropriate to the subject and learner level.
 - Generate structured notes with explanations, worked examples where
   appropriate, concise summaries, glossary terms, common misconceptions and
   self-check questions with answers/explanations.
-- Give the learner an opportunity to correct the outline before full drafting
-  and to review the finished notes before exporting.
+- Let the learner review the generated draft before deciding whether to save.
+- Saving is optional; the learner chooses a title and destination course
+  explicitly. Never preselect a course.
 - Export a versioned PDF with source citations and a reference list.
-- Keep the generated material available in the learner's course, with
-  regenerate, download and delete actions.
+- Make explicitly saved material available from the destination course.
 
 ### Not in the first release
 
@@ -74,31 +72,23 @@ proposed scope, and be able to correct or regenerate the result.
 
 ## 3. Learner journey
 
-1. **Start:** From a course, choose **Create course materials**.
-2. **Choose evidence:** Select questions/sessions and an optional date range.
-   Preview the selected questions; remove any question that should not be used.
-   Only the authenticated learner's own sessions are selectable.
-3. **Add context:** Confirm course title/code and learner level. Optionally add
-   a syllabus, lecturer-provided notes, learning outcomes or other owned
-   materials already available in the course. Explain that these improve scope
-   and source selection.
-4. **Analyze:** Show detected themes, the question-to-topic mapping, estimated
+1. **Start:** Open **Past-question study guides** from the sidebar or a course.
+2. **Upload:** Choose a local past-question file. Selecting it must not upload,
+   read, or process it; processing begins only after the learner clicks
+   **Generate**.
+3. **Analyze:** Show detected themes, the question-to-topic mapping, estimated
    coverage and likely prerequisites. Highlight ambiguous questions or
-   insufficient context and ask for confirmation or a small clarification when
-   needed.
-5. **Research and outline:** Find candidate sources, show source names/types,
+   insufficient context in the resulting guide.
+4. **Research and outline:** Find candidate sources, show source names/types,
    publication details and access status, then propose a sequenced outline.
-   The learner may approve, remove or reprioritize topics before drafting.
-6. **Generate:** Produce the learning material from the approved outline and
-   retrieved source evidence. Show a clear progress state and allow safe
-   navigation away; generation status must survive reload.
-7. **Review:** Present a readable preview with citations, coverage summary,
+5. **Generate and review:** Produce an unsaved draft from the uploaded
+   questions and retrieved source evidence. Present a readable preview with citations, coverage summary,
    source warnings and checks. Let the learner request focused changes or
-   regenerate a section without losing the prior completed version.
-8. **Export and revisit:** Create a PDF only from a successfully reviewed
-   version. Save it under the course, allow download/re-download, and retain
-   its outline, source manifest and version so the learner can understand how
-   it was made.
+   discard the draft without creating a course record.
+6. **Save and export:** Offer a title field and a blank destination-course
+   selector only after generation. Save only after the learner chooses both;
+   allow PDF export for the draft or saved guide.
+7. **Revisit:** Open explicitly saved guides from their destination course.
 
 Do not block generation on a failed optional source if enough validated
 evidence remains. Instead, explain the gap and let the learner decide whether
@@ -496,6 +486,41 @@ Include at least:
 8. Should the learner be able to edit source choices and sections in-app, or
    is outline approval plus focused regeneration sufficient for MVP?
 
-Until these decisions are made, the plan intentionally leaves providers,
-numeric quality thresholds, data-retention periods and commercial entitlements
-unspecified.
+The initial source and export choices below narrow the MVP. Numeric quality
+thresholds, provider-retention policy, data-retention periods and commercial
+entitlements remain open.
+
+## 13. First-MVP implementation choices and limits
+
+The initial implementation uses a deliberately narrow scope while the wider
+product decisions above remain open:
+
+- Learners upload one past-question file (PDF, DOCX, PPTX, TXT, PNG, JPEG, or
+  WEBP). This upload is the sole generation input. The page does not choose a
+  course or fetch saved questions or existing course files. Selecting a file
+  does not upload or process it; it stays in browser state until the learner
+  explicitly clicks Generate. The generated guide includes a question-to-topic
+  coverage map, source citations, and a limitations section.
+- Wikipedia's public MediaWiki API is the initial open-reference source.
+  Search is bounded, references are revision-specific, and generated content
+  must cite retrieved source IDs. If source retrieval is incomplete, the guide
+  displays that limitation rather than presenting it as fully researched.
+- On Generate, the uploaded question file is processed and its extracted text
+  is sent to Lerna's configured AI services. Image files are sent to Gemini
+  for text extraction. Wikipedia receives a bounded keyword query, not the
+  question file or full question text. The original question file is not
+  retained by the application.
+- Guides are generated synchronously as unsaved drafts. The learner can review
+  the guide, enter a title, and explicitly choose a destination course before
+  saving it to Courses Hub. No course is preselected, and only saved guides
+  are written to the owner-scoped table. The migration exists locally but has
+  not been applied to any database.
+- Export uses the browser's print dialog with Save as PDF. The application does
+  not yet create, store, or validate a PDF file.
+- Outline approval, expert review, multiple research providers, and durable
+  background jobs remain future work. These generated guides are question-led
+  study aids, not an official or exhaustive syllabus.
+
+These are implementation decisions for a first MVP, not approval of a full
+source catalog, provider-retention policy, commercial entitlement, or
+production rollout.

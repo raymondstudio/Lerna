@@ -15,6 +15,9 @@ import { GET as getFeedback, POST as createFeedback } from "@/app/api/feedback/r
 import { GET as searchInstitutions } from "@/app/api/institutions/search/route";
 import { GET as getQuiz } from "@/app/api/quiz/[id]/route";
 import { GET as getTickets, POST as createTicket } from "@/app/api/tickets/route";
+import { GET as getCourseMaterials, POST as createCourseMaterials } from "@/app/api/course-materials/route";
+import { POST as saveCourseMaterials } from "@/app/api/course-materials/save/route";
+import { DELETE as deleteCourseMaterial, GET as getCourseMaterial } from "@/app/api/course-materials/[id]/route";
 
 const request = () => new NextRequest("http://127.0.0.1:3100/api/fixture", { method: "POST", body: "{}", headers: { "Content-Type": "application/json" } });
 const context = { params: Promise.resolve({ id: "00000000-0000-4000-8000-000000000001" }) };
@@ -35,6 +38,29 @@ describe("older account and learner APIs use the active-account boundary", () =>
     for (const handle of handlers) expect((await handle()).status).toBe(403);
     expect(mocks.authorize).toHaveBeenCalledTimes(handlers.length);
     expect(mocks.invoices).not.toHaveBeenCalled();
+  });
+
+  it("blocks course material reads, generation, and deletion before repository work", async () => {
+    const suspended = Response.json({ code: "ACCOUNT_INACTIVE" }, { status: 403 });
+    mocks.authorize.mockResolvedValue({ ok: false, response: suspended });
+    const handlers = [
+      () => getCourseMaterials(new NextRequest("http://127.0.0.1:3100/api/course-materials?courseId=00000000-0000-4000-8000-000000000001")),
+      () => createCourseMaterials(request()),
+      () => saveCourseMaterials(request()),
+      () => getCourseMaterial(request(), context),
+      () => deleteCourseMaterial(request(), context),
+    ];
+    for (const handle of handlers) expect((await handle()).status).toBe(403);
+    expect(mocks.authorize).toHaveBeenCalledTimes(handlers.length);
+  });
+
+  it("rejects oversized course material generation requests before parsing JSON", async () => {
+    mocks.authorize.mockResolvedValue({ ok: true, user: { id: "user-a" }, supabase: {} });
+    const form = new FormData();
+    form.set("payload", "x".repeat(9_000));
+    form.set("questionFile", new File(["question content"], "questions.txt", { type: "text/plain" }));
+    const oversized = new NextRequest("http://127.0.0.1:3100/api/course-materials", { method: "POST", body: form });
+    expect((await createCourseMaterials(oversized)).status).toBe(413);
   });
 
   it("allows a validated account to load only its invoice scope", async () => {
