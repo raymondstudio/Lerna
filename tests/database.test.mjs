@@ -82,6 +82,32 @@ test('actual migration chain compiles against synthetic Auth/Storage provider sc
   const { rows } = await adminSql("select count(*)::int n from pg_proc where proname in ('save_session_notes','reserve_operation','authorize_recovery_intent','save_practice_quiz')");
   assert.equal(rows[0].n, 4);
 });
+test('course material packs enforce private access and course-owner association', async () => {
+  const courseA = randomUUID();
+  const packId = randomUUID();
+  const verifiedContent = 'Verified course guide content. '.repeat(20);
+  await adminSql('insert into public.courses(id,user_id,title,code) values($1,$2,$3,$4)', [courseA, A, 'Synthetic course A', 'COURSE-A']);
+
+  const table = (await adminSql("select relrowsecurity from pg_class where oid='public.course_material_packs'::regclass")).rows[0];
+  assert.equal(table.relrowsecurity, true);
+
+  await role('authenticated', A);
+  await rejectsSql('select id from public.course_material_packs', [], /permission|denied/i);
+  await role('anon');
+  await rejectsSql('select id from public.course_material_packs', [], /permission|denied/i);
+
+  await role('service_role');
+  await rejectsSql(`insert into public.course_material_packs(user_id,course_id,title,content,sources)
+    values($1,$2,'Foreign course guide',$3,'[{"id":"W1"}]'::jsonb)`, [A, C, verifiedContent], /foreign key/i);
+  await sql(`insert into public.course_material_packs(id,user_id,course_id,title,content,sources)
+    values($1,$2,$3,'Owned course guide',$4,'[{"id":"W1"}]'::jsonb)`,
+  [packId, A, courseA, verifiedContent]);
+  assert.equal((await sql('select id from public.course_material_packs where id=$1 and user_id=$2', [packId, A])).rows.length, 1);
+  await rejectsSql(`insert into public.course_material_packs(user_id,course_id,title,content,sources)
+    values($1,$2,'Unverified guide','Too short','[{"id":"W1"}]'::jsonb)`, [A, courseA], /course_material_packs_content_check/i);
+  await rejectsSql(`insert into public.course_material_packs(user_id,course_id,title,content,sources)
+    values($1,$2,'Unverified guide',$3,'[]'::jsonb)`, [A, courseA, verifiedContent], /course_material_packs_sources_check/i);
+});
 test('response cache inserts are concurrency-safe and leave new answers unverified', async () => {
   const hash = 'f'.repeat(64);
   const args = [hash, 'What is a synthetic concept?', 'synthetic-embedding', 'Synthetic answer', 'fixture-model', 'cache-concurrency-test', null, 'concept_explanation', 'computer_science', 'synthetic-topic'];
