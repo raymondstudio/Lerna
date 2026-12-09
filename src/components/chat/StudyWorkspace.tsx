@@ -54,6 +54,7 @@ function toChatMessage(message: StudySessionRecord["messages"][number]): ChatMes
     content: message.content,
     timestamp: new Date(message.createdAt).getTime(),
     sources: message.sources ?? [],
+    ...(message.responseCacheId ? { responseCacheId: message.responseCacheId } : {}),
   };
 }
 

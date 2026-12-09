@@ -6,7 +6,14 @@
 
 import { NextRequest, NextResponse } from "next/server";
 import { authorizeAdminApi } from "@/lib/auth/require-admin-api";
-import { createSupabaseAdminClient } from "@/lib/supabase/admin";
+import {
+  deleteResponseCacheEntry,
+  getResponseCacheAnalytics,
+  updateResponseCacheAnswer,
+  type CacheAnswerStatus,
+} from "@/lib/repositories/response-cache";
+import { readBoundedJson } from "@/lib/http/bounded-json";
+import { OperationError } from "@/lib/repositories/operations";
 
 export const dynamic = "force-dynamic";
 
@@ -20,50 +27,10 @@ export async function GET() {
   if (!auth.ok) return auth.response;
 
   try {
-    const db = createSupabaseAdminClient();
-
-    const [summary, topHits] = await Promise.all([
-      db
-        .from("ai_response_cache")
-        .select("id, hit_count, created_at, expires_at, model_used, request_type", {
-          count: "exact",
-        })
-        .order("created_at", { ascending: false })
-        .limit(1),
-
-      db
-        .from("ai_response_cache")
-        .select(
-          "id, question_text, hit_count, similarity:hit_count, model_used, created_at, last_hit_at"
-        )
-        .order("hit_count", { ascending: false })
-        .limit(20),
-    ]);
-
-    // Aggregate totals across all rows via a separate count query.
-    const { count: totalEntries } = await db
-      .from("ai_response_cache")
-      .select("*", { count: "exact", head: true });
-
-    const { data: hitTotals } = await db
-      .from("ai_response_cache")
-      .select("hit_count");
-
-    const totalHits = (hitTotals ?? []).reduce(
-      (sum, row) => sum + (row.hit_count ?? 0),
-      0
-    );
+    const data = await getResponseCacheAnalytics();
 
     return NextResponse.json(
-      {
-        success: true,
-        data: {
-          totalEntries: totalEntries ?? 0,
-          totalHits,
-          topHits: topHits.data ?? [],
-          latestEntry: summary.data?.[0] ?? null,
-        },
-      },
+      { success: true, data },
       { headers: NO_STORE }
     );
   } catch (err) {
@@ -76,18 +43,77 @@ export async function GET() {
 }
 
 // ---------------------------------------------------------------------------
-// DELETE — flush all entries OR evict a single entry by ?id=<uuid>
+// PATCH — update status, expiry, or versioned answer text
 // ---------------------------------------------------------------------------
-export async function DELETE(req: NextRequest) {
-  const auth = await authorizeAdminApi();
+export async function PATCH(req: NextRequest) {
+  const auth = await authorizeAdminApi({ requireMfa: true });
   if (!auth.ok) return auth.response;
 
   try {
-    const db = createSupabaseAdminClient();
-    const entryId = req.nextUrl.searchParams.get("id");
+    const input: unknown = await readBoundedJson(req, 60_000);
+    if (!input || typeof input !== "object" || Array.isArray(input)) {
+      return NextResponse.json({ success: false, error: "Invalid request." }, { status: 400, headers: NO_STORE });
+    }
 
+    const body = input as Record<string, unknown>;
+    const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+    const statuses: CacheAnswerStatus[] = ["pending_verification", "verified", "disabled", "expired"];
+    if (typeof body.cacheId !== "string" || !uuid.test(body.cacheId) ||
+      typeof body.status !== "string" || !statuses.includes(body.status as CacheAnswerStatus)) {
+      return NextResponse.json({ success: false, error: "Invalid cache entry or status." }, { status: 400, headers: NO_STORE });
+    }
+
+    if (body.answerText !== undefined &&
+      (typeof body.answerText !== "string" || !body.answerText.trim() || body.answerText.length > 50_000)) {
+      return NextResponse.json({ success: false, error: "Answer text must be between 1 and 50,000 characters." }, { status: 400, headers: NO_STORE });
+    }
+
+    let expiresAt: string | null | undefined;
+    if (body.expiresAt !== undefined) {
+      if (body.expiresAt === null) {
+        expiresAt = null;
+      } else if (typeof body.expiresAt === "string" && Number.isFinite(Date.parse(body.expiresAt))) {
+        expiresAt = new Date(body.expiresAt).toISOString();
+      } else {
+        return NextResponse.json({ success: false, error: "Expiry must be a valid timestamp or null." }, { status: 400, headers: NO_STORE });
+      }
+    }
+
+    const updated = await updateResponseCacheAnswer({
+      cacheId: body.cacheId,
+      status: body.status as CacheAnswerStatus,
+      ...(typeof body.answerText === "string" ? { answerText: body.answerText } : {}),
+      ...(expiresAt !== undefined ? { expiresAt } : {}),
+    });
+    if (!updated) {
+      return NextResponse.json({ success: false, error: "Cache entry not found." }, { status: 404, headers: NO_STORE });
+    }
+
+    return NextResponse.json({ success: true, cacheId: body.cacheId }, { headers: NO_STORE });
+  } catch (err) {
+    console.error("[api:admin:response-cache] PATCH failed", err);
+    return NextResponse.json(
+      {
+        success: false,
+        error: err instanceof OperationError && err.status < 500
+          ? "Invalid request."
+          : "Cache status could not be updated.",
+      },
+      { status: err instanceof OperationError ? err.status : 503, headers: NO_STORE }
+    );
+  }
+}
+
+// ---------------------------------------------------------------------------
+// DELETE — flush all entries OR evict a single entry by ?id=<uuid>
+// ---------------------------------------------------------------------------
+export async function DELETE(req: NextRequest) {
+  const auth = await authorizeAdminApi({ requireMfa: true });
+  if (!auth.ok) return auth.response;
+
+  try {
+    const entryId = req.nextUrl.searchParams.get("id");
     if (entryId) {
-      // Single-entry eviction.
       const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
       if (!uuid.test(entryId)) {
         return NextResponse.json(
@@ -95,23 +121,11 @@ export async function DELETE(req: NextRequest) {
           { status: 400, headers: NO_STORE }
         );
       }
-
-      const { error } = await db
-        .from("ai_response_cache")
-        .delete()
-        .eq("id", entryId);
-
-      if (error) throw error;
+      await deleteResponseCacheEntry(entryId);
       return NextResponse.json({ success: true, evicted: entryId }, { headers: NO_STORE });
     }
 
-    // Full flush.
-    const { error } = await db
-      .from("ai_response_cache")
-      .delete()
-      .neq("id", "00000000-0000-0000-0000-000000000000"); // delete all rows
-
-    if (error) throw error;
+    await deleteResponseCacheEntry();
     return NextResponse.json({ success: true, flushed: true }, { headers: NO_STORE });
   } catch (err) {
     console.error("[api:admin:response-cache] DELETE failed", err);

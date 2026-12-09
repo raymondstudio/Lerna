@@ -20,6 +20,7 @@ import {
   Settings,
   Loader2,
   Swords,
+  BookMarked,
 } from "lucide-react";
 import { motion, useReducedMotion } from "framer-motion";
 import { Button } from "@/components/ui/button";
@@ -163,6 +164,7 @@ export function DashboardShell({ children }: { children: ReactNode }) {
     { name: "My Assignments", href: "/assignments", icon: FileText },
     { name: "Study Session", href: "/study", icon: Timer },
     { name: "Courses Hub", href: "/courses", icon: BookOpen },
+    { name: "Course Materials", href: "/course-materials", icon: BookMarked },
     { name: "AI Quizzes", href: "/quiz", icon: GraduationCap },
     { name: "Quiz Arena", href: "/arena", icon: Swords },
   ];
@@ -254,6 +256,9 @@ export function DashboardShell({ children }: { children: ReactNode }) {
             <Link prefetch={true}
               key={item.href}
               href={item.href}
+              onClick={() => {
+                if (window.innerWidth < 768) setMobileSidebarOpen(false);
+              }}
               className={`flex items-center gap-3 px-3 py-2 rounded-lg text-xs transition-colors ${
                 isActive 
                   ? "bg-cyan-500/10 text-cyan-400 font-semibold" 
@@ -356,7 +361,7 @@ export function DashboardShell({ children }: { children: ReactNode }) {
   );
 
   return (
-    <div className="flex h-[100dvh] w-full bg-[#0a0a0a] text-slate-200 overflow-hidden font-body">
+    <div data-dashboard-shell className="flex h-[100dvh] w-full bg-[#0a0a0a] text-slate-200 overflow-hidden font-body">
       <a
         href="#dashboard-main-content"
         className="sr-only z-[60] rounded-md bg-white px-4 py-2 text-sm font-medium text-black focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
