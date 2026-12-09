@@ -47,10 +47,10 @@ export const metadata: Metadata = {
     siteName: "Lerna AI",
     images: [
       {
-        url: "/dashboard-mockup.png",
-        width: 2914,
-        height: 1736,
-        alt: "Lerna study workspace preview",
+        url: "https://www.uselerna.app/lerna-og-image.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Lerna AI logo",
       },
     ],
   },
@@ -58,7 +58,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Lerna AI | Understand your materials. Keep what you learn.",
     description: "Ask questions about your learning materials and keep notes with your study sessions.",
-    images: ["/dashboard-mockup.png"],
+    images: ["https://www.uselerna.app/lerna-og-image.jpg"],
   },
   alternates: {
     canonical: "https://www.uselerna.app",
