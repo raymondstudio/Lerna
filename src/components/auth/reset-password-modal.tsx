@@ -8,7 +8,7 @@ import { Input } from "@/components/ui/input";
 
 export function ResetPasswordModal({
   onClose,
-  onSuccess
+  onSuccess,
 }: {
   onClose: () => void;
   onSuccess: () => void;
@@ -54,7 +54,6 @@ export function ResetPasswordModal({
       }
 
       setMessage("Password updated. Sign in with your new password.");
-
     } catch (err) {
       setError(err instanceof Error ? err.message : "Failed to update your password.");
     } finally {
@@ -63,71 +62,87 @@ export function ResetPasswordModal({
   }
 
   return (
-    <div className="space-y-6">
-      <div className="text-center">
-        <h2 className="text-2xl font-semibold text-white">Create New Password</h2>
-        <p className="text-slate-400 text-xs mt-2">
+    <div className="space-y-5">
+      <div className="space-y-1">
+        <h2 className="font-editorial text-2xl font-normal tracking-tight text-[#141413]">
+          Create New Password
+        </h2>
+        <p className="text-sm text-[#5c5b57]">
           Use 8 or more characters with uppercase, lowercase, a number and a special character.
         </p>
       </div>
 
       {message ? (
         <div className="space-y-4">
-          <p role="status" className="rounded-xl border border-emerald-500/20 bg-emerald-500/10 px-4 py-3 text-sm text-emerald-200">{message}</p>
-          <Button onClick={onSuccess} className="w-full">Continue to sign in</Button>
+          <p
+            role="status"
+            className="rounded-xl border border-[#cfe5dd] bg-[#eaf4f1] px-4 py-3 text-sm text-[#0d5c4d]"
+          >
+            {message}
+          </p>
+          <Button variant="primary" pill onClick={onSuccess} className="w-full">
+            Continue to sign in
+          </Button>
         </div>
       ) : (
         <form onSubmit={handleSubmit} className="space-y-4">
-          <div className="space-y-2">
-            <label htmlFor="new-password" className="sr-only">New password</label>
+          <div className="space-y-1.5">
+            <label htmlFor="new-password" className="block text-xs font-medium text-[#141413]">
+              New password
+            </label>
             <Input
               id="new-password"
               type="password"
+              allowPasswordToggle
               autoComplete="new-password"
               placeholder="New password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="bg-[#1c1f26] border-white/5 h-11 focus-visible:ring-cyan-500/50"
               disabled={loading}
             />
           </div>
 
-          <div className="space-y-2">
-            <label htmlFor="confirm-password" className="sr-only">Confirm new password</label>
+          <div className="space-y-1.5">
+            <label htmlFor="confirm-password" className="block text-xs font-medium text-[#141413]">
+              Confirm new password
+            </label>
             <Input
               id="confirm-password"
               type="password"
+              allowPasswordToggle
               autoComplete="new-password"
               placeholder="Confirm new password"
               value={confirmPassword}
               onChange={(e) => setConfirmPassword(e.target.value)}
-              className="bg-[#1c1f26] border-white/5 h-11 focus-visible:ring-cyan-500/50"
               disabled={loading}
             />
           </div>
 
           {error && (
-            <p className="rounded-xl border border-red-500/20 bg-red-500/10 px-4 py-3 text-sm text-red-200">
+            <p className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-800">
               {error}
             </p>
           )}
 
           <div className="flex gap-3">
             <Button
-              variant="outline"
+              variant="secondary"
+              pill
               type="button"
               onClick={onClose}
-              className="flex-1 border-white/5 bg-[#1c1f26] text-slate-200 hover:bg-[#252a33]"
+              className="flex-1"
               disabled={loading}
             >
               Cancel
             </Button>
             <Button
-              className="flex-1 bg-cyan-500 text-slate-950 hover:bg-cyan-400"
+              variant="primary"
+              pill
+              className="flex-1"
               type="submit"
-              disabled={loading}
+              loading={loading}
             >
-              {loading ? "Updating..." : "Update Password"}
+              {loading ? "Updating…" : "Update Password"}
             </Button>
           </div>
         </form>

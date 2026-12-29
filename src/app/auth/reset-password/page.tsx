@@ -1,21 +1,34 @@
 import { redirect } from "next/navigation";
 import { AuthApiError, requireAuthenticatedUserApi } from "@/lib/auth/require-active-user-api";
+import { AuthShell } from "@/components/auth/auth-shell";
 import { RecoveryForm } from "@/components/auth/recovery-form";
 import { cookies } from "next/headers";
 import { assertRecoveryProof, RecoveryError, RECOVERY_PROOF_COOKIE } from "@/lib/auth/recovery-server";
 
 export const dynamic = "force-dynamic";
+
 export default async function ResetPasswordPage() {
   try {
     const { supabase } = await requireAuthenticatedUserApi();
     await assertRecoveryProof(supabase, (await cookies()).get(RECOVERY_PROOF_COOKIE)?.value);
   } catch (error) {
-    if ((error instanceof AuthApiError || error instanceof RecoveryError) && error.status === 401) redirect("/?auth=login&error=Recovery%20link%20invalid%20or%20expired.%20Request%20a%20new%20link.");
+    if ((error instanceof AuthApiError || error instanceof RecoveryError) && error.status === 401) {
+      redirect("/?auth=login&error=Recovery%20link%20invalid%20or%20expired.%20Request%20a%20new%20link.");
+    }
     throw error;
   }
-  return <main className="flex min-h-screen items-center justify-center bg-slate-950 px-4 py-10 text-slate-100">
-    <section className="w-full max-w-md rounded-2xl border border-white/10 bg-slate-900 p-6 sm:p-8" aria-label="Password recovery">
-      <RecoveryForm />
-    </section>
-  </main>;
+
+  return (
+    <AuthShell
+      eyebrow="Password Recovery"
+      title="Reset your password"
+      description="Choose a strong new password to regain access to your Lerna study workspace."
+      panelTitle="Single-use verified password recovery."
+      panelDescription="Your recovery proof is verified once and invalidated automatically after updating."
+    >
+      <section aria-label="Password recovery">
+        <RecoveryForm />
+      </section>
+    </AuthShell>
+  );
 }

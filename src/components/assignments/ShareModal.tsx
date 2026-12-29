@@ -152,12 +152,12 @@ export function ShareModal({
       <div className="space-y-6">
         <div>
           <div className="flex items-center gap-2 mb-1.5">
-            <Sparkles className="w-5 h-5 text-cyan-400" />
-            <h3 className="text-lg font-semibold text-white">
+            <Sparkles className="w-5 h-5 text-[#0d5c4d]" />
+            <h3 className="text-lg font-semibold text-[#1c2321]">
               {isCollection ? "Share Assignments Portfolio" : "Share Assignment"}
             </h3>
           </div>
-          <p className="text-xs text-slate-400 leading-relaxed">
+          <p className="text-xs text-[#525d58] leading-relaxed">
             {isCollection
               ? "Publish your solved assignments as a shareable academic portfolio for classmates and tutors."
               : `Share "${assignmentTitle || "this assignment"}" with read-only access and interactive math rendering.`}
@@ -165,28 +165,28 @@ export function ShareModal({
         </div>
 
         {error && (
-          <div className="rounded-xl border border-red-500/20 bg-red-500/10 p-3 text-xs text-red-300">
+          <div className="rounded-xl border border-red-200 bg-red-50 p-3 text-xs text-red-800">
             {error}
           </div>
         )}
 
-        <div className="rounded-xl border border-white/10 bg-[#141414] p-4 space-y-4">
+        <div className="rounded-xl border border-[#e3dfd5] bg-[#faf9f5] p-4 space-y-4">
           <div className="flex items-center justify-between gap-4">
             <div className="flex items-center gap-3">
               {isPublic ? (
-                <div className="w-8 h-8 rounded-lg bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 shrink-0">
+                <div className="w-8 h-8 rounded-lg bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-700 shrink-0">
                   <Globe className="w-4 h-4" />
                 </div>
               ) : (
-                <div className="w-8 h-8 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-slate-400 shrink-0">
+                <div className="w-8 h-8 rounded-lg bg-white border border-[#e3dfd5] flex items-center justify-center text-[#646e69] shrink-0">
                   <Lock className="w-4 h-4" />
                 </div>
               )}
               <div>
-                <p className="text-sm font-medium text-white">
+                <p className="text-sm font-medium text-[#1c2321]">
                   {isPublic ? "Publicly Accessible" : "Private (Only You)"}
                 </p>
-                <p className="text-xs text-slate-400">
+                <p className="text-xs text-[#646e69]">
                   {isPublic
                     ? "Anyone with the link can view this solution."
                     : "Only you can view or modify this content."}
@@ -200,8 +200,8 @@ export function ShareModal({
               disabled={loading || fetchingStatus}
               className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-colors shrink-0 disabled:opacity-50 ${
                 isPublic
-                  ? "bg-red-500/10 text-red-400 hover:bg-red-500/20 border border-red-500/20"
-                  : "bg-cyan-500 hover:bg-cyan-400 text-black"
+                  ? "bg-red-50 text-red-700 hover:bg-red-100 border border-red-200"
+                  : "btn-tactile-brand text-white"
               }`}
             >
               {loading ? (
@@ -215,27 +215,27 @@ export function ShareModal({
           </div>
 
           {isPublic && token && (
-            <div className="space-y-2.5 pt-3 border-t border-white/5">
-              <label className="text-xs font-medium text-slate-400">Shareable Public Link</label>
+            <div className="space-y-2.5 pt-3 border-t border-[#e3dfd5]">
+              <label className="text-xs font-medium text-[#525d58]">Shareable Public Link</label>
               <div className="flex items-center gap-2">
                 <input
                   readOnly
                   value={shareUrl}
-                  className="flex-1 bg-[#0a0a0a] border border-white/10 rounded-xl px-3 py-2 font-mono text-xs text-slate-300 focus:outline-none"
+                  className="flex-1 bg-white border border-[#e3dfd5] rounded-xl px-3 py-2 font-mono text-xs text-[#1c2321] focus:outline-none"
                 />
                 <button
                   type="button"
                   onClick={handleCopy}
-                  className="p-2 rounded-xl bg-white/5 border border-white/10 hover:bg-white/10 text-white transition-colors shrink-0"
+                  className="p-2 rounded-xl bg-white border border-[#e3dfd5] hover:bg-[#e6f2ef] text-[#1c2321] transition-colors shrink-0"
                   title="Copy link"
                 >
-                  {copied ? <Check className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4" />}
+                  {copied ? <Check className="w-4 h-4 text-emerald-600" /> : <Copy className="w-4 h-4" />}
                 </button>
                 <a
                   href={shareUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-2 rounded-xl bg-white/5 border border-white/10 hover:bg-white/10 text-white transition-colors shrink-0"
+                  className="p-2 rounded-xl bg-white border border-[#e3dfd5] hover:bg-[#e6f2ef] text-[#1c2321] transition-colors shrink-0"
                   title="Open preview"
                 >
                   <ExternalLink className="w-4 h-4" />
@@ -247,7 +247,7 @@ export function ShareModal({
                   type="button"
                   onClick={handleRegenerate}
                   disabled={loading}
-                  className="flex items-center gap-1.5 text-xs text-slate-500 hover:text-slate-300 transition-colors disabled:opacity-50"
+                  className="flex items-center gap-1.5 text-xs text-[#646e69] hover:text-[#1c2321] transition-colors disabled:opacity-50"
                 >
                   <RotateCw className="w-3 h-3" />
                   <span>Regenerate link (revokes previous URL)</span>
@@ -261,7 +261,7 @@ export function ShareModal({
           <button
             type="button"
             onClick={onClose}
-            className="px-4 py-2 text-xs font-medium text-slate-400 hover:text-white transition-colors"
+            className="btn-tactile-white px-4 py-2 text-xs font-medium text-[#525d58] hover:text-[#1c2321] rounded-xl transition-colors"
           >
             Done
           </button>

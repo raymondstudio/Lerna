@@ -253,18 +253,18 @@ function CourseDetailsContent({ courseId }: { courseId: string }) {
   if (loading || authLoading) {
     return (
       
-        <div className="h-full overflow-y-auto bg-[#0a0a0a] text-white font-body px-6 py-8 animate-pulse">
+        <div className="h-full overflow-y-auto bg-[#faf9f5] text-[#1c2321] font-body px-6 py-8 animate-pulse">
           <div className="max-w-4xl mx-auto space-y-8">
-            <div className="h-4 bg-white/5 rounded w-16" />
-            <div className="rounded-3xl border border-white/5 bg-[#141414] p-8 space-y-4">
-              <div className="h-6 bg-white/10 rounded w-1/4" />
-              <div className="h-10 bg-white/10 rounded w-3/4" />
-              <div className="h-4 bg-white/5 rounded w-1/2" />
+            <div className="h-4 bg-[#efece6] rounded w-16" />
+            <div className="rounded-3xl border border-[#e3dfd5] bg-white p-8 space-y-4">
+              <div className="h-6 bg-[#efece6] rounded w-1/4" />
+              <div className="h-10 bg-[#efece6] rounded w-3/4" />
+              <div className="h-4 bg-[#f5f3ed] rounded w-1/2" />
             </div>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              <div className="h-32 bg-[#141414] border border-white/5 rounded-2xl" />
-              <div className="h-32 bg-[#141414] border border-white/5 rounded-2xl" />
-              <div className="h-32 bg-[#141414] border border-white/5 rounded-2xl" />
+              <div className="h-32 bg-white border border-[#e3dfd5] rounded-2xl" />
+              <div className="h-32 bg-white border border-[#e3dfd5] rounded-2xl" />
+              <div className="h-32 bg-white border border-[#e3dfd5] rounded-2xl" />
             </div>
           </div>
         </div>
@@ -276,26 +276,26 @@ function CourseDetailsContent({ courseId }: { courseId: string }) {
 
   return (
     <>
-      <div className="h-full overflow-y-auto bg-[#0a0a0a] text-white font-body px-6 py-8">
+      <div className="h-full overflow-y-auto bg-[#faf9f5] text-[#1c2321] font-body px-6 py-8">
         <div className="max-w-4xl mx-auto space-y-8">
           
           {/* Top navigation row */}
           <button
             onClick={() => router.push('/courses')}
-            className="flex items-center gap-2 text-xs font-semibold text-slate-400 hover:text-cyan-400 transition-colors uppercase tracking-widest"
+            className="flex items-center gap-2 text-xs font-semibold text-[#525d58] hover:text-[#0d5c4d] transition-colors uppercase tracking-widest"
           >
             <ArrowLeft size={14} />
             Back to Hub
           </button>
 
           {/* Glassmorphic header card */}
-          <div className="relative rounded-3xl border border-white/5 bg-[#141414] p-8 flex flex-col md:flex-row md:items-start justify-between gap-6 overflow-hidden">
+          <div className="card-3d relative rounded-3xl border border-[#e3dfd5] bg-white p-8 flex flex-col md:flex-row md:items-start justify-between gap-6 overflow-hidden">
             <div className="space-y-3 z-10">
-              <span className="inline-block px-3 py-1 bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 text-xs font-semibold uppercase tracking-widest rounded-full">
+              <span className="inline-block px-3 py-1 bg-[#e6f2ef] border border-[#0d5c4d]/20 text-[#0d5c4d] text-xs font-semibold uppercase tracking-widest rounded-full">
                 {course.code}
               </span>
-              <h1 className="text-3xl font-bold tracking-tight text-white">{course.title}</h1>
-              <p className="text-slate-400 text-sm max-w-2xl leading-relaxed">
+              <h1 className="font-heading text-3xl font-bold tracking-tight text-[#1c2321]">{course.title}</h1>
+              <p className="text-[#525d58] text-sm max-w-2xl leading-relaxed">
                 {course.description || 'No description provided for this course. Click Edit to add details.'}
               </p>
             </div>
@@ -303,14 +303,14 @@ function CourseDetailsContent({ courseId }: { courseId: string }) {
             <div className="flex gap-2 z-10 shrink-0">
               <button
                 onClick={() => setEditModalOpen(true)}
-                className="p-2.5 bg-[#0a0a0a] hover:bg-[#202020] border border-white/10 rounded-xl transition-all text-slate-400 hover:text-white"
+                className="p-2.5 bg-[#faf9f5] hover:bg-[#efece6] border border-[#e3dfd5] rounded-xl transition-all text-[#525d58] hover:text-[#1c2321]"
                 title="Edit Course"
               >
                 <Edit size={16} />
               </button>
               <button
                 onClick={() => setDeleteConfirmOpen(true)}
-                className="p-2.5 bg-[#0a0a0a] hover:bg-red-500/15 border border-red-500/25 rounded-xl transition-all text-slate-400 hover:text-red-400"
+                className="p-2.5 bg-[#faf9f5] hover:bg-red-50 border border-red-200 rounded-xl transition-all text-red-600 hover:text-red-700"
                 title="Delete Course"
               >
                 <Trash2 size={16} />
@@ -342,15 +342,15 @@ function CourseDetailsContent({ courseId }: { courseId: string }) {
             ].map(({ label, value, desc, icon: Icon }) => (
               <div
                 key={label}
-                className="bg-[#141414] border border-white/5 rounded-2xl p-5 flex items-start gap-4"
+                className="card-3d bg-white border border-[#e3dfd5] rounded-2xl p-5 flex items-start gap-4"
               >
-                <div className="p-3 bg-[#0a0a0a] rounded-xl border border-white/10 text-cyan-400">
+                <div className="p-3 bg-[#e6f2ef] rounded-xl border border-[#0d5c4d]/20 text-[#0d5c4d]">
                   <Icon size={18} />
                 </div>
                 <div className="space-y-1">
-                  <span className="text-2xl font-black text-white tracking-tight">{value}</span>
-                  <p className="text-xs font-semibold text-slate-300 leading-none">{label}</p>
-                  <p className="text-[10px] text-slate-500 leading-none">{desc}</p>
+                  <span className="text-2xl font-black text-[#1c2321] tracking-tight">{value}</span>
+                  <p className="text-xs font-semibold text-[#414a46] leading-none">{label}</p>
+                  <p className="text-[10px] text-[#646e69] leading-none">{desc}</p>
                 </div>
               </div>
             ))}
@@ -360,59 +360,59 @@ function CourseDetailsContent({ courseId }: { courseId: string }) {
           <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
             <div
               onClick={() => router.push(`/study?courseId=${courseId}`)}
-              className="bg-[#141414] border border-white/5 hover:border-cyan-500/30 rounded-2xl p-6 cursor-pointer group transition-all"
+              className="card-3d bg-white border border-[#e3dfd5] hover:border-[#0d5c4d]/35 rounded-2xl p-6 cursor-pointer group transition-all"
             >
-              <Timer size={22} className="text-cyan-400 group-hover:scale-110 transition-transform mb-3" />
-              <h3 className="text-sm font-semibold text-white group-hover:text-cyan-400 transition-colors">Start Study Session</h3>
-              <p className="text-xs text-slate-500 mt-1 leading-relaxed">Launch Pomodoro timer and log completions to compute study statistics.</p>
+              <Timer size={22} className="text-[#0d5c4d] group-hover:scale-110 transition-transform mb-3" />
+              <h3 className="text-sm font-semibold text-[#1c2321] group-hover:text-[#0d5c4d] transition-colors">Start Study Session</h3>
+              <p className="text-xs text-[#646e69] mt-1 leading-relaxed">Launch Pomodoro timer and log completions to compute study statistics.</p>
             </div>
 
             <div
               onClick={() => router.push(`/quiz?courseId=${courseId}`)}
-              className="bg-[#141414] border border-white/5 hover:border-cyan-500/30 rounded-2xl p-6 cursor-pointer group transition-all"
+              className="card-3d bg-white border border-[#e3dfd5] hover:border-[#0d5c4d]/35 rounded-2xl p-6 cursor-pointer group transition-all"
             >
-              <GraduationCap size={22} className="text-cyan-400 group-hover:scale-110 transition-transform mb-3" />
-              <h3 className="text-sm font-semibold text-white group-hover:text-cyan-400 transition-colors">Practice Quizzes</h3>
-              <p className="text-xs text-slate-500 mt-1 leading-relaxed">Test your understanding by generating tailored AI question sets.</p>
+              <GraduationCap size={22} className="text-[#0d5c4d] group-hover:scale-110 transition-transform mb-3" />
+              <h3 className="text-sm font-semibold text-[#1c2321] group-hover:text-[#0d5c4d] transition-colors">Practice Quizzes</h3>
+              <p className="text-xs text-[#646e69] mt-1 leading-relaxed">Test your understanding by generating tailored AI question sets.</p>
             </div>
 
             <div
               onClick={() => router.push(`/chat?courseId=${courseId}`)} // Note: standard chat view
-              className="bg-[#141414] border border-white/5 hover:border-cyan-500/30 rounded-2xl p-6 cursor-pointer group transition-all"
+              className="card-3d bg-white border border-[#e3dfd5] hover:border-[#0d5c4d]/35 rounded-2xl p-6 cursor-pointer group transition-all"
             >
-              <MessageSquare size={22} className="text-cyan-400 group-hover:scale-110 transition-transform mb-3" />
-              <h3 className="text-sm font-semibold text-white group-hover:text-cyan-400 transition-colors">Chat with AI Tutor</h3>
-              <p className="text-xs text-slate-500 mt-1 leading-relaxed">Ask study questions and retrieve references from uploaded course materials.</p>
+              <MessageSquare size={22} className="text-[#0d5c4d] group-hover:scale-110 transition-transform mb-3" />
+              <h3 className="text-sm font-semibold text-[#1c2321] group-hover:text-[#0d5c4d] transition-colors">Chat with AI Tutor</h3>
+              <p className="text-xs text-[#646e69] mt-1 leading-relaxed">Ask study questions and retrieve references from uploaded course materials.</p>
             </div>
             <Link
               href="/course-materials"
-              className="rounded-2xl border border-white/5 bg-[#141414] p-6 transition-all hover:border-cyan-500/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 group"
+              className="card-3d rounded-2xl border border-[#e3dfd5] bg-white p-6 transition-all hover:border-[#0d5c4d]/35 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0d5c4d] group"
             >
-              <FileText size={22} className="mb-3 text-cyan-400 transition-transform group-hover:scale-110" aria-hidden="true" />
-              <h3 className="text-sm font-semibold text-white transition-colors group-hover:text-cyan-400">Generate from Past Questions</h3>
-              <p className="mt-1 text-xs leading-relaxed text-slate-500">Upload question papers to create source-cited study guides.</p>
+              <FileText size={22} className="mb-3 text-[#0d5c4d] transition-transform group-hover:scale-110" aria-hidden="true" />
+              <h3 className="text-sm font-semibold text-[#1c2321] transition-colors group-hover:text-[#0d5c4d]">Generate from Past Questions</h3>
+              <p className="mt-1 text-xs leading-relaxed text-[#646e69]">Upload question papers to create source-cited study guides.</p>
             </Link>
           </div>
 
-          <section className="rounded-2xl border border-white/5 bg-[#141414] p-6" aria-labelledby="generated-guides-heading">
-            <h2 id="generated-guides-heading" className="flex items-center gap-2 text-lg font-bold text-white">
-              <FileText size={18} className="text-cyan-400" aria-hidden="true" />
+          <section className="card-3d rounded-2xl border border-[#e3dfd5] bg-white p-6" aria-labelledby="generated-guides-heading">
+            <h2 id="generated-guides-heading" className="flex items-center gap-2 text-lg font-bold text-[#1c2321]">
+              <FileText size={18} className="text-[#0d5c4d]" aria-hidden="true" />
               Generated study guides
             </h2>
             {studyGuidesError ? (
-              <p role="alert" className="mt-4 text-sm text-red-200">{studyGuidesError}</p>
+              <p role="alert" className="mt-4 text-sm text-red-700">{studyGuidesError}</p>
             ) : studyGuides.length === 0 ? (
-              <p className="mt-4 text-sm text-slate-500">Guides you explicitly save to this course will appear here.</p>
+              <p className="mt-4 text-sm text-[#646e69]">Guides you explicitly save to this course will appear here.</p>
             ) : (
               <ul className="mt-4 space-y-2">
                 {studyGuides.map(guide => (
                   <li key={guide.id}>
                     <Link
                       href={`/course-materials?packId=${encodeURIComponent(guide.id)}`}
-                      className="flex min-h-11 items-center justify-between gap-3 rounded-lg border border-white/5 bg-[#0a0a0a] px-3 py-2 text-sm text-slate-200 hover:border-cyan-400/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+                      className="flex min-h-11 items-center justify-between gap-3 rounded-lg border border-[#e3dfd5] bg-[#faf9f5] px-3 py-2 text-sm text-[#1c2321] hover:border-[#0d5c4d]/35 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0d5c4d]"
                     >
                       <span className="min-w-0 truncate">{guide.title}</span>
-                      <span className="shrink-0 text-xs text-slate-500">Open guide</span>
+                      <span className="shrink-0 text-xs font-medium text-[#0d5c4d]">Open guide</span>
                     </Link>
                   </li>
                 ))}
@@ -421,14 +421,14 @@ function CourseDetailsContent({ courseId }: { courseId: string }) {
           </section>
 
           {/* Materials Section */}
-          <div className="bg-[#141414] border border-white/5 rounded-2xl p-6 space-y-6">
-            <div className="flex items-center justify-between border-b border-white/5 pb-4">
-              <h2 className="text-lg font-bold text-white flex items-center gap-2">
-                <Paperclip size={18} className="text-cyan-400" />
+          <div className="card-3d bg-white border border-[#e3dfd5] rounded-2xl p-6 space-y-6">
+            <div className="flex items-center justify-between border-b border-[#e3dfd5] pb-4">
+              <h2 className="text-lg font-bold text-[#1c2321] flex items-center gap-2">
+                <Paperclip size={18} className="text-[#0d5c4d]" />
                 Course Materials
               </h2>
               
-              <label className="flex items-center gap-1.5 px-4 py-2 bg-cyan-500 hover:bg-cyan-400 text-black font-semibold text-xs rounded-xl cursor-pointer transition-colors">
+              <label className="btn-tactile-brand flex items-center gap-1.5 px-4 py-2 text-white font-semibold text-xs rounded-xl cursor-pointer transition-colors">
                 <Plus size={14} />
                 Upload Document
                 <input
@@ -442,14 +442,14 @@ function CourseDetailsContent({ courseId }: { courseId: string }) {
             </div>
 
             {isUploading && (
-              <div className="flex items-center gap-3 px-4 py-3 bg-[#0a0a0a] border border-cyan-500/20 text-cyan-400 rounded-xl text-sm">
+              <div className="flex items-center gap-3 px-4 py-3 bg-[#e6f2ef] border border-[#0d5c4d]/20 text-[#0d5c4d] rounded-xl text-sm">
                 <Loader2 size={16} className="animate-spin shrink-0" />
                 Uploading document to course files…
               </div>
             )}
 
             {materials.length === 0 ? (
-              <div className="text-center py-12 bg-[#0a0a0a] border border-white/5 rounded-xl text-slate-500 text-sm">
+              <div className="text-center py-12 bg-[#faf9f5] border border-[#e3dfd5] rounded-xl text-[#646e69] text-sm">
                 No materials uploaded for this course yet. Add documents to scope AI queries!
               </div>
             ) : (
@@ -457,20 +457,20 @@ function CourseDetailsContent({ courseId }: { courseId: string }) {
                 {materials.map((mat) => (
                   <div
                     key={mat.id}
-                    className="flex items-center justify-between p-4 bg-[#0a0a0a] border border-white/5 hover:border-white/10 rounded-2xl transition-all group/mat"
+                    className="flex items-center justify-between p-4 bg-[#faf9f5] border border-[#e3dfd5] hover:border-[#0d5c4d]/30 rounded-2xl transition-all group/mat"
                   >
                     <div
                       onClick={() => handleOpenMaterial(mat.id)}
                       className="flex items-center gap-3 min-w-0 cursor-pointer"
                     >
-                      <div className="p-2.5 bg-[#141414] rounded-lg text-slate-500 group-hover/mat:text-cyan-400 transition-colors">
+                      <div className="p-2.5 bg-white border border-[#e3dfd5] rounded-lg text-[#525d58] group-hover/mat:text-[#0d5c4d] transition-colors">
                         <FileText size={16} />
                       </div>
                       <div className="min-w-0">
-                        <p className="text-sm font-semibold text-slate-200 group-hover/mat:text-white truncate">
+                        <p className="text-sm font-semibold text-[#1c2321] group-hover/mat:text-[#0d5c4d] truncate">
                           {mat.file_name}
                         </p>
-                        <p className="text-[10px] text-slate-500">
+                        <p className="text-[10px] text-[#646e69]">
                           Uploaded on {new Date(mat.created_at).toLocaleDateString()}
                         </p>
                       </div>
@@ -478,13 +478,13 @@ function CourseDetailsContent({ courseId }: { courseId: string }) {
 
                     <div className="flex items-center gap-4 shrink-0">
                       <span className={`text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full ${
-                        mat.status === 'ready' ? 'bg-green-500/10 text-green-400 border border-green-500/20' : 'bg-yellow-500/10 text-yellow-400 border border-yellow-500/20'
+                        mat.status === 'ready' ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-amber-50 text-amber-800 border border-amber-200'
                       }`}>
                         {mat.status}
                       </span>
                       <button
                         onClick={() => handleDeleteMaterial(mat.id)}
-                        className="p-2 bg-[#141414] hover:bg-red-500/10 text-slate-500 hover:text-red-400 border border-white/5 rounded-lg transition-all"
+                        className="p-2 bg-white hover:bg-red-50 text-[#646e69] hover:text-red-600 border border-[#e3dfd5] rounded-lg transition-all"
                         title="Remove Material"
                       >
                         <Trash2 size={13} />
@@ -501,54 +501,54 @@ function CourseDetailsContent({ courseId }: { courseId: string }) {
 
       {/* ─── Edit Course Modal ─── */}
       {editModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm px-4">
-          <div className="w-full max-w-md bg-[#141414] border border-white/10 rounded-3xl p-6 space-y-6">
-            <h2 className="text-xl font-bold text-white">Edit Course Details</h2>
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#1c2321]/35 backdrop-blur-sm px-4">
+          <div className="card-3d w-full max-w-md bg-white border border-[#e3dfd5] rounded-3xl p-6 space-y-6 shadow-modal">
+            <h2 className="text-xl font-bold text-[#1c2321]">Edit Course Details</h2>
             <form onSubmit={handleEditSubmit} className="space-y-4">
               <div className="flex flex-col gap-1.5">
-                <label className="text-xs font-semibold text-slate-400 uppercase tracking-wider">Course Code</label>
+                <label className="text-xs font-semibold text-[#525d58] uppercase tracking-wider">Course Code</label>
                 <input
                   type="text"
                   value={editCode}
                   onChange={(e) => setEditCode(e.target.value)}
                   placeholder="e.g. PHYS 101"
-                  className="bg-[#0a0a0a] border border-white/10 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-cyan-500/50"
+                  className="bg-[#faf9f5] border border-[#e3dfd5] rounded-xl px-4 py-2.5 text-sm text-[#1c2321] focus:outline-none focus:border-[#0d5c4d] focus:bg-white"
                   required
                 />
               </div>
               <div className="flex flex-col gap-1.5">
-                <label className="text-xs font-semibold text-slate-400 uppercase tracking-wider">Course Title</label>
+                <label className="text-xs font-semibold text-[#525d58] uppercase tracking-wider">Course Title</label>
                 <input
                   type="text"
                   value={editTitle}
                   onChange={(e) => setEditTitle(e.target.value)}
                   placeholder="e.g. Intro to Quantum Mechanics"
-                  className="bg-[#0a0a0a] border border-white/10 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-cyan-500/50"
+                  className="bg-[#faf9f5] border border-[#e3dfd5] rounded-xl px-4 py-2.5 text-sm text-[#1c2321] focus:outline-none focus:border-[#0d5c4d] focus:bg-white"
                   required
                 />
               </div>
               <div className="flex flex-col gap-1.5">
-                <label className="text-xs font-semibold text-slate-400 uppercase tracking-wider">Description</label>
+                <label className="text-xs font-semibold text-[#525d58] uppercase tracking-wider">Description</label>
                 <textarea
                   value={editDesc}
                   onChange={(e) => setEditDesc(e.target.value)}
                   placeholder="Course outline or study topics…"
                   rows={3}
-                  className="bg-[#0a0a0a] border border-white/10 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-cyan-500/50 resize-none"
+                  className="bg-[#faf9f5] border border-[#e3dfd5] rounded-xl px-4 py-2.5 text-sm text-[#1c2321] focus:outline-none focus:border-[#0d5c4d] focus:bg-white resize-none"
                 />
               </div>
               <div className="flex gap-3 pt-2">
                 <button
                   type="button"
                   onClick={() => setEditModalOpen(false)}
-                  className="flex-1 py-2.5 bg-[#0a0a0a] border border-white/10 text-slate-400 hover:text-white rounded-xl text-sm font-semibold transition-all"
+                  className="btn-tactile-white flex-1 py-2.5 text-[#525d58] hover:text-[#1c2321] rounded-xl text-sm font-semibold transition-all"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={isSaving}
-                  className="flex-1 py-2.5 bg-cyan-500 hover:bg-cyan-400 disabled:opacity-40 text-black font-semibold rounded-xl text-sm transition-all flex items-center justify-center gap-1.5"
+                  className="btn-tactile-brand flex-1 py-2.5 disabled:opacity-40 text-white font-semibold rounded-xl text-sm transition-all flex items-center justify-center gap-1.5"
                 >
                   {isSaving && <Loader2 size={13} className="animate-spin" />}
                   Save Changes
@@ -561,14 +561,14 @@ function CourseDetailsContent({ courseId }: { courseId: string }) {
 
       {/* ─── Delete Confirmation Modal ─── */}
       {deleteConfirmOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm px-4">
-          <div className="w-full max-w-sm bg-[#141414] border border-white/10 rounded-3xl p-6 text-center space-y-6">
-            <div className="w-12 h-12 rounded-full bg-red-500/10 border border-red-500/20 flex items-center justify-center mx-auto text-red-500">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#1c2321]/35 backdrop-blur-sm px-4">
+          <div className="card-3d w-full max-w-sm bg-white border border-[#e3dfd5] rounded-3xl p-6 text-center space-y-6 shadow-modal">
+            <div className="w-12 h-12 rounded-full bg-red-50 border border-red-200 flex items-center justify-center mx-auto text-red-600">
               <Trash2 size={20} />
             </div>
             <div>
-              <h2 className="text-lg font-bold text-white">Delete Course?</h2>
-              <p className="text-slate-400 text-xs mt-1 leading-relaxed">
+              <h2 className="text-lg font-bold text-[#1c2321]">Delete Course?</h2>
+              <p className="text-[#525d58] text-xs mt-1 leading-relaxed">
                 This action is irreversible. All uploaded materials, sessions logs, and quiz results linked to this course will be dissociated.
               </p>
             </div>
@@ -576,7 +576,7 @@ function CourseDetailsContent({ courseId }: { courseId: string }) {
               <button
                 type="button"
                 onClick={() => setDeleteConfirmOpen(false)}
-                className="flex-1 py-2.5 bg-[#0a0a0a] border border-white/10 text-slate-400 hover:text-white rounded-xl text-sm font-semibold transition-all"
+                className="btn-tactile-white flex-1 py-2.5 text-[#525d58] hover:text-[#1c2321] rounded-xl text-sm font-semibold transition-all"
               >
                 Cancel
               </button>
@@ -584,7 +584,7 @@ function CourseDetailsContent({ courseId }: { courseId: string }) {
                 type="button"
                 onClick={handleDeleteCourse}
                 disabled={isDeleting}
-                className="flex-1 py-2.5 bg-red-500 hover:bg-red-400 disabled:opacity-40 text-white font-semibold rounded-xl text-sm transition-all flex items-center justify-center gap-1.5"
+                className="flex-1 py-2.5 bg-red-600 hover:bg-red-700 disabled:opacity-40 text-white font-semibold rounded-xl text-sm transition-all flex items-center justify-center gap-1.5"
               >
                 {isDeleting && <Loader2 size={13} className="animate-spin" />}
                 Yes, Delete

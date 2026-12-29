@@ -24,7 +24,7 @@ export function Providers({ children, initialSession }: { children: ReactNode; i
 
   return (
     <QueryClientProvider client={queryClient}>
-      <ThemeProvider attribute="class" defaultTheme="dark" enableSystem disableTransitionOnChange>
+      <ThemeProvider attribute="class" defaultTheme="light" forcedTheme="light" disableTransitionOnChange>
         <AuthProvider initialSession={initialSession}>
           <Suspense fallback={null}>
             <AnalyticsTracker />

@@ -125,18 +125,18 @@ function formatFileTypeLabel(fileType: string) {
 
 function getStatusTone(status: UploadedMaterialRecord["status"]) {
   if (status === "ready") {
-    return "border-emerald-300/20 bg-emerald-400/10 text-emerald-100";
+    return "border-emerald-200 bg-emerald-50 text-emerald-700";
   }
 
   if (status === "failed") {
-    return "border-red-300/20 bg-red-400/10 text-red-100";
+    return "border-red-200 bg-red-50 text-red-700";
   }
 
   if (status === "processing") {
-    return "border-cyan-300/20 bg-cyan-400/10 text-cyan-100";
+    return "border-[#0d5c4d]/25 bg-[#e6f2ef] text-[#0d5c4d]";
   }
 
-  return "border-white/10 bg-white/[0.04] text-slate-200";
+  return "border-[#e3dfd5] bg-[#faf9f5] text-[#414a46]";
 }
 
 function getStatusIcon(status: UploadedMaterialRecord["status"]) {
@@ -407,25 +407,25 @@ function UploadWorkspaceContent() {
 
   return (
     <div className="flex h-full min-h-0 w-full flex-col gap-4 lg:flex-row">
-      <aside className="hidden h-full min-h-0 w-[20rem] shrink-0 flex-col rounded-[2rem] border border-white/10 bg-white/[0.03] p-4 shadow-glow lg:flex">
+      <aside className="card-3d hidden h-full min-h-0 w-[20rem] shrink-0 flex-col rounded-[2rem] border border-[#e3dfd5] bg-white p-4 lg:flex">
         <div className="flex items-start justify-between gap-3">
           <div>
-            <p className="text-xs uppercase tracking-[0.3em] text-slate-400">My materials</p>
-            <h2 className="mt-2 text-lg font-semibold text-white">Document library</h2>
+            <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[#0d5c4d]">My materials</p>
+            <h2 className="mt-2 font-heading text-lg font-semibold text-[#1c2321]">Document library</h2>
           </div>
-          <Button type="button" size="icon" onClick={() => createSession()} aria-label="New upload session">
+          <Button type="button" size="icon" variant="primary" onClick={() => createSession()} aria-label="New upload session">
             <Plus className="h-4 w-4" />
           </Button>
         </div>
 
-        <div className="mt-4 flex items-center gap-2 rounded-[1.25rem] border border-white/10 bg-slate-950/40 px-3 py-2">
-          <Search className="h-4 w-4 text-slate-400" />
-          <Input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search sessions" className="border-0 bg-transparent px-0 text-sm text-slate-100 placeholder:text-slate-500 focus-visible:ring-0" />
+        <div className="mt-4 flex items-center gap-2 rounded-[1.25rem] border border-[#e3dfd5] bg-[#faf9f5] px-3 py-2">
+          <Search className="h-4 w-4 text-[#646e69]" />
+          <Input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search sessions" className="border-0 bg-transparent px-0 text-sm text-[#1c2321] placeholder:text-[#828c87] focus-visible:ring-0" />
         </div>
 
         <div className="mt-4 min-h-0 flex-1 space-y-2 overflow-y-auto pr-1">
           {loadingSessions ? (
-            <div className="rounded-[1.25rem] border border-dashed border-white/10 p-4 text-sm text-slate-400">Loading sessions...</div>
+            <div className="rounded-[1.25rem] border border-dashed border-[#e3dfd5] p-4 text-sm text-[#646e69]">Loading sessions...</div>
           ) : filteredSessions.length > 0 ? (
             filteredSessions.map((session) => (
               <button
@@ -433,38 +433,38 @@ function UploadWorkspaceContent() {
                 type="button"
                 onClick={() => setActiveSessionId(session.id)}
                 className={`w-full rounded-[1.5rem] border px-3 py-3 text-left transition-colors ${
-                  session.id === activeSessionId ? "border-cyan-300/25 bg-cyan-400/10" : "border-white/8 bg-white/[0.02] hover:bg-white/[0.05]"
+                  session.id === activeSessionId ? "border-[#0d5c4d]/35 bg-[#e6f2ef]" : "border-[#e3dfd5] bg-[#faf9f5] hover:bg-[#efece6]"
                 }`}
               >
-                <p className="truncate text-sm font-medium text-slate-100">{session.title}</p>
-                <p className="mt-1 line-clamp-2 text-xs leading-5 text-slate-400">{session.topicCategory}</p>
+                <p className="truncate text-sm font-medium text-[#1c2321]">{session.title}</p>
+                <p className="mt-1 line-clamp-2 text-xs leading-5 text-[#646e69]">{session.topicCategory}</p>
               </button>
             ))
           ) : (
-            <div className="rounded-[1.25rem] border border-dashed border-white/10 p-4 text-sm text-slate-400">No sessions yet. Create one to start uploading.</div>
+            <div className="rounded-[1.25rem] border border-dashed border-[#e3dfd5] p-4 text-sm text-[#646e69]">No sessions yet. Create one to start uploading.</div>
           )}
         </div>
       </aside>
 
-      <section className="flex min-h-0 min-w-0 flex-1 flex-col gap-4 overflow-hidden rounded-[2rem] border border-white/10 bg-gradient-to-b from-white/[0.05] to-white/[0.02] p-4 shadow-glow sm:p-6">
-        <div className="flex shrink-0 flex-col gap-4 border-b border-white/10 pb-4 sm:flex-row sm:items-end sm:justify-between">
+      <section className="card-3d flex min-h-0 min-w-0 flex-1 flex-col gap-4 overflow-hidden rounded-[2rem] border border-[#e3dfd5] bg-white p-4 sm:p-6">
+        <div className="flex shrink-0 flex-col gap-4 border-b border-[#e3dfd5] pb-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="text-xs uppercase tracking-[0.3em] text-slate-400">My materials</p>
-            <h1 className="mt-2 text-2xl font-semibold text-white sm:text-3xl">Teach Lerna from your study files</h1>
-            <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-400">
+            <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[#0d5c4d]">My materials</p>
+            <h1 className="mt-2 font-heading text-2xl font-semibold text-[#1c2321] sm:text-3xl">Teach Lerna from your study files</h1>
+            <p className="mt-2 max-w-2xl text-sm leading-6 text-[#525d58]">
               Upload notes, slides, PDFs, documents, and images. Lerna extracts, chunks, embeds, and links them to your tutoring sessions.
             </p>
           </div>
-          <div className="flex items-center gap-2 text-sm text-slate-400">
-            <Clock3 className="h-4 w-4" />
+          <div className="flex items-center gap-2 text-sm text-[#646e69]">
+            <Clock3 className="h-4 w-4 text-[#0d5c4d]" />
             {activeSession ? `${activeMaterials.length} file${activeMaterials.length === 1 ? "" : "s"} in this session` : "No session selected"}
           </div>
         </div>
 
-        {error ? <div className="rounded-[1.5rem] border border-red-500/20 bg-red-500/10 p-3 text-sm text-red-100">{error}</div> : null}
+        {error ? <div className="rounded-[1.5rem] border border-red-200 bg-red-50 p-3 text-sm text-red-800">{error}</div> : null}
 
         <Card
-          className={`border-dashed transition-colors ${dragging ? "border-cyan-300/40 bg-cyan-400/10" : "border-white/15 bg-white/[0.03]"}`}
+          className={`border-dashed transition-colors ${dragging ? "border-[#0d5c4d] bg-[#e6f2ef]/60" : "border-[#d8d3c6] bg-[#faf9f5]"}`}
           onDragOver={(event) => {
             event.preventDefault();
             setDragging(true);
@@ -477,27 +477,27 @@ function UploadWorkspaceContent() {
           }}
         >
           <CardHeader>
-            <CardTitle className="flex items-center gap-2">
-              <UploadCloud className="h-5 w-5 text-cyan-300" />
+            <CardTitle className="flex items-center gap-2 text-[#1c2321]">
+              <UploadCloud className="h-5 w-5 text-[#0d5c4d]" />
               Drop files here
             </CardTitle>
-            <CardDescription>
+            <CardDescription className="text-[#525d58]">
               PDF, DOCX, PPTX, TXT, PNG, JPG, JPEG, and WEBP files are stored privately, processed, and made searchable for tutoring.
             </CardDescription>
           </CardHeader>
           <CardContent>
-            <div className="flex min-h-[220px] flex-col items-center justify-center gap-4 rounded-[2rem] border border-dashed border-white/10 bg-slate-950/30 p-6 text-center">
-              <div className="flex h-16 w-16 items-center justify-center rounded-full border border-white/10 bg-white/[0.04] text-cyan-300">
+            <div className="flex min-h-[220px] flex-col items-center justify-center gap-4 rounded-[2rem] border border-dashed border-[#d8d3c6] bg-white p-6 text-center">
+              <div className="flex h-16 w-16 items-center justify-center rounded-full border border-[#0d5c4d]/20 bg-[#e6f2ef] text-[#0d5c4d]">
                 <FileUp className="h-7 w-7" />
               </div>
               <div className="max-w-xl space-y-2">
-                <p className="text-base font-medium text-white">{activeSession ? activeSession.title : "Create or pick a session first"}</p>
-                <p className="text-sm leading-6 text-slate-400">
+                <p className="text-base font-medium text-[#1c2321]">{activeSession ? activeSession.title : "Create or pick a session first"}</p>
+                <p className="text-sm leading-6 text-[#525d58]">
                   Drag files in, or choose them manually. Lerna will process them into searchable learning chunks after upload.
                 </p>
               </div>
               <div className="flex flex-wrap items-center justify-center gap-3">
-                <Button type="button" onClick={() => fileInputRef.current?.click()} disabled={uploading}>
+                <Button type="button" variant="primary" onClick={() => fileInputRef.current?.click()} disabled={uploading}>
                   {uploading ? <Loader2 className="h-4 w-4 animate-spin" /> : <UploadCloud className="h-4 w-4" />}
                   Select files
                 </Button>
@@ -524,30 +524,30 @@ function UploadWorkspaceContent() {
         </Card>
 
         <div className="grid min-h-0 gap-4 xl:grid-cols-[1.15fr_0.85fr]">
-          <Card className="border-white/10 bg-white/[0.03]">
+          <Card className="border-[#e3dfd5] bg-[#faf9f5]">
             <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <FolderOpen className="h-5 w-5 text-cyan-300" />
+              <CardTitle className="flex items-center gap-2 text-[#1c2321]">
+                <FolderOpen className="h-5 w-5 text-[#0d5c4d]" />
                 Session files
               </CardTitle>
-              <CardDescription>Everything saved in the selected session appears here.</CardDescription>
+              <CardDescription className="text-[#525d58]">Everything saved in the selected session appears here.</CardDescription>
             </CardHeader>
             <CardContent>
               {loadingMaterials ? (
-                <div className="rounded-[1.25rem] border border-dashed border-white/10 p-4 text-sm text-slate-400">Loading uploads...</div>
+                <div className="rounded-[1.25rem] border border-dashed border-[#e3dfd5] p-4 text-sm text-[#646e69]">Loading uploads...</div>
               ) : activeMaterials.length > 0 ? (
                 <div className="space-y-3">
                   {activeMaterials.map((material) => (
-                    <div key={material.id} className="rounded-[1.5rem] border border-white/10 bg-slate-950/30 p-4">
+                    <div key={material.id} className="rounded-[1.5rem] border border-[#e3dfd5] bg-white p-4">
                       <div className="flex items-start justify-between gap-4">
                         <div className="min-w-0">
                           <div className="flex flex-wrap items-center gap-2">
-                            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] text-cyan-200">
+                            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#0d5c4d]/20 bg-[#e6f2ef] text-[#0d5c4d]">
                               <FileText className="h-4 w-4" />
                             </div>
                             <div className="min-w-0">
-                              <p className="truncate font-medium text-white">{material.fileName}</p>
-                              <p className="mt-1 text-xs uppercase tracking-[0.22em] text-slate-400">{formatFileTypeLabel(material.fileType)}</p>
+                              <p className="truncate font-medium text-[#1c2321]">{material.fileName}</p>
+                              <p className="mt-1 text-xs uppercase tracking-[0.22em] text-[#646e69]">{formatFileTypeLabel(material.fileType)}</p>
                             </div>
                           </div>
                           <div className="mt-3 flex flex-wrap items-center gap-2">
@@ -555,13 +555,13 @@ function UploadWorkspaceContent() {
                               {getStatusIcon(material.status)}
                               {material.status}
                             </span>
-                            <span className="rounded-full border border-white/10 bg-white/[0.03] px-2.5 py-1 text-xs text-slate-300">
+                            <span className="rounded-full border border-[#e3dfd5] bg-[#faf9f5] px-2.5 py-1 text-xs text-[#414a46]">
                               {material.chunkCount} chunk{material.chunkCount === 1 ? "" : "s"}
                             </span>
-                            <span className="text-xs text-slate-500">Uploaded {new Date(material.createdAt).toLocaleString()}</span>
+                            <span className="text-xs text-[#646e69]">Uploaded {new Date(material.createdAt).toLocaleString()}</span>
                           </div>
-                          {material.summary ? <p className="mt-3 line-clamp-2 text-sm leading-6 text-slate-400">{material.summary}</p> : null}
-                          {material.errorMessage ? <p className="mt-3 text-sm leading-6 text-red-200">{material.errorMessage}</p> : null}
+                          {material.summary ? <p className="mt-3 line-clamp-2 text-sm leading-6 text-[#525d58]">{material.summary}</p> : null}
+                          {material.errorMessage ? <p className="mt-3 text-sm leading-6 text-red-700">{material.errorMessage}</p> : null}
                         </div>
                         <div className="flex shrink-0 flex-wrap justify-end gap-2">
                           <Button type="button" variant="ghost" size="icon" onClick={() => void handleOpenMaterial(material)} aria-label={`Open ${material.fileName}`}>
@@ -570,7 +570,7 @@ function UploadWorkspaceContent() {
                           <Button type="button" variant="ghost" size="icon" onClick={() => void handleReprocessMaterial(material)} aria-label={`Reprocess ${material.fileName}`}>
                             <RefreshCw className="h-4 w-4" />
                           </Button>
-                          <Button type="button" variant="ghost" size="icon" onClick={() => void handleDeleteMaterial(material)} aria-label={`Delete ${material.fileName}`} className="text-red-200 hover:bg-red-500/10 hover:text-red-100">
+                          <Button type="button" variant="ghost" size="icon" onClick={() => void handleDeleteMaterial(material)} aria-label={`Delete ${material.fileName}`} className="text-red-600 hover:bg-red-50 hover:text-red-700">
                             <Trash2 className="h-4 w-4" />
                           </Button>
                         </div>
@@ -579,37 +579,38 @@ function UploadWorkspaceContent() {
                   ))}
                 </div>
               ) : (
-                <div className="rounded-[1.25rem] border border-dashed border-white/10 p-4 text-sm text-slate-400">
+                <div className="rounded-[1.25rem] border border-dashed border-[#e3dfd5] p-4 text-sm text-[#646e69]">
                   No uploads in this session yet. Add a file and it will be stored here across devices.
                 </div>
               )}
             </CardContent>
           </Card>
 
-          <Card className="border-white/10 bg-white/[0.03]">
+          <Card className="border-[#e3dfd5] bg-[#faf9f5]">
             <CardHeader>
-              <CardTitle>Current session</CardTitle>
-              <CardDescription>Files are linked to the same study session record that chat uses.</CardDescription>
+              <CardTitle className="text-[#1c2321]">Current session</CardTitle>
+              <CardDescription className="text-[#525d58]">Files are linked to the same study session record that chat uses.</CardDescription>
             </CardHeader>
-            <CardContent className="space-y-3 text-sm text-slate-300">
-              <div className="rounded-[1.25rem] border border-white/10 bg-slate-950/30 p-4">
-                <p className="text-xs uppercase tracking-[0.22em] text-slate-500">Session</p>
-                <p className="mt-2 text-base font-medium text-white">{activeSession?.title ?? "No session selected"}</p>
-                <p className="mt-2 text-sm text-slate-400">{activeSession?.topicCategory ?? "Select or create a session to begin."}</p>
+            <CardContent className="space-y-3 text-sm text-[#414a46]">
+              <div className="rounded-[1.25rem] border border-[#e3dfd5] bg-white p-4">
+                <p className="text-xs uppercase tracking-[0.22em] text-[#646e69]">Session</p>
+                <p className="mt-2 text-base font-medium text-[#1c2321]">{activeSession?.title ?? "No session selected"}</p>
+                <p className="mt-2 text-sm text-[#525d58]">{activeSession?.topicCategory ?? "Select or create a session to begin."}</p>
                 {activeSession && (
                   <Button
                     type="button"
+                    variant="primary"
                     onClick={() => router.push(`/chat?sessionId=${activeSession.id}`)}
-                    className="w-full mt-4 bg-cyan-500 hover:bg-cyan-400 text-black font-semibold rounded-xl flex items-center justify-center gap-2"
+                    className="w-full mt-4 rounded-xl flex items-center justify-center gap-2"
                   >
                     <Brain className="h-4 w-4" />
                     Continue Learning
                   </Button>
                 )}
               </div>
-              <div className="rounded-[1.25rem] border border-white/10 bg-slate-950/30 p-4">
-                <p className="text-xs uppercase tracking-[0.22em] text-slate-500">Storage path</p>
-                <p className="mt-2 break-all text-sm text-slate-300">{activeMaterials[0]?.storagePath ?? "A storage path will appear after the first upload."}</p>
+              <div className="rounded-[1.25rem] border border-[#e3dfd5] bg-white p-4">
+                <p className="text-xs uppercase tracking-[0.22em] text-[#646e69]">Storage path</p>
+                <p className="mt-2 break-all text-sm text-[#414a46]">{activeMaterials[0]?.storagePath ?? "A storage path will appear after the first upload."}</p>
               </div>
             </CardContent>
           </Card>

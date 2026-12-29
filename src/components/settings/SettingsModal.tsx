@@ -715,7 +715,7 @@ export function SettingsModal({ isOpen, onClose, initialTab }: SettingsModalProp
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
             onClick={onClose}
-            className="absolute inset-0 bg-black/75 backdrop-blur-md"
+            className="absolute inset-0 bg-[#1c2321]/35 backdrop-blur-md"
             aria-hidden="true"
           />
 
@@ -729,18 +729,18 @@ export function SettingsModal({ isOpen, onClose, initialTab }: SettingsModalProp
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={reduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.96, y: 12 }}
             transition={reduceMotion ? { duration: 0 } : { type: "spring", duration: 0.3, bounce: 0 }}
-            className="relative flex h-[90vh] max-h-[740px] w-full max-w-4xl flex-col overflow-hidden rounded-2xl md:rounded-3xl border border-white/10 bg-[#141414] shadow-2xl"
+            className="card-3d relative flex h-[90vh] max-h-[740px] w-full max-w-4xl flex-col overflow-hidden rounded-2xl md:rounded-3xl border border-[#e3dfd5] bg-white shadow-modal"
           >
             {/* Modal Header */}
-            <div className="flex h-14 shrink-0 items-center justify-between border-b border-white/5 bg-[#141414] px-5 sm:px-6">
-              <h2 id={titleId} className="font-heading text-base font-semibold text-white tracking-tight">
+            <div className="flex h-14 shrink-0 items-center justify-between border-b border-[#e3dfd5] bg-[#faf9f5] px-5 sm:px-6">
+              <h2 id={titleId} className="font-heading text-base font-semibold text-[#1c2321] tracking-tight">
                 Settings
               </h2>
               <button
                 type="button"
                 onClick={onClose}
                 aria-label="Close settings"
-                className="flex h-8 w-8 items-center justify-center rounded-lg text-slate-400 transition-colors hover:bg-white/5 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+                className="flex h-8 w-8 items-center justify-center rounded-lg text-[#646e69] transition-colors hover:bg-[#efece6] hover:text-[#1c2321] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0d5c4d]"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -749,22 +749,22 @@ export function SettingsModal({ isOpen, onClose, initialTab }: SettingsModalProp
             {/* Modal Body: Two Columns */}
             <div className="flex min-h-0 flex-1 flex-col md:flex-row overflow-hidden">
               {/* Left Sidebar */}
-              <div className="flex w-full md:w-56 lg:w-60 shrink-0 flex-col border-b md:border-b-0 md:border-r border-white/5 bg-[#141414] p-3 space-y-3">
+              <div className="flex w-full md:w-56 lg:w-60 shrink-0 flex-col border-b md:border-b-0 md:border-r border-[#e3dfd5] bg-[#faf9f5] p-3 space-y-3">
                 {/* Search Input */}
                 <div className="relative">
-                  <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-500" />
+                  <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#646e69]" />
                   <input
                     type="text"
                     placeholder="Search"
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    className="h-11 w-full rounded-lg bg-[#1f1f23] pl-10 pr-9 text-base text-slate-200 placeholder:text-slate-500 border border-white/5 focus:border-cyan-500/40 focus:outline-none transition-colors md:h-8 md:pl-9 md:pr-7 md:text-xs"
+                    className="h-11 w-full rounded-lg bg-white pl-10 pr-9 text-base text-[#1c2321] placeholder:text-[#828c87] border border-[#e3dfd5] focus:border-[#0d5c4d] focus:outline-none transition-colors md:h-8 md:pl-9 md:pr-7 md:text-xs"
                   />
                   {searchQuery && (
                     <button
                       type="button"
                       onClick={() => setSearchQuery("")}
-                      className="absolute right-1.5 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center text-slate-500 hover:text-slate-300"
+                      className="absolute right-1.5 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center text-[#646e69] hover:text-[#1c2321]"
                     >
                       <X className="h-3.5 w-3.5" />
                     </button>
@@ -774,13 +774,13 @@ export function SettingsModal({ isOpen, onClose, initialTab }: SettingsModalProp
                 {/* Navigation Items (Scrollable if many) */}
                 <div className="flex-1 overflow-x-auto md:overflow-y-auto space-y-2 py-1 scrollbar-none flex md:flex-col">
                   {filteredTabGroups.length === 0 ? (
-                    <div className="px-3 py-6 text-center text-xs text-slate-500">
+                    <div className="px-3 py-6 text-center text-xs text-[#646e69]">
                       No matching settings
                     </div>
                   ) : (
                     filteredTabGroups.map((group, gIdx) => (
                       <div key={gIdx} className="space-y-0.5 flex md:flex-col gap-1 md:gap-0">
-                        {gIdx > 0 && <div className="hidden md:block my-2 h-px bg-white/5" />}
+                        {gIdx > 0 && <div className="hidden md:block my-2 h-px bg-[#e3dfd5]" />}
                         {group.items.map((tab) => {
                           const Icon = tab.icon;
                           const active = activeTab === tab.id;
@@ -791,11 +791,11 @@ export function SettingsModal({ isOpen, onClose, initialTab }: SettingsModalProp
                               onClick={() => setActiveTab(tab.id as SettingsTabId)}
                               className={`flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-medium transition-all text-left whitespace-nowrap shrink-0 md:w-full ${
                                 active
-                                  ? "bg-[#252528] text-white font-semibold shadow-sm"
-                                  : "text-slate-400 hover:bg-white/5 hover:text-slate-200"
+                                  ? "bg-[#e6f2ef] text-[#0d5c4d] font-semibold shadow-sm"
+                                  : "text-[#525d58] hover:bg-[#efece6] hover:text-[#1c2321]"
                               }`}
                             >
-                              <Icon className={`h-4 w-4 shrink-0 ${active ? "text-cyan-400" : "text-slate-400"}`} />
+                              <Icon className={`h-4 w-4 shrink-0 ${active ? "text-[#0d5c4d]" : "text-[#646e69]"}`} />
                               <span>{tab.label}</span>
                             </button>
                           );
@@ -807,34 +807,34 @@ export function SettingsModal({ isOpen, onClose, initialTab }: SettingsModalProp
               </div>
 
               {/* Right Content Area */}
-              <div className="flex-1 overflow-y-auto p-5 sm:p-7 md:p-8 space-y-6 scrollbar-thin bg-[#111215]">
+              <div className="flex-1 overflow-y-auto p-5 sm:p-7 md:p-8 space-y-6 scrollbar-thin bg-white">
                 {/* ACCOUNT TAB */}
                 {activeTab === "account" && (
                   <div className="space-y-6 max-w-2xl animate-in fade-in duration-150">
                     <div>
-                      <h3 className="text-base font-semibold text-white tracking-tight">Profile</h3>
-                      <p className="text-xs text-slate-400 mt-0.5">Manage your identity, academic context, and active sessions.</p>
+                      <h3 className="font-heading text-lg font-semibold text-[#1c2321] tracking-tight">Profile</h3>
+                      <p className="text-xs text-[#525d58] mt-0.5">Manage your identity, academic context, and active sessions.</p>
                     </div>
 
                     {profileMessage && (
-                      <div className="flex items-center gap-2 rounded-xl border border-emerald-500/25 bg-emerald-500/10 p-3 text-xs text-emerald-300">
+                      <div className="flex items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-xs text-emerald-800">
                         <Check className="h-4 w-4 shrink-0" /> {profileMessage}
                       </div>
                     )}
                     {profileError && (
-                      <div className="flex items-center gap-2 rounded-xl border border-red-500/25 bg-red-500/10 p-3 text-xs text-red-300">
+                      <div className="flex items-center gap-2 rounded-xl border border-red-200 bg-red-50 p-3 text-xs text-red-800">
                         <AlertCircle className="h-4 w-4 shrink-0" /> {profileError}
                       </div>
                     )}
 
                     {/* Profile Photo */}
-                    <div className="flex items-center justify-between py-3 border-b border-white/5">
+                    <div className="flex items-center justify-between py-3 border-b border-[#e3dfd5]">
                       <div className="space-y-0.5">
-                        <span className="text-xs font-semibold text-white block">Profile photo</span>
-                        <span className="text-[11px] text-slate-500 block">PNG, JPEG, or WebP, up to 10MB.</span>
+                        <span className="text-xs font-semibold text-[#1c2321] block">Profile photo</span>
+                        <span className="text-[11px] text-[#646e69] block">PNG, JPEG, or WebP, up to 10MB.</span>
                       </div>
                       <div className="flex items-center gap-3">
-                        <div className="flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-tr from-cyan-600 to-cyan-400 font-bold text-white text-sm shadow-md">
+                        <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[#0d5c4d] font-bold text-white text-sm shadow-sm">
                           {userInitials}
                         </div>
                       </div>
@@ -843,46 +843,46 @@ export function SettingsModal({ isOpen, onClose, initialTab }: SettingsModalProp
                     {/* Full Name */}
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4 py-2">
                       <div className="space-y-1.5">
-                        <label className="text-xs font-medium text-slate-300">First name</label>
+                        <label className="text-xs font-medium text-[#414a46]">First name</label>
                         <Input
                           value={firstName}
                           onChange={(e) => setFirstName(e.target.value)}
                           placeholder="e.g. Sara"
-                          className="bg-[#18191d] border-white/10 h-10 text-xs"
+                          className="h-10 text-xs"
                         />
                       </div>
                       <div className="space-y-1.5">
-                        <label className="text-xs font-medium text-slate-300">Last name</label>
+                        <label className="text-xs font-medium text-[#414a46]">Last name</label>
                         <Input
                           value={lastName}
                           onChange={(e) => setLastName(e.target.value)}
                           placeholder="e.g. Connor"
-                          className="bg-[#18191d] border-white/10 h-10 text-xs"
+                          className="h-10 text-xs"
                         />
                       </div>
                     </div>
 
                     {/* What should Lerna call you? */}
                     <div className="space-y-1.5 py-1">
-                      <label className="text-xs font-medium text-slate-300">What should Lerna call you?</label>
+                      <label className="text-xs font-medium text-[#414a46]">What should Lerna call you?</label>
                       <Input
                         value={displayName}
                         onChange={(e) => setDisplayName(e.target.value)}
                         placeholder="Preferred name or nickname"
-                        className="bg-[#18191d] border-white/10 h-10 text-xs"
+                        className="h-10 text-xs"
                       />
                     </div>
 
                     {/* What best describes your work? */}
                     <div className="space-y-1.5 py-1">
-                      <label className="text-xs font-medium text-slate-300">What best describes your work?</label>
+                      <label className="text-xs font-medium text-[#414a46]">What best describes your work?</label>
                       <select
                         value={accountType}
                         onChange={(e) => setAccountType(e.target.value as OnboardingAccountType)}
-                        className="w-full h-10 px-3 rounded-lg border border-white/10 bg-[#18191d] text-xs font-medium text-slate-200 focus:outline-none focus:border-cyan-500/50"
+                        className="w-full h-10 px-3 rounded-lg border border-[#e3dfd5] bg-[#faf9f5] text-xs font-medium text-[#1c2321] focus:outline-none focus:border-[#0d5c4d] focus:bg-white"
                       >
                         {ONBOARDING_ACCOUNT_TYPES.map((type) => (
-                          <option key={type} value={type} className="bg-[#18191d]">
+                          <option key={type} value={type} className="bg-white">
                             {type === "Teacher" ? "Teacher / Educator" : type}
                           </option>
                         ))}
@@ -891,16 +891,16 @@ export function SettingsModal({ isOpen, onClose, initialTab }: SettingsModalProp
 
                     {/* Institution Selector for Students/Teachers/Researchers */}
                     {usesInstitution && (
-                      <div className="space-y-3 rounded-xl border border-white/5 bg-[#141518] p-4">
+                      <div className="space-y-3 rounded-xl border border-[#e3dfd5] bg-[#faf9f5] p-4">
                         <div className="space-y-1.5">
-                          <label className="text-xs font-medium text-slate-300">Institution / School</label>
+                          <label className="text-xs font-medium text-[#414a46]">Institution / School</label>
                           {institution ? (
-                            <div className="flex items-center justify-between p-3 rounded-lg border border-cyan-500/20 bg-cyan-500/5 text-xs">
+                            <div className="flex items-center justify-between p-3 rounded-lg border border-[#0d5c4d]/25 bg-[#e6f2ef] text-xs">
                               <div className="flex items-center gap-2.5 truncate">
-                                <GraduationCap className="h-4 w-4 text-cyan-400 shrink-0" />
+                                <GraduationCap className="h-4 w-4 text-[#0d5c4d] shrink-0" />
                                 <div className="truncate">
-                                  <span className="font-semibold text-white block truncate">{institution}</span>
-                                  <span className="text-[10px] text-slate-500">{institutionType}</span>
+                                  <span className="font-semibold text-[#1c2321] block truncate">{institution}</span>
+                                  <span className="text-[10px] text-[#525d58]">{institutionType}</span>
                                 </div>
                               </div>
                               <Button
@@ -910,7 +910,7 @@ export function SettingsModal({ isOpen, onClose, initialTab }: SettingsModalProp
                                   setInstitution("");
                                   setInstitutionId("");
                                 }}
-                                className="h-7 px-2.5 text-[11px] text-slate-400 hover:text-white"
+                                className="h-7 px-2.5 text-[11px] text-[#525d58] hover:text-[#1c2321]"
                               >
                                 Change
                               </Button>
@@ -918,28 +918,28 @@ export function SettingsModal({ isOpen, onClose, initialTab }: SettingsModalProp
                           ) : (
                             <div className="space-y-2">
                               <div className="relative">
-                                <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-slate-500" />
+                                <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-[#646e69]" />
                                 <Input
                                   value={schoolSearchQuery}
                                   onChange={(e) => setSchoolSearchQuery(e.target.value)}
                                   placeholder={`Search universities or schools...`}
-                                  className="bg-[#18191d] border-white/10 h-10 pl-9 pr-4 text-xs"
+                                  className="h-10 pl-9 pr-4 text-xs"
                                 />
                               </div>
                               {isSearchingSchool && (
-                                <div className="py-2 text-center text-xs text-slate-500">Searching institutions...</div>
+                                <div className="py-2 text-center text-xs text-[#646e69]">Searching institutions...</div>
                               )}
                               {!isSearchingSchool && schoolSearchResults.length > 0 && (
-                                <div className="max-h-40 overflow-y-auto divide-y divide-white/5 rounded-lg border border-white/10 bg-[#18191d]">
+                                <div className="max-h-40 overflow-y-auto divide-y divide-[#e3dfd5] rounded-lg border border-[#e3dfd5] bg-white">
                                   {schoolSearchResults.map((inst) => (
                                     <button
                                       key={inst.id}
                                       type="button"
                                       onClick={() => handleSelectInstitution(inst)}
-                                      className="w-full text-left px-3 py-2 text-xs hover:bg-cyan-500/10 text-slate-200 transition-colors flex items-center justify-between"
+                                      className="w-full text-left px-3 py-2 text-xs hover:bg-[#e6f2ef] text-[#1c2321] transition-colors flex items-center justify-between"
                                     >
                                       <span className="truncate">{inst.name}</span>
-                                      <span className="text-[10px] text-slate-500">{inst.institution_type}</span>
+                                      <span className="text-[10px] text-[#646e69]">{inst.institution_type}</span>
                                     </button>
                                   ))}
                                 </div>
@@ -950,21 +950,21 @@ export function SettingsModal({ isOpen, onClose, initialTab }: SettingsModalProp
 
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                           <div className="space-y-1">
-                            <label className="text-[11px] text-slate-400">Department / Major</label>
+                            <label className="text-[11px] text-[#525d58]">Department / Major</label>
                             <Input
                               value={department}
                               onChange={(e) => setDepartment(e.target.value)}
                               placeholder="e.g. Computer Science"
-                              className="bg-[#18191d] border-white/10 h-9 text-xs"
+                              className="h-9 text-xs"
                             />
                           </div>
                           <div className="space-y-1">
-                            <label className="text-[11px] text-slate-400">Study Level</label>
+                            <label className="text-[11px] text-[#525d58]">Study Level</label>
                             <Input
                               value={studyLevel}
                               onChange={(e) => setStudyLevel(e.target.value)}
                               placeholder="e.g. Undergraduate"
-                              className="bg-[#18191d] border-white/10 h-9 text-xs"
+                              className="h-9 text-xs"
                             />
                           </div>
                         </div>
@@ -973,42 +973,42 @@ export function SettingsModal({ isOpen, onClose, initialTab }: SettingsModalProp
 
                     {/* Professional fields */}
                     {accountType === "Professional" && (
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 rounded-xl border border-white/5 bg-[#141518] p-4">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 rounded-xl border border-[#e3dfd5] bg-[#faf9f5] p-4">
                         <div className="space-y-1">
-                          <label className="text-[11px] text-slate-400">Company</label>
+                          <label className="text-[11px] text-[#525d58]">Company</label>
                           <Input
                             value={company}
                             onChange={(e) => setCompany(e.target.value)}
                             placeholder="e.g. Acme Corp"
-                            className="bg-[#18191d] border-white/10 h-9 text-xs"
+                            className="h-9 text-xs"
                           />
                         </div>
                         <div className="space-y-1">
-                          <label className="text-[11px] text-slate-400">Role / Title</label>
+                          <label className="text-[11px] text-[#525d58]">Role / Title</label>
                           <Input
                             value={occupation}
                             onChange={(e) => setOccupation(e.target.value)}
                             placeholder="e.g. Product Designer"
-                            className="bg-[#18191d] border-white/10 h-9 text-xs"
+                            className="h-9 text-xs"
                           />
                         </div>
                       </div>
                     )}
 
                     {/* Account ID / Organization ID */}
-                    <div className="flex items-center justify-between py-3 border-y border-white/5">
-                      <span className="text-xs font-medium text-slate-300">Account ID</span>
+                    <div className="flex items-center justify-between py-3 border-y border-[#e3dfd5]">
+                      <span className="text-xs font-medium text-[#414a46]">Account ID</span>
                       <div className="flex items-center gap-2">
-                        <code className="rounded bg-[#1a1c22] px-2 py-1 font-mono text-[11px] text-slate-400 border border-white/5">
+                        <code className="rounded bg-[#faf9f5] px-2 py-1 font-mono text-[11px] text-[#525d58] border border-[#e3dfd5]">
                           {user?.id || "N/A"}
                         </code>
                         <button
                           type="button"
                           onClick={handleCopyUserId}
                           title="Copy Account ID"
-                          className="flex h-7 w-7 items-center justify-center rounded-lg text-slate-400 hover:bg-white/5 hover:text-white transition-colors"
+                          className="flex h-7 w-7 items-center justify-center rounded-lg text-[#525d58] hover:bg-[#efece6] hover:text-[#1c2321] transition-colors"
                         >
-                          {copiedId ? <Check className="h-3.5 w-3.5 text-cyan-400" /> : <Copy className="h-3.5 w-3.5" />}
+                          {copiedId ? <Check className="h-3.5 w-3.5 text-[#0d5c4d]" /> : <Copy className="h-3.5 w-3.5" />}
                         </button>
                       </div>
                     </div>
@@ -1016,36 +1016,36 @@ export function SettingsModal({ isOpen, onClose, initialTab }: SettingsModalProp
                     {/* Where you're logged in */}
                     <div className="space-y-3 pt-2">
                       <div className="flex items-center justify-between">
-                        <span className="text-xs font-semibold text-white">Where you&apos;re logged in</span>
+                        <span className="text-xs font-semibold text-[#1c2321]">Where you&apos;re logged in</span>
                         <Button
                           type="button"
                           variant="ghost"
                           onClick={handleLogoutAllDevices}
-                          className="h-8 px-3 text-xs text-red-400 hover:text-red-300 hover:bg-red-500/10 border border-red-500/20"
+                          className="h-8 px-3 text-xs text-red-700 hover:text-red-800 hover:bg-red-50 border border-red-200"
                         >
                           Log out of all devices
                         </Button>
                       </div>
 
-                      <div className="rounded-xl border border-white/5 bg-[#16171b] overflow-hidden text-xs">
+                      <div className="rounded-xl border border-[#e3dfd5] bg-[#faf9f5] overflow-hidden text-xs">
                         <div className="flex items-center justify-between p-3.5">
                           <div className="flex items-center gap-3">
-                            <Monitor className="h-4 w-4 text-cyan-400 shrink-0" />
+                            <Monitor className="h-4 w-4 text-[#0d5c4d] shrink-0" />
                             <div>
-                              <div className="flex items-center gap-2 font-medium text-white">
+                              <div className="flex items-center gap-2 font-medium text-[#1c2321]">
                                 <span>{currentDevice.browser} ({currentDevice.os})</span>
-                                <span className="rounded-full bg-cyan-500/10 border border-cyan-500/20 px-2 py-0.5 text-[9px] font-bold text-cyan-400">
+                                <span className="rounded-full bg-[#e6f2ef] border border-[#0d5c4d]/20 px-2 py-0.5 text-[9px] font-bold text-[#0d5c4d]">
                                   Current
                                 </span>
                               </div>
-                              <span className="text-[11px] text-slate-500">
+                              <span className="text-[11px] text-[#646e69]">
                                 {profile?.country ? `${profile.country}` : "Active Session"}
                               </span>
                             </div>
                           </div>
-                          <div className="text-right text-[11px] text-slate-400">
+                          <div className="text-right text-[11px] text-[#525d58]">
                             <div>Signed in: {user?.created_at ? new Date(user.created_at).toLocaleDateString() : "Active"}</div>
-                            <div className="text-slate-500">Last active: Just now</div>
+                            <div className="text-[#646e69]">Last active: Just now</div>
                           </div>
                         </div>
                       </div>
@@ -1057,7 +1057,8 @@ export function SettingsModal({ isOpen, onClose, initialTab }: SettingsModalProp
                         type="button"
                         onClick={handleSaveProfile}
                         disabled={savingProfile}
-                        className="h-10 px-6 rounded-lg bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-xs shadow-glow transition-all"
+                        variant="primary"
+                        className="h-10 px-6 rounded-lg font-bold text-xs transition-all"
                       >
                         {savingProfile ? (
                           <>
@@ -1075,40 +1076,41 @@ export function SettingsModal({ isOpen, onClose, initialTab }: SettingsModalProp
                 {activeTab === "billing" && (
                   <div className="space-y-6 max-w-2xl animate-in fade-in duration-150">
                     <div>
-                      <h3 className="text-base font-semibold text-white tracking-tight">Billing & Plans</h3>
-                      <p className="text-xs text-slate-400 mt-0.5">Manage your current subscription, quotas, and invoices.</p>
+                      <h3 className="font-heading text-lg font-semibold text-[#1c2321] tracking-tight">Billing & Plans</h3>
+                      <p className="text-xs text-[#525d58] mt-0.5">Manage your current subscription, quotas, and invoices.</p>
                     </div>
 
                     {/* Current Plan Card */}
-                    <div className="p-5 rounded-2xl border border-cyan-500/20 bg-gradient-to-br from-cyan-500/10 to-transparent space-y-4">
+                    <div className="p-5 rounded-2xl border border-[#0d5c4d]/25 bg-[#e6f2ef]/60 space-y-4">
                       <div className="flex justify-between items-start">
                         <div>
-                          <span className="text-[10px] text-slate-400 font-bold uppercase tracking-wider block">Current plan</span>
-                          <h4 className="text-xl font-bold text-white capitalize mt-0.5 flex items-center gap-2">
+                          <span className="text-[10px] text-[#525d58] font-bold uppercase tracking-wider block">Current plan</span>
+                          <h4 className="text-xl font-bold text-[#1c2321] capitalize mt-0.5 flex items-center gap-2">
                             Lerna {String(profile?.plan || quotaUsage?.plan || "Free")}
-                            <span className="text-[10px] px-2 py-0.5 bg-cyan-500/15 text-cyan-400 rounded-full font-bold border border-cyan-500/20">
+                            <span className="text-[10px] px-2 py-0.5 bg-[#0d5c4d] text-white rounded-full font-bold">
                               Active
                             </span>
                           </h4>
                         </div>
                         <div className="text-right">
-                          <span className="text-2xl font-bold text-white">
+                          <span className="text-2xl font-bold text-[#1c2321]">
                             {quotaUsage?.plan === "premium" ? "₦9,900" :
                              quotaUsage?.plan === "pro" ? "₦5,200" : "₦0"}
                           </span>
-                          <span className="text-xs text-slate-500 font-normal">/month</span>
+                          <span className="text-xs text-[#525d58] font-normal">/month</span>
                         </div>
                       </div>
 
-                      <div className="grid grid-cols-2 gap-3 text-xs text-slate-400 pt-3 border-t border-white/5">
-                        <div>Billing Cycle: <strong className="text-white capitalize">{quotaUsage?.subscription?.billingCycle || "Monthly"}</strong></div>
-                        <div>Status: <strong className="text-white capitalize">{quotaUsage?.subscription?.subscriptionStatus || "Active"}</strong></div>
+                      <div className="grid grid-cols-2 gap-3 text-xs text-[#525d58] pt-3 border-t border-[#0d5c4d]/15">
+                        <div>Billing Cycle: <strong className="text-[#1c2321] capitalize">{quotaUsage?.subscription?.billingCycle || "Monthly"}</strong></div>
+                        <div>Status: <strong className="text-[#1c2321] capitalize">{quotaUsage?.subscription?.subscriptionStatus || "Active"}</strong></div>
                       </div>
 
                       {profile?.plan !== "pro" && profile?.plan !== "premium" && (
                         <Button
                           onClick={() => { setPaymentPlan("pro"); setPaymentOpen(true); }}
-                          className="w-full h-10 bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-xs rounded-lg flex items-center justify-center gap-2"
+                          variant="primary"
+                          className="w-full h-10 font-bold text-xs rounded-lg flex items-center justify-center gap-2"
                         >
                           <Sparkles className="h-3.5 w-3.5" /> Upgrade to Pro Tier (₦5,200/mo)
                         </Button>
@@ -1117,7 +1119,7 @@ export function SettingsModal({ isOpen, onClose, initialTab }: SettingsModalProp
 
                     {/* Usage Progress Bars */}
                     <div className="space-y-3">
-                      <span className="text-xs font-semibold text-white block">Resource Usage & Quotas</span>
+                      <span className="text-xs font-semibold text-[#1c2321] block">Resource Usage & Quotas</span>
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         {[
                           { label: "AI Requests", used: quotaUsage?.usage?.aiRequests || 0, limit: quotaUsage?.limits?.aiRequests || 100 },
@@ -1125,13 +1127,13 @@ export function SettingsModal({ isOpen, onClose, initialTab }: SettingsModalProp
                           { label: "Flashcards Created", used: quotaUsage?.usage?.flashcards || 0, limit: quotaUsage?.limits?.flashcards || 50 },
                           { label: "Document Storage", used: formatBytes(quotaUsage?.usage?.storageBytes || 0), limit: formatBytes(quotaUsage?.limits?.storage || 52428800) },
                         ].map((item, idx) => (
-                          <div key={idx} className="p-3.5 rounded-xl border border-white/5 bg-[#16171b] space-y-1.5">
+                          <div key={idx} className="p-3.5 rounded-xl border border-[#e3dfd5] bg-[#faf9f5] space-y-1.5">
                             <div className="flex justify-between text-xs">
-                              <span className="text-slate-400 font-medium">{item.label}</span>
-                              <span className="text-slate-500 text-[11px]">{item.used} / {item.limit}</span>
+                              <span className="text-[#414a46] font-medium">{item.label}</span>
+                              <span className="text-[#646e69] text-[11px]">{item.used} / {item.limit}</span>
                             </div>
-                            <div className="h-1.5 w-full bg-white/5 rounded-full overflow-hidden">
-                              <div className="h-full bg-cyan-400 transition-all duration-300" style={{ width: `35%` }} />
+                            <div className="h-1.5 w-full bg-[#e3dfd5] rounded-full overflow-hidden">
+                              <div className="h-full bg-[#0d5c4d] transition-all duration-300" style={{ width: `35%` }} />
                             </div>
                           </div>
                         ))}
@@ -1139,21 +1141,21 @@ export function SettingsModal({ isOpen, onClose, initialTab }: SettingsModalProp
                     </div>
 
                     {/* Coupon Redemption */}
-                    <div className="p-4 rounded-xl border border-white/5 bg-[#16171b] space-y-3">
+                    <div className="p-4 rounded-xl border border-[#e3dfd5] bg-[#faf9f5] space-y-3">
                       <div className="space-y-0.5">
-                        <span className="text-xs font-semibold text-white block">Redeem promotional coupon</span>
-                        <span className="text-[11px] text-slate-500 block">Apply access vouchers or student grants.</span>
+                        <span className="text-xs font-semibold text-[#1c2321] block">Redeem promotional coupon</span>
+                        <span className="text-[11px] text-[#646e69] block">Apply access vouchers or student grants.</span>
                       </div>
-                      {couponMessage && <div className="text-xs text-emerald-400">{couponMessage}</div>}
-                      {couponError && <div className="text-xs text-red-400">{couponError}</div>}
+                      {couponMessage && <div className="text-xs text-emerald-700">{couponMessage}</div>}
+                      {couponError && <div className="text-xs text-red-700">{couponError}</div>}
                       <form onSubmit={handleRedeemCoupon} className="flex gap-2">
                         <Input
                           placeholder="ENTER CODE"
                           value={couponCode}
                           onChange={(e) => setCouponCode(e.target.value)}
-                          className="bg-[#121316] border-white/10 uppercase text-xs h-9"
+                          className="uppercase text-xs h-9"
                         />
-                        <Button type="submit" disabled={redeemingCoupon} className="h-9 px-4 bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-xs">
+                        <Button type="submit" disabled={redeemingCoupon} variant="primary" className="h-9 px-4 font-bold text-xs">
                           {redeemingCoupon ? "Applying…" : "Apply"}
                         </Button>
                       </form>
@@ -1161,20 +1163,20 @@ export function SettingsModal({ isOpen, onClose, initialTab }: SettingsModalProp
 
                     {/* Invoices */}
                     <div className="space-y-2.5">
-                      <span className="text-xs font-semibold text-white block">Recent Invoices</span>
+                      <span className="text-xs font-semibold text-[#1c2321] block">Recent Invoices</span>
                       {invoices.length === 0 ? (
-                        <div className="p-4 rounded-xl border border-white/5 bg-[#16171b] text-center text-xs text-slate-500 italic">
+                        <div className="p-4 rounded-xl border border-[#e3dfd5] bg-[#faf9f5] text-center text-xs text-[#646e69] italic">
                           No invoices generated yet.
                         </div>
                       ) : (
-                        <div className="divide-y divide-white/5 rounded-xl border border-white/5 bg-[#16171b] overflow-hidden text-xs">
+                        <div className="divide-y divide-[#e3dfd5] rounded-xl border border-[#e3dfd5] bg-[#faf9f5] overflow-hidden text-xs">
                           {invoices.map((inv) => (
                             <div key={inv.id} className="p-3 flex justify-between items-center">
                               <div>
-                                <span className="font-mono text-white block">{inv.invoice_number}</span>
-                                <span className="text-[10px] text-slate-500">{new Date(inv.issued_at).toLocaleDateString()}</span>
+                                <span className="font-mono text-[#1c2321] block">{inv.invoice_number}</span>
+                                <span className="text-[10px] text-[#646e69]">{new Date(inv.issued_at).toLocaleDateString()}</span>
                               </div>
-                              <span className="font-semibold text-cyan-400">{inv.amount} {inv.currency}</span>
+                              <span className="font-semibold text-[#0d5c4d]">{inv.amount} {inv.currency}</span>
                             </div>
                           ))}
                         </div>
@@ -1187,17 +1189,17 @@ export function SettingsModal({ isOpen, onClose, initialTab }: SettingsModalProp
                 {activeTab === "appearance" && (
                   <div className="space-y-6 max-w-2xl animate-in fade-in duration-150">
                     <div>
-                      <h3 className="text-base font-semibold text-white tracking-tight">Appearance</h3>
-                      <p className="text-xs text-slate-400 mt-0.5">Customize theme, interface density, and visual accessibility.</p>
+                      <h3 className="font-heading text-lg font-semibold text-[#1c2321] tracking-tight">Appearance</h3>
+                      <p className="text-xs text-[#525d58] mt-0.5">Customize theme, interface density, and visual accessibility.</p>
                     </div>
 
                     <div className="space-y-3">
-                      <span className="text-xs font-medium text-slate-300 block">Theme selection</span>
+                      <span className="text-xs font-medium text-[#414a46] block">Theme selection</span>
                       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                         {[
-                          { id: "dark", label: "Dark (Default)", desc: "Deep charcoal with cyan accents" },
-                          { id: "midnight", label: "Midnight", desc: "Pure OLED black theme" },
-                          { id: "system", label: "System Sync", desc: "Match operating system mode" },
+                          { id: "light", label: "Studio Light (Default)", desc: "Warm Alabaster with emerald-spruce accents" },
+                          { id: "paper", label: "Warm Paper", desc: "Soft editorial reading contrast" },
+                          { id: "system", label: "Lerna Studio Sync", desc: "Match your workspace defaults" },
                         ].map((t) => (
                           <button
                             key={t.id}
@@ -1205,14 +1207,14 @@ export function SettingsModal({ isOpen, onClose, initialTab }: SettingsModalProp
                             onClick={() => setPreferredTheme(t.id)}
                             className={`p-3.5 rounded-xl text-left border transition-all ${
                               preferredTheme === t.id
-                                ? "border-cyan-500/50 bg-cyan-500/10 shadow-sm"
-                                : "border-white/5 bg-[#16171b] hover:border-white/20"
+                                ? "border-[#0d5c4d] bg-[#e6f2ef] shadow-sm"
+                                : "border-[#e3dfd5] bg-[#faf9f5] hover:border-[#0d5c4d]/35"
                             }`}
                           >
-                            <span className={`text-xs font-bold block ${preferredTheme === t.id ? "text-cyan-400" : "text-white"}`}>
+                            <span className={`text-xs font-bold block ${preferredTheme === t.id ? "text-[#0d5c4d]" : "text-[#1c2321]"}`}>
                               {t.label}
                             </span>
-                            <span className="text-[10px] text-slate-500 mt-0.5 block">{t.desc}</span>
+                            <span className="text-[10px] text-[#646e69] mt-0.5 block">{t.desc}</span>
                           </button>
                         ))}
                       </div>
@@ -1223,7 +1225,8 @@ export function SettingsModal({ isOpen, onClose, initialTab }: SettingsModalProp
                         type="button"
                         onClick={handleSaveProfile}
                         disabled={savingProfile}
-                        className="h-10 px-6 rounded-lg bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-xs"
+                        variant="primary"
+                        className="h-10 px-6 rounded-lg font-bold text-xs"
                       >
                         {savingProfile ? "Saving…" : "Save Appearance"}
                       </Button>
@@ -1235,18 +1238,18 @@ export function SettingsModal({ isOpen, onClose, initialTab }: SettingsModalProp
                 {activeTab === "preferences" && (
                   <div className="space-y-6 max-w-2xl animate-in fade-in duration-150">
                     <div>
-                      <h3 className="text-base font-semibold text-white tracking-tight">Your Lerna</h3>
-                      <p className="text-xs text-slate-400 mt-0.5">Control how your AI tutor formats lessons, explanations, and quizzes.</p>
+                      <h3 className="font-heading text-lg font-semibold text-[#1c2321] tracking-tight">Your Lerna</h3>
+                      <p className="text-xs text-[#525d58] mt-0.5">Control how your AI tutor formats lessons, explanations, and quizzes.</p>
                     </div>
 
                     <div className="space-y-4">
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div className="space-y-1.5">
-                          <label className="text-xs font-medium text-slate-300">Teaching Style</label>
+                          <label className="text-xs font-medium text-[#414a46]">Teaching Style</label>
                           <select
                             value={teachingStyle}
                             onChange={(e) => setTeachingStyle(e.target.value)}
-                            className="w-full h-10 px-3 rounded-lg border border-white/10 bg-[#18191d] text-xs text-slate-200"
+                            className="w-full h-10 px-3 rounded-lg border border-[#e3dfd5] bg-[#faf9f5] text-xs text-[#1c2321]"
                           >
                             <option value="Beginner">Beginner (Simpler analogies)</option>
                             <option value="Intermediate">Intermediate (Standard)</option>
@@ -1254,11 +1257,11 @@ export function SettingsModal({ isOpen, onClose, initialTab }: SettingsModalProp
                           </select>
                         </div>
                         <div className="space-y-1.5">
-                          <label className="text-xs font-medium text-slate-300">Difficulty Threshold</label>
+                          <label className="text-xs font-medium text-[#414a46]">Difficulty Threshold</label>
                           <select
                             value={difficulty}
                             onChange={(e) => setDifficulty(e.target.value)}
-                            className="w-full h-10 px-3 rounded-lg border border-white/10 bg-[#18191d] text-xs text-slate-200"
+                            className="w-full h-10 px-3 rounded-lg border border-[#e3dfd5] bg-[#faf9f5] text-xs text-[#1c2321]"
                           >
                             <option value="Easy">Easy</option>
                             <option value="Medium">Medium</option>
@@ -1269,11 +1272,11 @@ export function SettingsModal({ isOpen, onClose, initialTab }: SettingsModalProp
 
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div className="space-y-1.5">
-                          <label className="text-xs font-medium text-slate-300">Preferred Quiz Format</label>
+                          <label className="text-xs font-medium text-[#414a46]">Preferred Quiz Format</label>
                           <select
                             value={preferredQuizFormat}
                             onChange={(e) => setPreferredQuizFormat(e.target.value)}
-                            className="w-full h-10 px-3 rounded-lg border border-white/10 bg-[#18191d] text-xs text-slate-200"
+                            className="w-full h-10 px-3 rounded-lg border border-[#e3dfd5] bg-[#faf9f5] text-xs text-[#1c2321]"
                           >
                             <option value="Mixed">Mixed Questions</option>
                             <option value="Multiple Choice">Multiple Choice Only</option>
@@ -1282,11 +1285,11 @@ export function SettingsModal({ isOpen, onClose, initialTab }: SettingsModalProp
                           </select>
                         </div>
                         <div className="space-y-1.5">
-                          <label className="text-xs font-medium text-slate-300">Response Detail Length</label>
+                          <label className="text-xs font-medium text-[#414a46]">Response Detail Length</label>
                           <select
                             value={responseLength}
                             onChange={(e) => setResponseLength(e.target.value)}
-                            className="w-full h-10 px-3 rounded-lg border border-white/10 bg-[#18191d] text-xs text-slate-200"
+                            className="w-full h-10 px-3 rounded-lg border border-[#e3dfd5] bg-[#faf9f5] text-xs text-[#1c2321]"
                           >
                             <option value="Short">Concise & Bulleted</option>
                             <option value="Medium">Medium & Balanced</option>
@@ -1297,11 +1300,11 @@ export function SettingsModal({ isOpen, onClose, initialTab }: SettingsModalProp
 
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div className="space-y-1.5">
-                          <label className="text-xs font-medium text-slate-300">Preferred Language</label>
+                          <label className="text-xs font-medium text-[#414a46]">Preferred Language</label>
                           <select
                             value={preferredLanguage}
                             onChange={(e) => setPreferredLanguage(e.target.value)}
-                            className="w-full h-10 px-3 rounded-lg border border-white/10 bg-[#18191d] text-xs text-slate-200"
+                            className="w-full h-10 px-3 rounded-lg border border-[#e3dfd5] bg-[#faf9f5] text-xs text-[#1c2321]"
                           >
                             <option value="English">English</option>
                             <option value="French">French</option>
@@ -1311,11 +1314,11 @@ export function SettingsModal({ isOpen, onClose, initialTab }: SettingsModalProp
                           </select>
                         </div>
                         <div className="space-y-1.5">
-                          <label className="text-xs font-medium text-slate-300">Voice Synthesis Accent</label>
+                          <label className="text-xs font-medium text-[#414a46]">Voice Synthesis Accent</label>
                           <select
                             value={voicePreference}
                             onChange={(e) => setVoicePreference(e.target.value)}
-                            className="w-full h-10 px-3 rounded-lg border border-white/10 bg-[#18191d] text-xs text-slate-200"
+                            className="w-full h-10 px-3 rounded-lg border border-[#e3dfd5] bg-[#faf9f5] text-xs text-[#1c2321]"
                           >
                             <option value="Default">Default Warm Accent</option>
                             <option value="Female">Clear Female Accent</option>
@@ -1330,7 +1333,8 @@ export function SettingsModal({ isOpen, onClose, initialTab }: SettingsModalProp
                         type="button"
                         onClick={handleSaveProfile}
                         disabled={savingProfile}
-                        className="h-10 px-6 rounded-lg bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-xs"
+                        variant="primary"
+                        className="h-10 px-6 rounded-lg font-bold text-xs"
                       >
                         {savingProfile ? "Saving…" : "Save Learning Settings"}
                       </Button>
@@ -1342,8 +1346,8 @@ export function SettingsModal({ isOpen, onClose, initialTab }: SettingsModalProp
                 {activeTab === "capabilities" && (
                   <div className="space-y-6 max-w-2xl animate-in fade-in duration-150">
                     <div>
-                      <h3 className="text-base font-semibold text-white tracking-tight">AI Capabilities</h3>
-                      <p className="text-xs text-slate-400 mt-0.5">Underlying intelligence models and context grounding engines.</p>
+                      <h3 className="font-heading text-lg font-semibold text-[#1c2321] tracking-tight">AI Capabilities</h3>
+                      <p className="text-xs text-[#525d58] mt-0.5">Underlying intelligence models and context grounding engines.</p>
                     </div>
 
                     <div className="space-y-3">
@@ -1353,12 +1357,12 @@ export function SettingsModal({ isOpen, onClose, initialTab }: SettingsModalProp
                         { title: "KaTeX Mathematical Rendering", desc: "Renders formulas, integrals, and scientific notation in real time.", active: true },
                         { title: "Optical Character Recognition (OCR)", desc: "Transcribes mathematical worksheets and handwritten questions automatically.", active: true },
                       ].map((cap, i) => (
-                        <div key={i} className="flex items-center justify-between p-3.5 rounded-xl border border-white/5 bg-[#16171b]">
+                        <div key={i} className="flex items-center justify-between p-3.5 rounded-xl border border-[#e3dfd5] bg-[#faf9f5]">
                           <div className="space-y-0.5">
-                            <span className="text-xs font-semibold text-white block">{cap.title}</span>
-                            <span className="text-[11px] text-slate-500 block">{cap.desc}</span>
+                            <span className="text-xs font-semibold text-[#1c2321] block">{cap.title}</span>
+                            <span className="text-[11px] text-[#646e69] block">{cap.desc}</span>
                           </div>
-                          <span className="text-xs font-bold text-cyan-400 flex items-center gap-1">
+                          <span className="text-xs font-bold text-[#0d5c4d] flex items-center gap-1 shrink-0">
                             <CheckCircle2 className="h-4 w-4" /> Enabled
                           </span>
                         </div>
@@ -1371,8 +1375,8 @@ export function SettingsModal({ isOpen, onClose, initialTab }: SettingsModalProp
                 {activeTab === "notifications" && (
                   <div className="space-y-6 max-w-2xl animate-in fade-in duration-150">
                     <div>
-                      <h3 className="text-base font-semibold text-white tracking-tight">Notifications</h3>
-                      <p className="text-xs text-slate-400 mt-0.5">Configure study reminders and security alert emails.</p>
+                      <h3 className="font-heading text-lg font-semibold text-[#1c2321] tracking-tight">Notifications</h3>
+                      <p className="text-xs text-[#525d58] mt-0.5">Configure study reminders and security alert emails.</p>
                     </div>
 
                     <div className="space-y-3">
@@ -1396,20 +1400,20 @@ export function SettingsModal({ isOpen, onClose, initialTab }: SettingsModalProp
                           setter: setSecurityAlertsEnabled,
                         },
                       ].map((item, idx) => (
-                        <div key={idx} className="flex items-center justify-between p-3.5 rounded-xl border border-white/5 bg-[#16171b]">
+                        <div key={idx} className="flex items-center justify-between p-3.5 rounded-xl border border-[#e3dfd5] bg-[#faf9f5]">
                           <div className="space-y-0.5">
-                            <span className="text-xs font-semibold text-white block">{item.label}</span>
-                            <span className="text-[11px] text-slate-500 block">{item.desc}</span>
+                            <span className="text-xs font-semibold text-[#1c2321] block">{item.label}</span>
+                            <span className="text-[11px] text-[#646e69] block">{item.desc}</span>
                           </div>
                           <button
                             type="button"
                             onClick={() => item.setter(!item.state)}
                             className={`relative h-5 w-10 shrink-0 rounded-full transition-colors ${
-                              item.state ? "bg-cyan-500" : "bg-white/10"
+                              item.state ? "bg-[#0d5c4d]" : "bg-[#dcd7ca]"
                             }`}
                           >
                             <div
-                              className={`absolute top-0.5 left-0.5 h-4 w-4 rounded-full bg-slate-950 transition-transform ${
+                              className={`absolute top-0.5 left-0.5 h-4 w-4 rounded-full bg-white shadow-sm transition-transform ${
                                 item.state ? "translate-x-5" : ""
                               }`}
                             />
@@ -1423,7 +1427,8 @@ export function SettingsModal({ isOpen, onClose, initialTab }: SettingsModalProp
                         type="button"
                         onClick={handleSaveProfile}
                         disabled={savingProfile}
-                        className="h-10 px-6 rounded-lg bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-xs"
+                        variant="primary"
+                        className="h-10 px-6 rounded-lg font-bold text-xs"
                       >
                         {savingProfile ? "Saving…" : "Save Notification Preferences"}
                       </Button>
@@ -1435,77 +1440,77 @@ export function SettingsModal({ isOpen, onClose, initialTab }: SettingsModalProp
                 {activeTab === "security" && (
                   <div className="space-y-6 max-w-2xl animate-in fade-in duration-150">
                     <div>
-                      <h3 className="text-base font-semibold text-white tracking-tight">Privacy & Security</h3>
-                      <p className="text-xs text-slate-400 mt-0.5">Manage authentication credentials, change email, and secure sessions.</p>
+                      <h3 className="font-heading text-lg font-semibold text-[#1c2321] tracking-tight">Privacy & Security</h3>
+                      <p className="text-xs text-[#525d58] mt-0.5">Manage authentication credentials, change email, and secure sessions.</p>
                     </div>
 
                     {/* Change Email */}
-                    <form onSubmit={handleUpdateEmail} className="p-4 rounded-xl border border-white/5 bg-[#16171b] space-y-3">
-                      <span className="text-xs font-semibold text-white block">Change Login Email</span>
-                      {emailMessage && <div className="text-xs text-emerald-400">{emailMessage}</div>}
-                      {emailError && <div className="text-xs text-red-400">{emailError}</div>}
+                    <form onSubmit={handleUpdateEmail} className="p-4 rounded-xl border border-[#e3dfd5] bg-[#faf9f5] space-y-3">
+                      <span className="text-xs font-semibold text-[#1c2321] block">Change Login Email</span>
+                      {emailMessage && <div className="text-xs text-emerald-700">{emailMessage}</div>}
+                      {emailError && <div className="text-xs text-red-700">{emailError}</div>}
                       <div className="space-y-1">
-                        <label className="text-[11px] text-slate-400">Current email: {user?.email}</label>
+                        <label className="text-[11px] text-[#525d58]">Current email: {user?.email}</label>
                         <Input
                           type="email"
                           placeholder="New email address"
                           value={newEmail}
                           onChange={(e) => setNewEmail(e.target.value)}
-                          className="bg-[#121316] border-white/10 text-xs h-9"
+                          className="text-xs h-9"
                           required
                         />
                       </div>
-                      <Button type="submit" disabled={updatingEmail} className="h-8 px-4 bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-xs">
+                      <Button type="submit" disabled={updatingEmail} variant="primary" className="h-8 px-4 font-bold text-xs">
                         {updatingEmail ? "Sending link…" : "Update Email"}
                       </Button>
                     </form>
 
                     {/* Change Password */}
-                    <form onSubmit={handleChangePassword} className="p-4 rounded-xl border border-white/5 bg-[#16171b] space-y-3">
-                      <span className="text-xs font-semibold text-white block">Update Password</span>
-                      {passwordSuccess && <div className="text-xs text-emerald-400">{passwordSuccess}</div>}
-                      {passwordError && <div className="text-xs text-red-400">{passwordError}</div>}
+                    <form onSubmit={handleChangePassword} className="p-4 rounded-xl border border-[#e3dfd5] bg-[#faf9f5] space-y-3">
+                      <span className="text-xs font-semibold text-[#1c2321] block">Update Password</span>
+                      {passwordSuccess && <div className="text-xs text-emerald-700">{passwordSuccess}</div>}
+                      {passwordError && <div className="text-xs text-red-700">{passwordError}</div>}
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <div className="space-y-1">
-                          <label className="text-[11px] text-slate-400">New password</label>
+                          <label className="text-[11px] text-[#525d58]">New password</label>
                           <div className="relative">
                             <Input
                               type={showNewPassword ? "text" : "password"}
                               value={newPassword}
                               onChange={(e) => setNewPassword(e.target.value)}
-                              className="bg-[#121316] border-white/10 text-xs h-9 pr-8"
+                              className="text-xs h-9 pr-8"
                               required
                             />
                             <button
                               type="button"
                               onClick={() => setShowNewPassword(!showNewPassword)}
-                              className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white"
+                              className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#646e69] hover:text-[#1c2321]"
                             >
                               {showNewPassword ? <EyeOff className="h-3.5 w-3.5" /> : <Eye className="h-3.5 w-3.5" />}
                             </button>
                           </div>
                         </div>
                         <div className="space-y-1">
-                          <label className="text-[11px] text-slate-400">Confirm password</label>
+                          <label className="text-[11px] text-[#525d58]">Confirm password</label>
                           <div className="relative">
                             <Input
                               type={showConfirmPassword ? "text" : "password"}
                               value={confirmPassword}
                               onChange={(e) => setConfirmPassword(e.target.value)}
-                              className="bg-[#121316] border-white/10 text-xs h-9 pr-8"
+                              className="text-xs h-9 pr-8"
                               required
                             />
                             <button
                               type="button"
                               onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                              className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white"
+                              className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#646e69] hover:text-[#1c2321]"
                             >
                               {showConfirmPassword ? <EyeOff className="h-3.5 w-3.5" /> : <Eye className="h-3.5 w-3.5" />}
                             </button>
                           </div>
                         </div>
                       </div>
-                      <Button type="submit" disabled={updatingPassword} className="h-8 px-4 bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-xs">
+                      <Button type="submit" disabled={updatingPassword} variant="primary" className="h-8 px-4 font-bold text-xs">
                         {updatingPassword ? "Updating…" : "Change Password"}
                       </Button>
                     </form>
@@ -1516,13 +1521,13 @@ export function SettingsModal({ isOpen, onClose, initialTab }: SettingsModalProp
                 {activeTab === "wellbeing" && (
                   <div className="space-y-6 max-w-2xl animate-in fade-in duration-150">
                     <div>
-                      <h3 className="text-base font-semibold text-white tracking-tight">Wellbeing & Study Goals</h3>
-                      <p className="text-xs text-slate-400 mt-0.5">Set realistic study goals and build a healthy, consistent learning routine.</p>
+                      <h3 className="font-heading text-lg font-semibold text-[#1c2321] tracking-tight">Wellbeing & Study Goals</h3>
+                      <p className="text-xs text-[#525d58] mt-0.5">Set realistic study goals and build a healthy, consistent learning routine.</p>
                     </div>
 
-                    <div className="p-4 rounded-xl border border-white/5 bg-[#16171b] space-y-3">
-                      <span className="text-xs font-semibold text-white block">Daily Study Target</span>
-                      <p className="text-[11px] text-slate-400">Target minutes of active study per day to maintain your streak.</p>
+                    <div className="p-4 rounded-xl border border-[#e3dfd5] bg-[#faf9f5] space-y-3">
+                      <span className="text-xs font-semibold text-[#1c2321] block">Daily Study Target</span>
+                      <p className="text-[11px] text-[#525d58]">Target minutes of active study per day to maintain your streak.</p>
                       <div className="grid grid-cols-4 gap-2">
                         {[15, 30, 45, 60].map((mins) => (
                           <button
@@ -1531,8 +1536,8 @@ export function SettingsModal({ isOpen, onClose, initialTab }: SettingsModalProp
                             onClick={() => setDailyGoalMinutes(mins)}
                             className={`py-2 rounded-lg text-xs font-bold transition-all border ${
                               dailyGoalMinutes === mins
-                                ? "bg-cyan-500/15 border-cyan-500/30 text-cyan-400"
-                                : "bg-[#121316] border-white/5 text-slate-300 hover:text-white"
+                                ? "bg-[#e6f2ef] border-[#0d5c4d] text-[#0d5c4d]"
+                                : "bg-white border-[#e3dfd5] text-[#525d58] hover:text-[#1c2321]"
                             }`}
                           >
                             {mins} mins
@@ -1546,7 +1551,8 @@ export function SettingsModal({ isOpen, onClose, initialTab }: SettingsModalProp
                         type="button"
                         onClick={handleSaveProfile}
                         disabled={savingProfile}
-                        className="h-10 px-6 rounded-lg bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-xs"
+                        variant="primary"
+                        className="h-10 px-6 rounded-lg font-bold text-xs"
                       >
                         {savingProfile ? "Saving…" : "Save Study Goals"}
                       </Button>
@@ -1558,8 +1564,8 @@ export function SettingsModal({ isOpen, onClose, initialTab }: SettingsModalProp
                 {activeTab === "stats" && (
                   <div className="space-y-6 max-w-2xl animate-in fade-in duration-150">
                     <div>
-                      <h3 className="text-base font-semibold text-white tracking-tight">Performance Stats</h3>
-                      <p className="text-xs text-slate-400 mt-0.5">Aggregated learning telemetry and active workspace milestones.</p>
+                      <h3 className="font-heading text-lg font-semibold text-[#1c2321] tracking-tight">Performance Stats</h3>
+                      <p className="text-xs text-[#525d58] mt-0.5">Aggregated learning telemetry and active workspace milestones.</p>
                     </div>
 
                     <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
@@ -1571,10 +1577,10 @@ export function SettingsModal({ isOpen, onClose, initialTab }: SettingsModalProp
                         { label: "Hours Studied", value: `${stats.hours.toFixed(1)} hrs`, desc: "Total study duration" },
                         { label: "Last Active", value: stats.lastActive ? new Date(stats.lastActive).toLocaleDateString() : "Today", desc: "Recent activity" },
                       ].map((s, i) => (
-                        <div key={i} className="p-4 rounded-xl border border-white/5 bg-[#16171b] space-y-1">
-                          <span className="text-[10px] font-bold uppercase text-slate-500 tracking-wider block">{s.label}</span>
-                          <span className="text-xl font-bold text-white block">{s.value}</span>
-                          <span className="text-[10px] text-slate-500 block">{s.desc}</span>
+                        <div key={i} className="p-4 rounded-xl border border-[#e3dfd5] bg-[#faf9f5] space-y-1">
+                          <span className="text-[10px] font-bold uppercase text-[#646e69] tracking-wider block">{s.label}</span>
+                          <span className="text-xl font-bold text-[#1c2321] block">{s.value}</span>
+                          <span className="text-[10px] text-[#646e69] block">{s.desc}</span>
                         </div>
                       ))}
                     </div>
@@ -1585,19 +1591,19 @@ export function SettingsModal({ isOpen, onClose, initialTab }: SettingsModalProp
                 {activeTab === "support" && (
                   <div className="space-y-6 max-w-2xl animate-in fade-in duration-150">
                     <div>
-                      <h3 className="text-base font-semibold text-white tracking-tight">Support & Feedback</h3>
-                      <p className="text-xs text-slate-400 mt-0.5">Have questions or want to request a feature? Get in touch directly.</p>
+                      <h3 className="font-heading text-lg font-semibold text-[#1c2321] tracking-tight">Support & Feedback</h3>
+                      <p className="text-xs text-[#525d58] mt-0.5">Have questions or want to request a feature? Get in touch directly.</p>
                     </div>
 
                     {/* Support Ticket */}
-                    <form onSubmit={handleSubmitTicket} className="p-4 rounded-xl border border-white/5 bg-[#16171b] space-y-3">
-                      <span className="text-xs font-semibold text-white block">Submit Support Ticket</span>
-                      {ticketSuccess && <div className="text-xs text-emerald-400">{ticketSuccess}</div>}
+                    <form onSubmit={handleSubmitTicket} className="p-4 rounded-xl border border-[#e3dfd5] bg-[#faf9f5] space-y-3">
+                      <span className="text-xs font-semibold text-[#1c2321] block">Submit Support Ticket</span>
+                      {ticketSuccess && <div className="text-xs text-emerald-700">{ticketSuccess}</div>}
                       <Input
                         placeholder="Subject (e.g. Issue uploading PDF material)"
                         value={ticketSubject}
                         onChange={(e) => setTicketSubject(e.target.value)}
-                        className="bg-[#121316] border-white/10 text-xs h-9"
+                        className="text-xs h-9"
                         required
                       />
                       <textarea
@@ -1605,23 +1611,23 @@ export function SettingsModal({ isOpen, onClose, initialTab }: SettingsModalProp
                         placeholder="Describe the issue in detail..."
                         value={ticketMessage}
                         onChange={(e) => setTicketMessage(e.target.value)}
-                        className="w-full p-2.5 rounded-lg border border-white/10 bg-[#121316] text-xs text-white placeholder:text-slate-500 focus:outline-none"
+                        className="w-full p-2.5 rounded-lg border border-[#e3dfd5] bg-white text-xs text-[#1c2321] placeholder:text-[#828c87] focus:border-[#0d5c4d] focus:outline-none"
                         required
                       />
-                      <Button type="submit" disabled={submittingTicket} className="h-8 px-4 bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-xs">
+                      <Button type="submit" disabled={submittingTicket} variant="primary" className="h-8 px-4 font-bold text-xs">
                         {submittingTicket ? "Submitting…" : "Send Ticket"}
                       </Button>
                     </form>
 
                     {/* Platform Feedback */}
-                    <form onSubmit={handleSubmitFeedback} className="p-4 rounded-xl border border-white/5 bg-[#16171b] space-y-3">
-                      <span className="text-xs font-semibold text-white block">Send Feedback</span>
-                      {feedbackSuccess && <div className="text-xs text-emerald-400">{feedbackSuccess}</div>}
+                    <form onSubmit={handleSubmitFeedback} className="p-4 rounded-xl border border-[#e3dfd5] bg-[#faf9f5] space-y-3">
+                      <span className="text-xs font-semibold text-[#1c2321] block">Send Feedback</span>
+                      {feedbackSuccess && <div className="text-xs text-emerald-700">{feedbackSuccess}</div>}
                       <div className="grid grid-cols-2 gap-3">
                         <select
                           value={feedbackType}
                           onChange={(e) => setFeedbackType(e.target.value as "general" | "bug" | "feature")}
-                          className="h-9 px-2.5 rounded-lg border border-white/10 bg-[#121316] text-xs text-slate-300"
+                          className="h-9 px-2.5 rounded-lg border border-[#e3dfd5] bg-white text-xs text-[#1c2321]"
                         >
                           <option value="general">General</option>
                           <option value="bug">Report a Bug</option>
@@ -1630,7 +1636,7 @@ export function SettingsModal({ isOpen, onClose, initialTab }: SettingsModalProp
                         <select
                           value={feedbackRating}
                           onChange={(e) => setFeedbackRating(Number(e.target.value))}
-                          className="h-9 px-2.5 rounded-lg border border-white/10 bg-[#121316] text-xs text-slate-300"
+                          className="h-9 px-2.5 rounded-lg border border-[#e3dfd5] bg-white text-xs text-[#1c2321]"
                         >
                           <option value={5}>⭐⭐⭐⭐⭐ (5/5)</option>
                           <option value={4}>⭐⭐⭐⭐ (4/5)</option>
@@ -1644,10 +1650,10 @@ export function SettingsModal({ isOpen, onClose, initialTab }: SettingsModalProp
                         placeholder="Share your thoughts or recommendations..."
                         value={feedbackMsg}
                         onChange={(e) => setFeedbackMsg(e.target.value)}
-                        className="w-full p-2.5 rounded-lg border border-white/10 bg-[#121316] text-xs text-white placeholder:text-slate-500 focus:outline-none"
+                        className="w-full p-2.5 rounded-lg border border-[#e3dfd5] bg-white text-xs text-[#1c2321] placeholder:text-[#828c87] focus:border-[#0d5c4d] focus:outline-none"
                         required
                       />
-                      <Button type="submit" disabled={submittingFeedback} className="h-8 px-4 bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-xs">
+                      <Button type="submit" disabled={submittingFeedback} variant="primary" className="h-8 px-4 font-bold text-xs">
                         {submittingFeedback ? "Submitting…" : "Submit Feedback"}
                       </Button>
                     </form>
@@ -1658,30 +1664,30 @@ export function SettingsModal({ isOpen, onClose, initialTab }: SettingsModalProp
                 {activeTab === "about" && (
                   <div className="space-y-6 max-w-2xl animate-in fade-in duration-150">
                     <div>
-                      <h3 className="text-base font-semibold text-white tracking-tight">Release & About</h3>
-                      <p className="text-xs text-slate-400 mt-0.5">Software build versions and system configuration details.</p>
+                      <h3 className="font-heading text-lg font-semibold text-[#1c2321] tracking-tight">Release & About</h3>
+                      <p className="text-xs text-[#525d58] mt-0.5">Software build versions and system configuration details.</p>
                     </div>
 
-                    <div className="p-4 rounded-xl border border-white/5 bg-[#16171b] divide-y divide-white/5 text-xs">
+                    <div className="p-4 rounded-xl border border-[#e3dfd5] bg-[#faf9f5] divide-y divide-[#e3dfd5] text-xs">
                       <div className="py-2.5 flex justify-between">
-                        <span className="text-slate-400">Application Version</span>
-                        <span className="font-semibold text-white">v1.2.0-stable</span>
+                        <span className="text-[#525d58]">Application Version</span>
+                        <span className="font-semibold text-[#1c2321]">v1.2.0-stable</span>
                       </div>
                       <div className="py-2.5 flex justify-between">
-                        <span className="text-slate-400">Framework Core</span>
-                        <span className="font-semibold text-white">Next.js 16 (Turbopack)</span>
+                        <span className="text-[#525d58]">Framework Core</span>
+                        <span className="font-semibold text-[#1c2321]">Next.js 16 (Turbopack)</span>
                       </div>
                       <div className="py-2.5 flex justify-between">
-                        <span className="text-slate-400">Database Layer</span>
-                        <span className="font-semibold text-white">Supabase PostgreSQL 15</span>
+                        <span className="text-[#525d58]">Database Layer</span>
+                        <span className="font-semibold text-[#1c2321]">Supabase PostgreSQL 15</span>
                       </div>
                     </div>
 
-                    <div className="p-4 rounded-xl border border-white/5 bg-[#16171b] space-y-2 text-xs">
-                      <span className="font-semibold text-white block">Recent Updates</span>
-                      <ul className="list-disc pl-4 space-y-1 text-slate-400 text-[11px]">
-                        <li>Unified Claude-style modal settings center for instant access anywhere in the app.</li>
-                        <li>Dynamic telemetry integration and realtime quota tracking meters.</li>
+                    <div className="p-4 rounded-xl border border-[#e3dfd5] bg-[#faf9f5] space-y-2 text-xs">
+                      <span className="font-semibold text-[#1c2321] block">Recent Updates</span>
+                      <ul className="list-disc pl-4 space-y-1 text-[#525d58] text-[11px]">
+                        <li>Unified light studio interface with calm paper surfaces and emerald-spruce controls.</li>
+                        <li>Past-question study guides, Live Quiz Arena, and shareable assignment portfolios.</li>
                         <li>Academic institution verification and localized course indexing.</li>
                       </ul>
                     </div>

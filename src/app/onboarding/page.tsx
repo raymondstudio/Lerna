@@ -2,25 +2,33 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
   ArrowLeft,
   ArrowRight,
   Check,
   CheckCircle2,
-  Compass,
   GraduationCap,
   Loader2,
   Search,
 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
+import { LernaLogo } from "@/components/ui/lerna-logo";
+import { LernaMascot } from "@/components/ui/lerna-mascot";
+import {
+  SvgRoleEducator,
+  SvgRoleProfessional,
+  SvgRoleResearcher,
+  SvgRoleStudent,
+} from "@/components/brand/custom-svgs";
 import { useAuth } from "@/hooks/use-auth";
 import {
   ONBOARDING_ACCOUNT_TYPES,
   onboardingDraftSchema,
   type OnboardingAccountType,
 } from "@/lib/onboarding";
+import { cn } from "@/lib/utils";
 
 type InstitutionResult = {
   id: string;
@@ -122,6 +130,13 @@ const ROLE_COPY: Record<OnboardingAccountType, { label: string; description: str
   },
 };
 
+function RoleIcon({ role }: { role: OnboardingAccountType }) {
+  if (role === "Student") return <SvgRoleStudent className="h-10 w-10 shrink-0" />;
+  if (role === "Teacher") return <SvgRoleEducator className="h-10 w-10 shrink-0" />;
+  if (role === "Professional") return <SvgRoleProfessional className="h-10 w-10 shrink-0" />;
+  return <SvgRoleResearcher className="h-10 w-10 shrink-0" />;
+}
+
 function splitList(value: string) {
   return [...new Set(value.split(",").map((item) => item.trim()).filter(Boolean))];
 }
@@ -129,7 +144,7 @@ function splitList(value: string) {
 function optionalLabel(label: string) {
   return (
     <>
-      {label} <span className="normal-case tracking-normal text-slate-600">(optional)</span>
+      {label} <span className="font-normal normal-case tracking-normal text-[#8c8a82]">(optional)</span>
     </>
   );
 }
@@ -137,6 +152,7 @@ function optionalLabel(label: string) {
 export default function OnboardingPage() {
   const router = useRouter();
   const { user, loading, refreshProfile } = useAuth();
+  const reduceMotion = useReducedMotion();
   const [step, setStep] = useState(1);
   const [form, setForm] = useState<FormState>(INITIAL_FORM);
   const [hydrated, setHydrated] = useState(false);
@@ -148,7 +164,11 @@ export default function OnboardingPage() {
   const [searchError, setSearchError] = useState<string | null>(null);
   const setSearchQuery = (value: string) => {
     setSearchValue(value);
-    if (value.trim().length < 2) { setSearchResults([]); setIsSearching(false); setSearchError(null); }
+    if (value.trim().length < 2) {
+      setSearchResults([]);
+      setIsSearching(false);
+      setSearchError(null);
+    }
   };
   const headingRef = useRef<HTMLHeadingElement>(null);
 
@@ -270,7 +290,7 @@ export default function OnboardingPage() {
   const canContinue = step !== 2 || Boolean(accountType);
 
   const summary = useMemo(() => {
-    const details = [
+    return [
       form.institution,
       form.company,
       form.faculty,
@@ -280,7 +300,6 @@ export default function OnboardingPage() {
       form.industry,
       form.studyLevel,
     ].filter(Boolean);
-    return details;
   }, [form]);
 
   function toggleGoal(goal: string) {
@@ -351,407 +370,512 @@ export default function OnboardingPage() {
 
   if (loading || !user || !hydrated) {
     return (
-      <div className="flex min-h-dvh items-center justify-center bg-[#0a0a0a]">
-        <Loader2 className="h-8 w-8 animate-spin text-cyan-500" aria-label="Loading onboarding" />
+      <div className="flex min-h-dvh items-center justify-center bg-[#f7f6f2]">
+        <Loader2 className="h-8 w-8 animate-spin text-[#0d5c4d]" aria-label="Loading onboarding" />
       </div>
     );
   }
 
   const slideVariants = {
-    hidden: { opacity: 0, x: 24 },
-    visible: { opacity: 1, x: 0, transition: { duration: 0.22 } },
-    exit: { opacity: 0, x: -24, transition: { duration: 0.16 } },
+    hidden: reduceMotion ? { opacity: 1 } : { opacity: 0, x: 18 },
+    visible: { opacity: 1, x: 0, transition: { duration: reduceMotion ? 0 : 0.22 } },
+    exit: reduceMotion ? { opacity: 0 } : { opacity: 0, x: -18, transition: { duration: reduceMotion ? 0 : 0.16 } },
   };
 
   return (
-    <main className="relative min-h-dvh overflow-x-hidden bg-[#0a0a0a] px-4 py-8 text-slate-200 selection:bg-cyan-500/30 md:px-6 md:py-10">
-      <div className="pointer-events-none absolute left-1/4 top-0 h-[500px] w-[500px] rounded-full bg-cyan-500/5 blur-[120px]" />
-      <div className="pointer-events-none absolute bottom-0 right-1/4 h-[500px] w-[500px] rounded-full bg-violet-500/5 blur-[120px]" />
-
-      <div className="relative z-10 mx-auto flex min-h-[calc(100dvh-4rem)] w-full max-w-xl flex-col">
-        <div className="mb-8 space-y-4">
-          <div className="flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-slate-500">
-            <span>Lerna AI personalization</span>
+    <div className="min-h-dvh flex flex-col bg-[#f7f6f2] text-[#141413]">
+      <header className="border-b border-[#e5e2da] bg-white px-4 py-3.5 sm:px-8">
+        <div className="mx-auto flex max-w-4xl items-center justify-between">
+          <LernaLogo href="/" size="sm" />
+          <div className="flex items-center gap-3 text-xs font-mono text-[#5c5b57]">
             <span>Step {step} of 6</span>
           </div>
-          <div className="h-1.5 overflow-hidden rounded-full bg-white/5">
-            <motion.div
-              className="h-full bg-gradient-to-r from-cyan-500 to-violet-500"
-              animate={{ width: `${(step / 6) * 100}%` }}
-              transition={{ duration: 0.25 }}
-            />
+        </div>
+      </header>
+
+      <main className="flex-1 px-4 py-8 sm:px-6 sm:py-10">
+        <div className="mx-auto flex min-h-[calc(100dvh-10rem)] w-full max-w-xl flex-col">
+          <div className="mb-8 space-y-3">
+            <div className="h-1.5 overflow-hidden rounded-full bg-[#e5e2da]">
+              <motion.div
+                className="h-full rounded-full bg-[#0d5c4d]"
+                animate={{ width: `${(step / 6) * 100}%` }}
+                transition={{ duration: reduceMotion ? 0 : 0.25 }}
+              />
+            </div>
+            {errorMessage ? (
+              <div
+                role="alert"
+                className="rounded-xl border border-rose-200 bg-rose-50 p-3.5 text-sm text-rose-800"
+              >
+                {errorMessage}
+              </div>
+            ) : null}
           </div>
-          {errorMessage ? (
-            <div
-              role="alert"
-              className="rounded-xl border border-red-500/25 bg-red-950/40 p-3.5 text-sm text-red-200"
-            >
-              {errorMessage}
+
+          <div className="flex flex-1 items-center py-2">
+            <div className="w-full rounded-3xl border card-3d p-6 sm:p-9">
+              <AnimatePresence mode="wait">
+                <motion.section
+                  key={step}
+                  variants={slideVariants}
+                  initial="hidden"
+                  animate="visible"
+                  exit="exit"
+                  className="w-full"
+                  aria-labelledby="onboarding-heading"
+                >
+                  {step === 1 ? (
+                    <div className="space-y-6 text-center">
+                      <div className="flex justify-center">
+                        <LernaMascot size="xl" mood="study" showStatusDot />
+                      </div>
+                      <div className="space-y-2">
+                        <h1
+                          id="onboarding-heading"
+                          ref={headingRef}
+                          tabIndex={-1}
+                          className="font-editorial text-3xl sm:text-4xl font-normal tracking-tight text-[#141413] outline-none"
+                        >
+                          Welcome to Lerna AI
+                        </h1>
+                        <p className="mx-auto max-w-sm text-sm leading-relaxed text-[#5c5b57]">
+                          Tell us only what you are comfortable sharing. Everything except your role is optional and editable later.
+                        </p>
+                      </div>
+                      <Button
+                        onClick={() => setStep(2)}
+                        variant="brand"
+                        size="lg"
+                        pill
+                        className="w-full max-w-xs h-12"
+                      >
+                        Get started
+                        <ArrowRight className="h-4 w-4" />
+                      </Button>
+                    </div>
+                  ) : null}
+
+                  {step === 2 ? (
+                    <div className="space-y-6">
+                      <div className="space-y-1.5 text-center">
+                        <h1
+                          id="onboarding-heading"
+                          ref={headingRef}
+                          tabIndex={-1}
+                          className="font-editorial text-2xl sm:text-3xl font-normal text-[#141413] outline-none"
+                        >
+                          What best describes you?
+                        </h1>
+                        <p className="text-xs text-[#5c5b57]">
+                          This is the only required personalization choice.
+                        </p>
+                      </div>
+                      <div className="grid gap-3">
+                        {ONBOARDING_ACCOUNT_TYPES.map((role) => {
+                          const active = accountType === role;
+                          return (
+                            <button
+                              key={role}
+                              type="button"
+                              aria-pressed={active}
+                              onClick={() => setField("accountType", role)}
+                              className={cn(
+                                "flex min-h-16 items-center justify-between gap-3 rounded-2xl border p-4 text-left transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0d5c4d]/30",
+                                active
+                                  ? "border-[#0d5c4d] bg-[#eaf4f1]/65 text-[#141413] shadow-[inset_0_1px_0_rgba(255,255,255,0.9)]"
+                                  : "border-[#e5e2da] bg-[#faf9f5] text-[#141413] hover:border-[#cfcbc0] hover:bg-white"
+                              )}
+                            >
+                              <span className="flex items-center gap-3.5 min-w-0">
+                                <RoleIcon role={role} />
+                                <span className="min-w-0">
+                                  <span className="block text-sm font-semibold">{ROLE_COPY[role].label}</span>
+                                  <span className="mt-0.5 block text-xs text-[#5c5b57]">
+                                    {ROLE_COPY[role].description}
+                                  </span>
+                                </span>
+                              </span>
+                              {active ? (
+                                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#0d5c4d] text-white">
+                                  <Check className="h-3.5 w-3.5 stroke-[3]" aria-hidden="true" />
+                                </span>
+                              ) : null}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  ) : null}
+
+                  {step === 3 ? (
+                    <div className="space-y-6">
+                      <div className="space-y-1.5 text-center">
+                        <h1
+                          id="onboarding-heading"
+                          ref={headingRef}
+                          tabIndex={-1}
+                          className="font-editorial text-2xl sm:text-3xl font-normal text-[#141413] outline-none"
+                        >
+                          {isInstitutionRole
+                            ? "Your institution"
+                            : accountType === "Professional"
+                              ? "Your work context"
+                              : "Your learning context"}
+                        </h1>
+                        <p className="text-xs text-[#5c5b57]">Skip anything you prefer not to share.</p>
+                      </div>
+
+                      {isInstitutionRole ? (
+                        <div className="space-y-4">
+                          <label className="block space-y-1.5">
+                            <span className="text-[11px] font-semibold uppercase tracking-wider text-[#5c5b57]">
+                              {optionalLabel("Institution")}
+                            </span>
+                            <span className="relative block">
+                              <Search
+                                className="absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8c8a82]"
+                                aria-hidden="true"
+                              />
+                              <input
+                                value={searchQuery}
+                                onChange={(event) => setSearchQuery(event.target.value)}
+                                placeholder="Search or type any institution"
+                                className="h-11 w-full rounded-xl border border-[#e2dfd7] bg-white pl-10 pr-4 text-sm text-[#141413] outline-none placeholder:text-[#9c9a92] focus:border-[#0d5c4d] focus:ring-2 focus:ring-[#0d5c4d]/20"
+                              />
+                            </span>
+                          </label>
+
+                          {isSearching ? (
+                            <div className="flex justify-center py-5">
+                              <Loader2 className="h-5 w-5 animate-spin text-[#0d5c4d]" />
+                            </div>
+                          ) : null}
+
+                          {searchQuery.trim().length >= 2 && !isSearching ? (
+                            <div className="max-h-[min(18rem,40dvh)] overflow-y-auto overscroll-contain rounded-xl border border-[#e2dfd7] bg-white shadow-sm">
+                              {searchResults.map((institution) => (
+                                <button
+                                  key={institution.id}
+                                  type="button"
+                                  onClick={() => selectInstitution(institution)}
+                                  className="flex w-full items-start gap-3 border-b border-[#efece6] px-4 py-3 text-left last:border-b-0 hover:bg-[#faf9f5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#0d5c4d]"
+                                >
+                                  <GraduationCap className="mt-0.5 h-4 w-4 shrink-0 text-[#0d5c4d]" />
+                                  <span className="min-w-0">
+                                    <span className="block truncate text-sm font-semibold text-[#141413]">
+                                      {institution.name}
+                                      {institution.short_name ? ` (${institution.short_name})` : ""}
+                                    </span>
+                                    <span className="block text-xs text-[#5c5b57]">
+                                      {[institution.city, institution.state, institution.country]
+                                        .filter(Boolean)
+                                        .join(", ")}
+                                    </span>
+                                  </span>
+                                </button>
+                              ))}
+                              <button
+                                type="button"
+                                onClick={useTypedInstitution}
+                                className="w-full px-4 py-3 text-left text-sm font-semibold text-[#0d5c4d] hover:bg-[#eaf4f1]/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#0d5c4d]"
+                              >
+                                Use “{searchQuery.trim()}” as entered
+                              </button>
+                            </div>
+                          ) : null}
+
+                          {searchError ? (
+                            <p className="text-xs text-amber-700" role="status">
+                              {searchError}
+                            </p>
+                          ) : null}
+
+                          {form.institution ? (
+                            <div className="flex items-center justify-between gap-3 rounded-xl border border-[#cfe5dd] bg-[#eaf4f1] p-3.5">
+                              <div className="min-w-0">
+                                <span className="block text-[10px] font-semibold uppercase tracking-wider text-[#0d5c4d]">
+                                  Selected institution
+                                </span>
+                                <span className="block truncate text-sm font-bold text-[#141413]">
+                                  {form.institution}
+                                </span>
+                              </div>
+                              <Button
+                                type="button"
+                                variant="secondary"
+                                size="xs"
+                                pill
+                                onClick={() =>
+                                  setForm((current) => ({ ...current, institution: "", institutionId: "" }))
+                                }
+                              >
+                                Clear
+                              </Button>
+                            </div>
+                          ) : null}
+                        </div>
+                      ) : accountType === "Professional" ? (
+                        <div className="grid gap-4">
+                          <TextField
+                            label="Company or organization"
+                            value={form.company}
+                            onChange={(value) => setField("company", value)}
+                          />
+                          <TextField
+                            label="Industry"
+                            value={form.industry}
+                            onChange={(value) => setField("industry", value)}
+                          />
+                          <TextField
+                            label="Role or occupation"
+                            value={form.occupation}
+                            onChange={(value) => setField("occupation", value)}
+                          />
+                        </div>
+                      ) : (
+                        <div className="grid gap-4">
+                          <TextField
+                            label="Occupation or current role"
+                            value={form.occupation}
+                            onChange={(value) => setField("occupation", value)}
+                          />
+                          <TextField
+                            label="Area of interest"
+                            value={form.field}
+                            onChange={(value) => setField("field", value)}
+                          />
+                        </div>
+                      )}
+                    </div>
+                  ) : null}
+
+                  {step === 4 ? (
+                    <div className="space-y-6">
+                      <div className="space-y-1.5 text-center">
+                        <h1
+                          id="onboarding-heading"
+                          ref={headingRef}
+                          tabIndex={-1}
+                          className="font-editorial text-2xl sm:text-3xl font-normal text-[#141413] outline-none"
+                        >
+                          {accountType === "Student"
+                            ? "Your course of study"
+                            : accountType === "Teacher"
+                              ? "Your teaching context"
+                              : accountType === "Researcher"
+                                ? "Your research context"
+                                : "Your current focus"}
+                        </h1>
+                        <p className="text-xs text-[#5c5b57]">
+                          These details are optional and help tune examples and difficulty.
+                        </p>
+                      </div>
+
+                      {accountType === "Student" ? (
+                        <div className="space-y-5">
+                          <ChoiceField
+                            label="Faculty or school"
+                            options={FACULTIES}
+                            value={form.faculty}
+                            onChange={(value) => setField("faculty", value)}
+                            placeholder="e.g. School of Computing"
+                          />
+                          <ChoiceField
+                            label="Department or program"
+                            options={DEPARTMENTS}
+                            value={form.department}
+                            onChange={(value) => setField("department", value)}
+                            placeholder="e.g. Software Engineering"
+                          />
+                        </div>
+                      ) : (
+                        <div className="grid gap-4">
+                          <TextField
+                            label={
+                              accountType === "Teacher"
+                                ? "Subject or discipline"
+                                : accountType === "Researcher"
+                                  ? "Research field"
+                                  : "Learning focus"
+                            }
+                            value={form.field}
+                            onChange={(value) => setField("field", value)}
+                          />
+                          {accountType === "Teacher" ? (
+                            <TextField
+                              label="Role"
+                              value={form.occupation}
+                              onChange={(value) => setField("occupation", value)}
+                            />
+                          ) : null}
+                          <TextField
+                            label={
+                              accountType === "Teacher"
+                                ? "Teaching level"
+                                : accountType === "Researcher"
+                                  ? "Research stage"
+                                  : "Current skill level"
+                            }
+                            value={form.studyLevel}
+                            onChange={(value) => setField("studyLevel", value)}
+                          />
+                          {accountType === "Researcher" ? (
+                            <TextField
+                              label="Research interests (comma separated)"
+                              value={form.interests.join(", ")}
+                              onChange={(value) => setField("interests", splitList(value))}
+                            />
+                          ) : null}
+                        </div>
+                      )}
+                    </div>
+                  ) : null}
+
+                  {step === 5 ? (
+                    <div className="space-y-6">
+                      <div className="space-y-1.5 text-center">
+                        <h1
+                          id="onboarding-heading"
+                          ref={headingRef}
+                          tabIndex={-1}
+                          className="font-editorial text-2xl sm:text-3xl font-normal text-[#141413] outline-none"
+                        >
+                          Learning goals
+                        </h1>
+                        <p className="text-xs text-[#5c5b57]">
+                          Choose any that help. You can also leave this blank.
+                        </p>
+                      </div>
+
+                      {accountType === "Student" ? (
+                        <TextField
+                          label="Study level"
+                          value={form.studyLevel}
+                          onChange={(value) => setField("studyLevel", value)}
+                        />
+                      ) : null}
+
+                      <div className="grid gap-2 sm:grid-cols-2">
+                        {GOALS.map((goal) => {
+                          const active = form.studyGoals.includes(goal);
+                          return (
+                            <button
+                              key={goal}
+                              type="button"
+                              aria-pressed={active}
+                              onClick={() => toggleGoal(goal)}
+                              className={cn(
+                                "flex min-h-12 items-center justify-between rounded-xl border p-3 text-left text-xs font-semibold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0d5c4d]/30",
+                                active
+                                  ? "border-[#0d5c4d] bg-[#eaf4f1] text-[#0d5c4d]"
+                                  : "border-[#e5e2da] bg-[#faf9f5] text-[#5c5b57] hover:text-[#141413]"
+                              )}
+                            >
+                              {goal}
+                              {active ? <Check className="h-4 w-4 text-[#0d5c4d]" aria-hidden="true" /> : null}
+                            </button>
+                          );
+                        })}
+                      </div>
+                      <TextField
+                        label="Other goals (comma separated)"
+                        value={form.studyGoals.filter((goal) => !GOALS.includes(goal)).join(", ")}
+                        onChange={(value) => {
+                          const selectedDefaults = form.studyGoals.filter((goal) => GOALS.includes(goal));
+                          setField("studyGoals", [...selectedDefaults, ...splitList(value)]);
+                        }}
+                      />
+                    </div>
+                  ) : null}
+
+                  {step === 6 ? (
+                    <div className="space-y-6 text-center">
+                      <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full border border-[#cfe5dd] bg-[#eaf4f1] text-[#0d5c4d]">
+                        <CheckCircle2 className="h-8 w-8" aria-hidden="true" />
+                      </div>
+                      <div className="space-y-2">
+                        <h1
+                          id="onboarding-heading"
+                          ref={headingRef}
+                          tabIndex={-1}
+                          className="font-editorial text-3xl font-normal tracking-tight text-[#141413] outline-none"
+                        >
+                          Ready to save
+                        </h1>
+                        <p className="mx-auto max-w-sm text-sm leading-relaxed text-[#5c5b57]">
+                          Your role is{" "}
+                          <span className="font-semibold text-[#141413]">
+                            {accountType ? ROLE_COPY[accountType].label : ""}
+                          </span>
+                          .
+                          {summary.length > 0
+                            ? ` We’ll also use ${summary.length} optional profile detail${summary.length === 1 ? "" : "s"}.`
+                            : " No optional details will be stored."}
+                        </p>
+                      </div>
+                      <Button
+                        onClick={() => void handleFinish()}
+                        disabled={saving}
+                        variant="brand"
+                        size="lg"
+                        pill
+                        className="w-full max-w-xs h-12"
+                      >
+                        {saving ? (
+                          <>
+                            <Loader2 className="h-4 w-4 animate-spin" /> Saving profile…
+                          </>
+                        ) : (
+                          "Save and continue"
+                        )}
+                      </Button>
+                    </div>
+                  ) : null}
+                </motion.section>
+              </AnimatePresence>
+            </div>
+          </div>
+
+          {step > 1 && step < 6 ? (
+            <div className="mt-6 flex items-center justify-between gap-3">
+              <Button
+                variant="secondary"
+                pill
+                onClick={() => setStep((current) => Math.max(1, current - 1))}
+                className="h-10 px-4 text-xs"
+              >
+                <ArrowLeft className="h-3.5 w-3.5" /> Back
+              </Button>
+              <div className="flex items-center gap-2">
+                {step > 2 ? (
+                  <Button
+                    variant="ghost"
+                    pill
+                    onClick={() => {
+                      window.sessionStorage.setItem("onboarding_skipped", "true");
+                      router.push("/chat");
+                    }}
+                    className="h-10 px-4 text-xs"
+                  >
+                    Complete later
+                  </Button>
+                ) : null}
+                <Button
+                  variant="brand"
+                  pill
+                  onClick={() => setStep((current) => Math.min(6, current + 1))}
+                  disabled={!canContinue}
+                  className="h-10 px-6 text-xs"
+                >
+                  Next <ArrowRight className="h-3.5 w-3.5" />
+                </Button>
+              </div>
             </div>
           ) : null}
         </div>
-
-        <div className="flex flex-1 items-center py-4">
-          <AnimatePresence mode="wait">
-            <motion.section
-              key={step}
-              variants={slideVariants}
-              initial="hidden"
-              animate="visible"
-              exit="exit"
-              className="w-full"
-              aria-labelledby="onboarding-heading"
-            >
-              {step === 1 ? (
-                <div className="space-y-6 text-center">
-                  <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-cyan-500/10 text-cyan-400">
-                    <Compass className="h-8 w-8" aria-hidden="true" />
-                  </div>
-                  <div className="space-y-2">
-                    <h1
-                      id="onboarding-heading"
-                      ref={headingRef}
-                      tabIndex={-1}
-                      className="text-3xl font-bold tracking-tight text-white outline-none"
-                    >
-                      Welcome to Lerna AI
-                    </h1>
-                    <p className="mx-auto max-w-sm text-sm leading-relaxed text-slate-400">
-                      Tell us only what you are comfortable sharing. Everything except your role is optional and editable later.
-                    </p>
-                  </div>
-                  <Button
-                    onClick={() => setStep(2)}
-                    className="h-12 w-full max-w-xs rounded-full bg-cyan-500 font-bold text-slate-950 hover:bg-cyan-400"
-                  >
-                    Get started <ArrowRight className="ml-2 h-4 w-4" />
-                  </Button>
-                </div>
-              ) : null}
-
-              {step === 2 ? (
-                <div className="space-y-6">
-                  <div className="space-y-2 text-center">
-                    <h1
-                      id="onboarding-heading"
-                      ref={headingRef}
-                      tabIndex={-1}
-                      className="text-2xl font-bold text-white outline-none"
-                    >
-                      What best describes you?
-                    </h1>
-                    <p className="text-xs text-slate-400">This is the only required personalization choice.</p>
-                  </div>
-                  <div className="grid gap-3">
-                    {ONBOARDING_ACCOUNT_TYPES.map((role) => {
-                      const active = accountType === role;
-                      return (
-                        <button
-                          key={role}
-                          type="button"
-                          aria-pressed={active}
-                          onClick={() => setField("accountType", role)}
-                          className={`flex min-h-16 items-center justify-between rounded-xl border p-4 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 ${
-                            active
-                              ? "border-cyan-500 bg-cyan-500/5 text-white"
-                              : "border-white/5 bg-[#141414]/60 text-slate-300 hover:border-white/15"
-                          }`}
-                        >
-                          <span>
-                            <span className="block text-sm font-semibold">{ROLE_COPY[role].label}</span>
-                            <span className="mt-0.5 block text-xs text-slate-500">{ROLE_COPY[role].description}</span>
-                          </span>
-                          {active ? (
-                            <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-cyan-500 text-slate-950">
-                              <Check className="h-3 w-3 stroke-[3]" aria-hidden="true" />
-                            </span>
-                          ) : null}
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-              ) : null}
-
-              {step === 3 ? (
-                <div className="space-y-6">
-                  <div className="space-y-2 text-center">
-                    <h1
-                      id="onboarding-heading"
-                      ref={headingRef}
-                      tabIndex={-1}
-                      className="text-2xl font-bold text-white outline-none"
-                    >
-                      {isInstitutionRole ? "Your institution" : accountType === "Professional" ? "Your work context" : "Your learning context"}
-                    </h1>
-                    <p className="text-xs text-slate-400">Skip anything you prefer not to share.</p>
-                  </div>
-
-                  {isInstitutionRole ? (
-                    <div className="space-y-4">
-                      <label className="block space-y-1.5">
-                        <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
-                          {optionalLabel("Institution")}
-                        </span>
-                        <span className="relative block">
-                          <Search className="absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" aria-hidden="true" />
-                          <input
-                            value={searchQuery}
-                            onChange={(event) => setSearchQuery(event.target.value)}
-                            placeholder="Search or type any institution"
-                            className="h-11 w-full rounded-xl border border-white/5 bg-[#1c1f26] pl-10 pr-4 text-sm text-slate-200 outline-none placeholder:text-slate-500 focus:border-cyan-500/50 focus:ring-1 focus:ring-cyan-500/50"
-                          />
-                        </span>
-                      </label>
-
-                      {isSearching ? (
-                        <div className="flex justify-center py-5"><Loader2 className="h-5 w-5 animate-spin text-cyan-400" /></div>
-                      ) : null}
-
-                      {searchQuery.trim().length >= 2 && !isSearching ? (
-                        <div className="max-h-[min(18rem,40dvh)] overflow-y-auto overscroll-contain rounded-xl border border-white/10 bg-[#141414]">
-                          {searchResults.map((institution) => (
-                            <button
-                              key={institution.id}
-                              type="button"
-                              onClick={() => selectInstitution(institution)}
-                              className="flex w-full items-start gap-3 border-b border-white/5 px-4 py-3 text-left last:border-b-0 hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-cyan-400"
-                            >
-                              <GraduationCap className="mt-0.5 h-4 w-4 shrink-0 text-cyan-400" />
-                              <span className="min-w-0">
-                                <span className="block truncate text-sm font-semibold text-white">
-                                  {institution.name}{institution.short_name ? ` (${institution.short_name})` : ""}
-                                </span>
-                                <span className="block text-xs text-slate-500">
-                                  {[institution.city, institution.state, institution.country].filter(Boolean).join(", ")}
-                                </span>
-                              </span>
-                            </button>
-                          ))}
-                          <button
-                            type="button"
-                            onClick={useTypedInstitution}
-                            className="w-full px-4 py-3 text-left text-sm font-semibold text-cyan-400 hover:bg-cyan-500/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-cyan-400"
-                          >
-                            Use “{searchQuery.trim()}” as entered
-                          </button>
-                        </div>
-                      ) : null}
-
-                      {searchError ? <p className="text-xs text-amber-300" role="status">{searchError}</p> : null}
-
-                      {form.institution ? (
-                        <div className="flex items-center justify-between gap-3 rounded-xl border border-cyan-500/20 bg-cyan-500/5 p-3.5">
-                          <div className="min-w-0">
-                            <span className="block text-[9px] font-bold uppercase tracking-wider text-slate-500">Selected institution</span>
-                            <span className="block truncate text-sm font-bold text-white">{form.institution}</span>
-                          </div>
-                          <Button
-                            type="button"
-                            variant="ghost"
-                            onClick={() => setForm((current) => ({ ...current, institution: "", institutionId: "" }))}
-                            className="h-9 shrink-0 border border-white/5 text-xs"
-                          >
-                            Clear
-                          </Button>
-                        </div>
-                      ) : null}
-                    </div>
-                  ) : accountType === "Professional" ? (
-                    <div className="grid gap-4">
-                      <TextField label="Company or organization" value={form.company} onChange={(value) => setField("company", value)} />
-                      <TextField label="Industry" value={form.industry} onChange={(value) => setField("industry", value)} />
-                      <TextField label="Role or occupation" value={form.occupation} onChange={(value) => setField("occupation", value)} />
-                    </div>
-                  ) : (
-                    <div className="grid gap-4">
-                      <TextField label="Occupation or current role" value={form.occupation} onChange={(value) => setField("occupation", value)} />
-                      <TextField label="Area of interest" value={form.field} onChange={(value) => setField("field", value)} />
-                    </div>
-                  )}
-                </div>
-              ) : null}
-
-              {step === 4 ? (
-                <div className="space-y-6">
-                  <div className="space-y-2 text-center">
-                    <h1
-                      id="onboarding-heading"
-                      ref={headingRef}
-                      tabIndex={-1}
-                      className="text-2xl font-bold text-white outline-none"
-                    >
-                      {accountType === "Student"
-                        ? "Your course of study"
-                        : accountType === "Teacher"
-                          ? "Your teaching context"
-                          : accountType === "Researcher"
-                            ? "Your research context"
-                            : "Your current focus"}
-                    </h1>
-                    <p className="text-xs text-slate-400">These details are optional and help tune examples and difficulty.</p>
-                  </div>
-
-                  {accountType === "Student" ? (
-                    <div className="space-y-5">
-                      <ChoiceField
-                        label="Faculty or school"
-                        options={FACULTIES}
-                        value={form.faculty}
-                        onChange={(value) => setField("faculty", value)}
-                        placeholder="e.g. School of Computing"
-                      />
-                      <ChoiceField
-                        label="Department or program"
-                        options={DEPARTMENTS}
-                        value={form.department}
-                        onChange={(value) => setField("department", value)}
-                        placeholder="e.g. Software Engineering"
-                      />
-                    </div>
-                  ) : (
-                    <div className="grid gap-4">
-                      <TextField
-                        label={accountType === "Teacher" ? "Subject or discipline" : accountType === "Researcher" ? "Research field" : "Learning focus"}
-                        value={form.field}
-                        onChange={(value) => setField("field", value)}
-                      />
-                      {accountType === "Teacher" ? (
-                        <TextField label="Role" value={form.occupation} onChange={(value) => setField("occupation", value)} />
-                      ) : null}
-                      <TextField
-                        label={accountType === "Teacher" ? "Teaching level" : accountType === "Researcher" ? "Research stage" : "Current skill level"}
-                        value={form.studyLevel}
-                        onChange={(value) => setField("studyLevel", value)}
-                      />
-                      {accountType === "Researcher" ? (
-                        <TextField
-                          label="Research interests (comma separated)"
-                          value={form.interests.join(", ")}
-                          onChange={(value) => setField("interests", splitList(value))}
-                        />
-                      ) : null}
-                    </div>
-                  )}
-                </div>
-              ) : null}
-
-              {step === 5 ? (
-                <div className="space-y-6">
-                  <div className="space-y-2 text-center">
-                    <h1
-                      id="onboarding-heading"
-                      ref={headingRef}
-                      tabIndex={-1}
-                      className="text-2xl font-bold text-white outline-none"
-                    >
-                      Learning goals
-                    </h1>
-                    <p className="text-xs text-slate-400">Choose any that help. You can also leave this blank.</p>
-                  </div>
-
-                  {accountType === "Student" ? (
-                    <TextField label="Study level" value={form.studyLevel} onChange={(value) => setField("studyLevel", value)} />
-                  ) : null}
-
-                  <div className="grid gap-2 sm:grid-cols-2">
-                    {GOALS.map((goal) => {
-                      const active = form.studyGoals.includes(goal);
-                      return (
-                        <button
-                          key={goal}
-                          type="button"
-                          aria-pressed={active}
-                          onClick={() => toggleGoal(goal)}
-                          className={`flex min-h-12 items-center justify-between rounded-xl border p-3 text-left text-xs font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 ${
-                            active
-                              ? "border-cyan-500 bg-cyan-500/5 text-white"
-                              : "border-white/5 bg-[#141414]/60 text-slate-400 hover:text-slate-200"
-                          }`}
-                        >
-                          {goal}
-                          {active ? <Check className="h-4 w-4 text-cyan-400" aria-hidden="true" /> : null}
-                        </button>
-                      );
-                    })}
-                  </div>
-                  <TextField
-                    label="Other goals (comma separated)"
-                    value={form.studyGoals.filter((goal) => !GOALS.includes(goal)).join(", ")}
-                    onChange={(value) => {
-                      const selectedDefaults = form.studyGoals.filter((goal) => GOALS.includes(goal));
-                      setField("studyGoals", [...selectedDefaults, ...splitList(value)]);
-                    }}
-                  />
-                </div>
-              ) : null}
-
-              {step === 6 ? (
-                <div className="space-y-6 text-center">
-                  <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full border border-emerald-500/20 bg-emerald-500/10 text-emerald-400">
-                    <CheckCircle2 className="h-8 w-8" aria-hidden="true" />
-                  </div>
-                  <div className="space-y-2">
-                    <h1
-                      id="onboarding-heading"
-                      ref={headingRef}
-                      tabIndex={-1}
-                      className="text-3xl font-bold tracking-tight text-white outline-none"
-                    >
-                      Ready to save
-                    </h1>
-                    <p className="mx-auto max-w-sm text-sm leading-relaxed text-slate-400">
-                      Your role is <span className="font-semibold text-slate-200">{accountType ? ROLE_COPY[accountType].label : ""}</span>.
-                      {summary.length > 0 ? ` We’ll also use ${summary.length} optional profile detail${summary.length === 1 ? "" : "s"}.` : " No optional details will be stored."}
-                    </p>
-                  </div>
-                  <Button
-                    onClick={() => void handleFinish()}
-                    disabled={saving}
-                    className="h-12 w-full max-w-xs rounded-full bg-cyan-500 font-bold text-slate-950 hover:bg-cyan-400"
-                  >
-                    {saving ? <><Loader2 className="mr-2 h-4 w-4 animate-spin" /> Saving profile…</> : "Save and continue"}
-                  </Button>
-                </div>
-              ) : null}
-            </motion.section>
-          </AnimatePresence>
-        </div>
-
-        {step > 1 && step < 6 ? (
-          <div className="mt-8 flex items-center justify-between gap-3">
-            <Button
-              variant="ghost"
-              onClick={() => setStep((current) => Math.max(1, current - 1))}
-              className="h-11 rounded-full border border-white/5 px-4 text-xs text-slate-400 hover:text-white"
-            >
-              <ArrowLeft className="mr-1.5 h-3.5 w-3.5" /> Back
-            </Button>
-            <div className="flex items-center gap-2">
-              {step > 2 ? (
-                <Button
-                  variant="ghost"
-                  onClick={() => {
-                    window.sessionStorage.setItem("onboarding_skipped", "true");
-                    router.push("/chat");
-                  }}
-                  className="h-11 rounded-full px-4 text-xs text-slate-500 hover:text-white"
-                >
-                  Complete later
-                </Button>
-              ) : null}
-              <Button
-                onClick={() => setStep((current) => Math.min(6, current + 1))}
-                disabled={!canContinue}
-                className="h-11 rounded-full bg-cyan-500 px-6 text-xs font-bold text-slate-950 hover:bg-cyan-400"
-              >
-                Next <ArrowRight className="ml-1.5 h-3.5 w-3.5" />
-              </Button>
-            </div>
-          </div>
-        ) : null}
-      </div>
-    </main>
+      </main>
+    </div>
   );
 }
 
@@ -766,12 +890,14 @@ function TextField({
 }) {
   return (
     <label className="block space-y-1.5">
-      <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500">{optionalLabel(label)}</span>
+      <span className="text-[11px] font-semibold uppercase tracking-wider text-[#5c5b57]">
+        {optionalLabel(label)}
+      </span>
       <input
         type="text"
         value={value}
         onChange={(event) => onChange(event.target.value)}
-        className="h-11 w-full rounded-xl border border-white/5 bg-[#1c1f26] px-4 text-sm text-slate-200 outline-none placeholder:text-slate-500 focus:border-cyan-500/50 focus:ring-1 focus:ring-cyan-500/50"
+        className="h-11 w-full rounded-xl border border-[#e2dfd7] bg-white px-4 text-sm text-[#141413] outline-none placeholder:text-[#9c9a92] focus:border-[#0d5c4d] focus:ring-2 focus:ring-[#0d5c4d]/20"
       />
     </label>
   );
@@ -792,7 +918,9 @@ function ChoiceField({
 }) {
   return (
     <fieldset className="space-y-2.5">
-      <legend className="text-[10px] font-bold uppercase tracking-wider text-slate-500">{optionalLabel(label)}</legend>
+      <legend className="text-[11px] font-semibold uppercase tracking-wider text-[#5c5b57]">
+        {optionalLabel(label)}
+      </legend>
       <div className="flex max-h-32 flex-wrap gap-2 overflow-y-auto pr-1">
         {options.map((option) => (
           <button
@@ -800,11 +928,12 @@ function ChoiceField({
             type="button"
             aria-pressed={value === option}
             onClick={() => onChange(value === option ? "" : option)}
-            className={`rounded-full border px-3 py-2 text-xs font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 ${
+            className={cn(
+              "rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0d5c4d]/30",
               value === option
-                ? "border-cyan-500 bg-cyan-500/10 text-cyan-300"
-                : "border-white/10 bg-[#141414] text-slate-400 hover:text-white"
-            }`}
+                ? "border-[#0d5c4d] bg-[#eaf4f1] text-[#0d5c4d]"
+                : "border-[#e2dfd7] bg-[#faf9f5] text-[#5c5b57] hover:text-[#141413]"
+            )}
           >
             {option}
           </button>
@@ -815,7 +944,7 @@ function ChoiceField({
         value={value}
         placeholder={placeholder}
         onChange={(event) => onChange(event.target.value)}
-        className="h-11 w-full rounded-xl border border-white/5 bg-[#1c1f26] px-4 text-sm text-slate-200 outline-none placeholder:text-slate-500 focus:border-cyan-500/50 focus:ring-1 focus:ring-cyan-500/50"
+        className="h-11 w-full rounded-xl border border-[#e2dfd7] bg-white px-4 text-sm text-[#141413] outline-none placeholder:text-[#9c9a92] focus:border-[#0d5c4d] focus:ring-2 focus:ring-[#0d5c4d]/20"
       />
     </fieldset>
   );

@@ -7,7 +7,7 @@ export const metadata = {
 
 export default function AdminLayout({ children }: { children: ReactNode }) {
   return (
-    <div className="h-screen w-full bg-[#0a0a0a] text-slate-200 overflow-hidden font-body">
+    <div className="h-screen w-full bg-[#faf9f5] text-[#1c2321] overflow-hidden font-body">
       {children}
     </div>
   );

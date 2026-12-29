@@ -1,47 +1,111 @@
-import { Badge } from "@/components/ui/badge";
-import { Card, CardContent } from "@/components/ui/card";
+import Image from "next/image";
+import Link from "next/link";
 import type { ReactNode } from "react";
+import { LernaLogo } from "@/components/ui/lerna-logo";
+import { StudioAvatar } from "@/components/ui/studio-avatar";
 
 export function AuthShell({
   title,
   description,
+  eyebrow = "Lerna Account",
+  image = "/assets/redesign/lerna-auth-recovery.jpg",
+  imageAlt = "Sculptural emerald-spruce study prism and frosted acrylic slab on warm limestone",
+  panelTitle = "A calm workspace built for deep understanding.",
+  panelDescription = "Your lecture materials, past-question study guides, and persistent notes stay private and synced across devices.",
+  quote = "Clean, focused, and easy to pick right back up before exams.",
+  quoteAuthor = "Sarah L.",
+  quoteLocation = "Pre-Med",
   children,
 }: Readonly<{
   title: string;
   description: string;
+  eyebrow?: string;
+  image?: string;
+  imageAlt?: string;
+  panelTitle?: string;
+  panelDescription?: string;
+  quote?: string;
+  quoteAuthor?: string;
+  quoteLocation?: string;
   children: ReactNode;
 }>) {
   return (
-    <div className="grid min-h-screen lg:grid-cols-[1.05fr_0.95fr]">
-      <section className="relative hidden overflow-hidden border-r border-white/10 bg-slate-950 px-8 py-10 lg:flex lg:flex-col lg:justify-between">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(34,211,238,0.18),transparent_30%),radial-gradient(circle_at_bottom_right,rgba(14,165,233,0.18),transparent_25%)]" />
-        <div className="relative z-10">
-          <Badge className="border-cyan-300/20 bg-cyan-300/10 text-cyan-100">Lerna AI</Badge>
-          <h1 className="mt-6 max-w-xl font-heading text-5xl font-semibold tracking-tight text-white text-balance">
-            Premium tutoring infrastructure for the next generation of learners.
-          </h1>
-          <p className="mt-6 max-w-xl text-lg leading-8 text-slate-300">
-            Adaptive tutoring, RAG-powered document learning, generated notes, quizzes, and voice tutoring in one system.
-          </p>
+    <div className="min-h-screen grid grid-cols-1 lg:grid-cols-12 bg-white text-[#141413]">
+      {/* Left Distraction-Free Form Column */}
+      <section className="lg:col-span-6 flex flex-col justify-between px-6 py-8 sm:px-12">
+        <div className="flex items-center justify-between">
+          <LernaLogo href="/" />
+          <Link
+            href="/"
+            className="text-xs font-medium text-[#5c5b57] hover:text-[#141413] transition-colors"
+          >
+            Back to home
+          </Link>
         </div>
-        <div className="relative z-10 grid gap-3 text-sm text-slate-300">
-          <p>Built for scalable AI workflows.</p>
-          <p>Designed for premium UX from day one.</p>
-          <p>Ready for Gemini, ElasticSearch, and Supabase.</p>
+
+        <div className="mx-auto w-full max-w-[400px] py-10 animate-blur-in">
+          <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#0d5c4d]">
+            {eyebrow}
+          </p>
+          <h1 className="mt-2 font-editorial text-3xl sm:text-4xl font-normal tracking-tight text-[#141413]">
+            {title}
+          </h1>
+          <p className="mt-2 text-sm leading-relaxed text-[#5c5b57]">{description}</p>
+          <div className="mt-6">{children}</div>
+        </div>
+
+        <div className="flex items-center justify-between text-xs text-[#8c8a82]">
+          <span>Lerna AI Study Studio</span>
+          <Link href="/privacy-policy" className="hover:text-[#141413]">
+            Privacy Policy →
+          </Link>
         </div>
       </section>
 
-      <section className="flex items-center justify-center px-4 py-8 sm:px-6 lg:px-10">
-        <Card className="w-full max-w-xl border-white/10 bg-white/[0.04] shadow-2xl shadow-slate-950/50">
-          <CardContent className="p-6 sm:p-8">
-            <div className="mb-8">
-              <p className="text-sm uppercase tracking-[0.28em] text-cyan-300">Lerna AI</p>
-              <h2 className="mt-3 font-heading text-3xl font-semibold text-white">{title}</h2>
-              <p className="mt-3 text-sm leading-6 text-slate-300">{description}</p>
-            </div>
-            {children}
-          </CardContent>
-        </Card>
+      {/* Right Warm Alabaster Editorial Panel */}
+      <section className="hidden lg:flex lg:col-span-6 flex-col justify-between border-l border-[#e5e2da] bg-[#f4f2ec] p-12">
+        <div className="flex items-center justify-between">
+          <span className="text-xs font-semibold uppercase tracking-[0.14em] text-[#5c5b57]">
+            Built for Learners
+          </span>
+          <span className="rounded-full border border-[#e5e2da] bg-white px-3 py-1 text-xs font-medium text-[#0d5c4d]">
+            Protected Workspace
+          </span>
+        </div>
+
+        <div className="mx-auto w-full max-w-md space-y-6">
+          <div className="relative aspect-[4/3] w-full overflow-hidden rounded-3xl shadow-[0_24px_50px_-20px_rgba(20,20,19,0.18)]">
+            <Image
+              src={image}
+              alt={imageAlt}
+              fill
+              priority
+              sizes="(max-width: 1024px) 100vw, 448px"
+              className="object-cover"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 rounded-3xl shadow-[inset_0_0_26px_10px_rgba(244,242,236,0.45)]"
+            />
+          </div>
+
+          <div className="space-y-2">
+            <h2 className="font-editorial text-2xl font-normal tracking-tight text-[#141413]">
+              {panelTitle}
+            </h2>
+            <p className="text-sm leading-relaxed text-[#5c5b57]">{panelDescription}</p>
+          </div>
+        </div>
+
+        <div className="flex items-center justify-between gap-3 border-t border-[#e2dfd7] pt-5 text-xs text-[#5c5b57]">
+          <span>“{quote}”</span>
+          <span className="inline-flex shrink-0 items-center gap-2 font-medium text-[#141413]">
+            <StudioAvatar name={quoteAuthor} size="xs" />
+            <span>
+              {quoteAuthor} · {quoteLocation}
+            </span>
+          </span>
+        </div>
       </section>
     </div>
   );

@@ -33,7 +33,9 @@ export function MfaForm({ returnTo }: { returnTo: string }) {
         if (active) setLoading(false);
       }
     })();
-    return () => { active = false; };
+    return () => {
+      active = false;
+    };
   }, [supabase]);
 
   async function enroll() {
@@ -41,26 +43,33 @@ export function MfaForm({ returnTo }: { returnTo: string }) {
     setError("");
     try {
       if (!supabase) throw new Error();
-      const { data, error: enrollError } = await supabase.auth.mfa.enroll({ factorType: "totp", friendlyName: `Lerna ${Date.now().toString()}` });
+      const { data, error: enrollError } = await supabase.auth.mfa.enroll({
+        factorType: "totp",
+        friendlyName: `Lerna ${Date.now().toString()}`,
+      });
       if (enrollError || !data) throw enrollError;
       setFactorId(data.id);
       setQrCode(data.totp.qr_code);
       setNeedsEnrollment(false);
     } catch {
       setError("Authenticator setup could not be started. Please retry or contact support.");
-    } finally { setLoading(false); }
+    } finally {
+      setLoading(false);
+    }
   }
 
   async function verify(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (!/^[0-9]{6}$/.test(code)) { setError("Enter the six-digit code from your authenticator."); return; }
+    if (!/^[0-9]{6}$/.test(code)) {
+      setError("Enter the six-digit code from your authenticator.");
+      return;
+    }
     setLoading(true);
     setError("");
     try {
       if (!supabase || !factorId) throw new Error();
       const { error: verifyError } = await supabase.auth.mfa.challengeAndVerify({ factorId, code });
       if (verifyError) throw verifyError;
-      // A full navigation propagates the new real AAL2 session to server guards.
       window.location.assign(sanitizeAuthReturnPath(returnTo, "/admin"));
     } catch {
       setCode("");
@@ -69,25 +78,68 @@ export function MfaForm({ returnTo }: { returnTo: string }) {
     }
   }
 
-  return <div className="mt-6 space-y-4">
-    {loading && !factorId && <p role="status">Loading authenticator settings…</p>}
-    {needsEnrollment && <div className="space-y-3">
-      <p className="text-sm text-slate-300">Set up an authenticator app on your device, then verify its code.</p>
-      <Button onClick={enroll} disabled={loading}>Set up authenticator</Button>
-    </div>}
-    {qrCode && <div className="space-y-3">
-      <p className="text-sm text-slate-300">Scan this private QR code with your authenticator. Do not share or capture it.</p>
-      {/* Auth provider generated QR; never inject its SVG as HTML or log the enrollment secret. */}
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={`data:image/svg+xml;charset=utf-8,${encodeURIComponent(qrCode)}`} alt="Private authenticator enrollment QR code" width={220} height={220} className="bg-white p-2" />
-    </div>}
-    {factorId && <form onSubmit={verify} className="space-y-4">
-      <label htmlFor="authenticator-code" className="block text-sm">Authenticator code</label>
-      <Input id="authenticator-code" value={code} onChange={(event) => setCode(event.target.value.replace(/[^0-9]/g, "").slice(0, 6))}
-        inputMode="numeric" pattern="[0-9]{6}" autoComplete="one-time-code" maxLength={6} required autoFocus disabled={loading} />
-      <Button type="submit" disabled={loading}>{loading ? "Verifying…" : "Verify and continue"}</Button>
-    </form>}
-    {error && <p role="alert" className="text-sm text-red-300">{error}</p>}
-    <Link href="/admin" className="block text-sm text-cyan-300 underline">Return to admin</Link>
-  </div>;
+  return (
+    <div className="mt-4 space-y-4">
+      {loading && !factorId && (
+        <p role="status" className="text-sm text-[#5c5b57]">
+          Loading authenticator settings…
+        </p>
+      )}
+      {needsEnrollment && (
+        <div className="space-y-3">
+          <p className="text-sm text-[#5c5b57]">
+            Set up an authenticator app on your device, then verify its code.
+          </p>
+          <Button variant="primary" pill onClick={enroll} disabled={loading}>
+            Set up authenticator
+          </Button>
+        </div>
+      )}
+      {qrCode && (
+        <div className="space-y-3">
+          <p className="text-sm text-[#5c5b57]">
+            Scan this private QR code with your authenticator. Do not share or capture it.
+          </p>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={`data:image/svg+xml;charset=utf-8,${encodeURIComponent(qrCode)}`}
+            alt="Private authenticator enrollment QR code"
+            width={220}
+            height={220}
+            className="rounded-xl border border-[#e5e2da] bg-white p-2"
+          />
+        </div>
+      )}
+      {factorId && (
+        <form onSubmit={verify} className="space-y-4">
+          <label htmlFor="authenticator-code" className="block text-xs font-medium text-[#141413]">
+            Authenticator code
+          </label>
+          <Input
+            id="authenticator-code"
+            value={code}
+            onChange={(event) => setCode(event.target.value.replace(/[^0-9]/g, "").slice(0, 6))}
+            inputMode="numeric"
+            pattern="[0-9]{6}"
+            autoComplete="one-time-code"
+            maxLength={6}
+            required
+            autoFocus
+            disabled={loading}
+          />
+          <Button variant="primary" pill type="submit" loading={loading} className="w-full">
+            {loading ? "Verifying…" : "Verify and continue"}
+          </Button>
+        </form>
+      )}
+      {error && (
+        <p role="alert" className="rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-sm text-rose-800">
+          {error}
+        </p>
+      )}
+      <Link href="/admin" className="block text-sm font-medium text-[#0d5c4d] hover:underline">
+        Return to admin
+      </Link>
+    </div>
+  );
 }

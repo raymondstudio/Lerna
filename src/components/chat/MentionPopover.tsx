@@ -8,6 +8,7 @@ import { BookOpen, FileText, Loader2, RefreshCw, Search } from "lucide-react";
 
 import type { ChatReference } from "@/lib/chat/references";
 import { useHydrated } from "@/hooks/use-hydrated";
+import { cn } from "@/lib/utils";
 
 type FloatingLayout = {
   top: number;
@@ -175,7 +176,7 @@ export function MentionPopover({
           animate={{ opacity: layout.ready ? 1 : 0, y: 0, scale: 1 }}
           exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: layout.side === "top" ? 4 : -4, scale: 0.98 }}
           transition={{ duration: reduceMotion ? 0 : 0.12, ease: "easeOut" }}
-          className="fixed z-[45] flex min-h-0 flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#141414] shadow-2xl shadow-black/40"
+          className="fixed z-[45] flex min-h-0 flex-col overflow-hidden rounded-2xl border border-[#e2dfd7] bg-white shadow-[0_24px_56px_-14px_rgba(20,20,19,0.2)]"
           style={{
             top: layout.top,
             left: layout.left,
@@ -184,28 +185,28 @@ export function MentionPopover({
             visibility: layout.ready ? "visible" : "hidden",
           }}
         >
-          <div className="flex shrink-0 items-center gap-2 border-b border-white/5 px-3 py-2.5">
-            <Search className="h-4 w-4 shrink-0 text-cyan-400" aria-hidden="true" />
+          <div className="flex shrink-0 items-center gap-2 border-b border-[#efece6] bg-[#faf9f5] px-3 py-2.5">
+            <Search className="h-4 w-4 shrink-0 text-[#0d5c4d]" aria-hidden="true" />
             <div className="min-w-0 flex-1">
-              <p className="text-xs font-semibold text-slate-200">Courses & materials</p>
-              <p className="truncate text-[11px] text-slate-500">
+              <p className="text-xs font-semibold text-[#141413]">Courses &amp; materials</p>
+              <p className="truncate text-[11px] text-[#73716b]">
                 {query ? `Results for “${query}”` : "Type after @ to filter"}
               </p>
             </div>
           </div>
 
           {isLoading ? (
-            <div className="flex min-h-24 items-center justify-center gap-2 px-4 py-6 text-sm text-slate-400" role="status">
-              <Loader2 className="h-4 w-4 animate-spin text-cyan-400 motion-reduce:animate-none" aria-hidden="true" />
+            <div className="flex min-h-24 items-center justify-center gap-2 px-4 py-6 text-sm text-[#5c5b57]" role="status">
+              <Loader2 className="h-4 w-4 animate-spin text-[#0d5c4d] motion-reduce:animate-none" aria-hidden="true" />
               Loading materials…
             </div>
           ) : error ? (
             <div className="flex min-h-28 flex-col items-center justify-center gap-3 px-4 py-5 text-center" role="alert">
-              <p className="text-sm text-amber-200">{error}</p>
+              <p className="text-sm text-amber-800">{error}</p>
               <button
                 type="button"
                 onClick={onRetry}
-                className="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/10 px-4 text-sm text-slate-200 transition-colors hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+                className="inline-flex min-h-10 items-center gap-2 rounded-full border border-[#dcd8ce] bg-white px-4 text-sm text-[#141413] transition-colors hover:bg-[#f7f6f2] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0d5c4d]/30"
               >
                 <RefreshCw className="h-4 w-4" aria-hidden="true" />
                 Try again
@@ -213,14 +214,14 @@ export function MentionPopover({
             </div>
           ) : references.length === 0 ? (
             <div className="flex min-h-28 flex-col items-center justify-center gap-2 px-4 py-5 text-center" role="status">
-              <p className="text-sm text-slate-300">
+              <p className="text-sm text-[#5c5b57]">
                 {query ? `No materials match “${query}”.` : "No ready materials or courses yet."}
               </p>
               {!query && (
                 <Link
                   href="/materials"
                   onClick={onDismiss}
-                  className="inline-flex min-h-11 items-center text-sm font-medium text-cyan-400 hover:text-cyan-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+                  className="inline-flex min-h-10 items-center text-sm font-medium text-[#0d5c4d] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0d5c4d]/30"
                 >
                   Upload a material
                 </Link>
@@ -252,16 +253,17 @@ export function MentionPopover({
                     onMouseEnter={() => onActiveIndexChange(index)}
                     onMouseDown={(event) => event.preventDefault()}
                     onClick={() => onSelect(reference)}
-                    className={`flex min-h-12 w-full min-w-0 items-center gap-3 px-3 py-2 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-cyan-400 ${
-                      index === activeIndex ? "bg-[#242424]" : "hover:bg-[#1c1c1c]"
-                    }`}
+                    className={cn(
+                      "flex min-h-12 w-full min-w-0 items-center gap-3 px-3 py-2 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#0d5c4d]",
+                      index === activeIndex ? "bg-[#eaf4f1]/70" : "hover:bg-[#faf9f5]"
+                    )}
                   >
-                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white/[0.04] text-cyan-400">
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#cfe5dd] bg-[#eaf4f1] text-[#0d5c4d]">
                       {isCourse ? <BookOpen className="h-4 w-4" aria-hidden="true" /> : <FileText className="h-4 w-4" aria-hidden="true" />}
                     </span>
                     <span className="min-w-0 flex-1">
-                      <span className="block truncate text-sm font-medium text-slate-200">{reference.title}</span>
-                      <span className="block truncate text-[11px] text-slate-500">{metadata}</span>
+                      <span className="block truncate text-sm font-medium text-[#141413]">{reference.title}</span>
+                      <span className="block truncate text-[11px] text-[#73716b]">{metadata}</span>
                     </span>
                   </button>
                 );
@@ -269,12 +271,12 @@ export function MentionPopover({
             </div>
           )}
 
-          <div className="hidden shrink-0 items-center gap-2 border-t border-white/5 px-3 py-2 text-[10px] text-slate-500 sm:flex">
-            <kbd className="rounded border border-white/10 bg-white/5 px-1.5 py-0.5">↑↓</kbd>
+          <div className="hidden shrink-0 items-center gap-2 border-t border-[#efece6] bg-[#faf9f5] px-3 py-2 text-[10px] text-[#73716b] sm:flex">
+            <kbd className="rounded border border-[#dcd8ce] bg-white px-1.5 py-0.5">↑↓</kbd>
             <span>Navigate</span>
-            <kbd className="ml-1 rounded border border-white/10 bg-white/5 px-1.5 py-0.5">Enter</kbd>
+            <kbd className="ml-1 rounded border border-[#dcd8ce] bg-white px-1.5 py-0.5">Enter</kbd>
             <span>Select</span>
-            <kbd className="ml-1 rounded border border-white/10 bg-white/5 px-1.5 py-0.5">Esc</kbd>
+            <kbd className="ml-1 rounded border border-[#dcd8ce] bg-white px-1.5 py-0.5">Esc</kbd>
             <span>Close</span>
           </div>
         </motion.div>

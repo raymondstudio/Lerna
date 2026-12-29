@@ -4,14 +4,11 @@ import { useState, useEffect, Suspense } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { useSearchParams } from "next/navigation";
-import {
-  ArrowLeft,
-  CheckCircle2,
-  Zap,
-  Star,
-  Shield,
-} from "lucide-react";
+import { ArrowLeft, CheckCircle2, Shield, Star, Zap } from "lucide-react";
+import { LernaLogo } from "@/components/ui/lerna-logo";
+import { buttonVariants } from "@/components/ui/button";
 import { PaymentModal } from "@/components/payments/PaymentModal";
+import { cn } from "@/lib/utils";
 
 type Plan = "pro" | "premium";
 
@@ -23,10 +20,9 @@ const plans = [
     period: "",
     description: "Start learning with no commitment.",
     features: [
-      "Unlimited sign up",
-      "Limited AI usage",
-      "Upload documents",
-      "Persistent chat history",
+      "Cited AI tutor & @material scoping",
+      "Document uploads & persistent session history",
+      "Courses Hub, Pomodoro sessions & Quick Notes",
     ],
     cta: "Get started free",
     highlight: false,
@@ -39,11 +35,10 @@ const plans = [
     period: "/month",
     description: "The ultimate learning accelerator.",
     features: [
-      "Faster AI response times",
-      "More document uploads",
-      "Voice tutoring",
+      "Faster AI response times & larger quotas",
+      "More document uploads & past-question guides",
+      "Voice tutoring & Quiz Arena access",
       "Priority processing",
-      "Larger AI quota",
     ],
     cta: "Upgrade to Pro",
     highlight: true,
@@ -54,12 +49,12 @@ const plans = [
     name: "Premium",
     price: "₦9,900",
     period: "/month",
-    description: "For power users and heavy workloads.",
+    description: "For power users and heavy multi-course workloads.",
     features: [
-      "Highest AI quota",
-      "Priority realtime sync",
-      "Advanced analytics",
-      "Premium support",
+      "Highest AI & document storage quota",
+      "Priority realtime sync across devices",
+      "Advanced learning analytics",
+      "Priority support",
     ],
     cta: "Upgrade to Premium",
     highlight: false,
@@ -72,7 +67,6 @@ function PricingContent() {
   const [modalOpen, setModalOpen] = useState(false);
   const [selectedPlan, setSelectedPlan] = useState<Plan>("pro");
 
-  // Auto-open modal if ?upgrade=true or ?plan=pro/premium
   useEffect(() => {
     const upgrade = searchParams.get("upgrade");
     const plan = searchParams.get("plan") as Plan | null;
@@ -90,104 +84,86 @@ function PricingContent() {
   };
 
   return (
-    <div className="min-h-screen bg-[#0a0a0a] text-slate-200 font-body">
-      {/* Nav */}
-      <nav className="border-b border-white/5 bg-[#0a0a0a]/90 backdrop-blur-xl sticky top-0 z-40">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-3.5">
-          <Link href="/" className="flex items-center gap-2 text-slate-400 hover:text-white transition-colors text-sm font-medium">
+    <div className="min-h-screen bg-[#f7f6f2] text-[#141413]">
+      <nav className="sticky top-0 z-40 border-b border-[#e5e2da] bg-white/92 backdrop-blur-md">
+        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5">
+          <Link
+            href="/"
+            className="flex items-center gap-2 text-sm font-medium text-[#5c5b57] hover:text-[#141413] transition-colors"
+          >
             <ArrowLeft className="h-4 w-4" />
             Back to home
           </Link>
-          <Image
-            src="/assets/lerna-full-white.png"
-            alt="Lerna"
-            width={100}
-            height={28}
-            style={{ width: "auto", height: "auto" }}
-            className="h-8 object-contain"
-          />
+          <LernaLogo href="/" size="sm" />
           <Link
             href="/chat"
-            className="rounded-full bg-white text-[#0a0a0a] hover:bg-slate-100 px-4 h-8 text-xs font-semibold transition-all flex items-center"
+            className={cn(buttonVariants({ variant: "brand", size: "sm", pill: true }))}
           >
-            Open app
+            Open workspace
           </Link>
         </div>
       </nav>
 
-      {/* Hero */}
-      <section className="relative py-20 sm:py-28 px-5 text-center overflow-hidden">
-        <div className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 h-[350px] w-[600px] rounded-full bg-blue-500/6 blur-[100px]" />
-        <div className="relative z-10 mx-auto max-w-2xl">
-          <span className="mb-4 inline-block rounded-full border border-blue-500/20 bg-blue-500/8 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-blue-400">
+      <section className="px-5 py-16 sm:py-24 text-center">
+        <div className="mx-auto max-w-2xl">
+          <span className="inline-block rounded-full border border-[#cfe5dd] bg-[#eaf4f1] px-3.5 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-[#0d5c4d]">
             Pricing
           </span>
-          <h1 className="font-heading text-4xl sm:text-5xl font-normal tracking-tight text-white leading-[1.1] mb-5">
+          <h1 className="mt-4 font-editorial text-4xl sm:text-5xl font-normal tracking-tight text-[#141413] leading-[1.08]">
             Simple, transparent pricing
           </h1>
-          <p className="text-slate-400 text-lg leading-relaxed max-w-lg mx-auto">
-            Start for free. Upgrade when you&apos;re ready to unlock the full power of your AI tutor.
+          <p className="mx-auto mt-4 max-w-lg text-base leading-relaxed text-[#5c5b57]">
+            Start studying for free. Upgrade when you&apos;re ready to unlock higher quotas and faster processing.
           </p>
         </div>
       </section>
 
-      {/* Plans grid */}
-      <section className="pb-24 px-5">
+      <section className="px-5 pb-24">
         <div className="mx-auto max-w-5xl">
-          <div className="grid gap-5 md:grid-cols-3">
+          <div className="grid gap-6 md:grid-cols-3">
             {plans.map((plan) => (
               <div
                 key={plan.id}
-                className={`relative flex flex-col rounded-2xl border p-7 transition-all ${
-                  plan.highlight
-                    ? "border-blue-500/40 bg-[#111111]"
-                    : "border-white/8 bg-[#141414]"
-                }`}
+                className={cn(
+                  "relative flex flex-col rounded-3xl border card-3d p-7",
+                  plan.highlight && "border-[#0d5c4d] ring-1 ring-[#0d5c4d]/20"
+                )}
               >
                 {plan.highlight && (
-                  <div className="absolute -top-px left-1/2 -translate-x-1/2 rounded-b-xl bg-blue-600 px-4 py-1 text-[10px] font-bold uppercase tracking-widest text-white">
+                  <div className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-[#f5d90a] px-3.5 py-1 text-[10px] font-bold uppercase tracking-widest text-[#141413] shadow-sm">
                     Most Popular
                   </div>
                 )}
 
                 <div className="mb-6">
-                  {/* Icon */}
-                  <div
-                    className={`mb-4 flex h-9 w-9 items-center justify-center rounded-xl ${
-                      plan.id === "pro"
-                        ? "bg-blue-500/15"
-                        : plan.id === "premium"
-                        ? "bg-blue-500/10"
-                        : "bg-white/8"
-                    }`}
-                  >
+                  <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-xl bg-[#eaf4f1] text-[#0d5c4d]">
                     {plan.id === "pro" ? (
-                      <Zap className="h-4 w-4 text-blue-400" />
+                      <Zap className="h-4 w-4" />
                     ) : plan.id === "premium" ? (
-                      <Star className="h-4 w-4 text-blue-300" />
+                      <Star className="h-4 w-4" />
                     ) : (
-                      <Shield className="h-4 w-4 text-slate-400" />
+                      <Shield className="h-4 w-4" />
                     )}
                   </div>
 
-                  <h3 className="text-lg font-semibold text-white mb-1">{plan.name}</h3>
-                  <p className="text-sm text-slate-400 mb-5">{plan.description}</p>
+                  <h3 className="font-display text-lg font-semibold text-[#141413] mb-1">
+                    {plan.name}
+                  </h3>
+                  <p className="text-sm text-[#5c5b57] mb-5">{plan.description}</p>
 
-                  <div className="flex items-baseline gap-1 mb-6">
-                    <span className="text-3xl font-bold tracking-tight text-white">
+                  <div className="mb-6 flex items-baseline gap-1">
+                    <span className="font-editorial text-4xl font-normal tracking-tight text-[#141413] tabular-nums">
                       {plan.price}
                     </span>
                     {plan.period && (
-                      <span className="text-sm text-slate-500">{plan.period}</span>
+                      <span className="text-sm text-[#5c5b57]">{plan.period}</span>
                     )}
                   </div>
 
                   <ul className="space-y-2.5">
                     {plan.features.map((f) => (
-                      <li key={f} className="flex items-start gap-2 text-sm text-slate-300">
-                        <CheckCircle2
-                          className="mt-0.5 h-4 w-4 shrink-0 text-blue-400"
-                        />
+                      <li key={f} className="flex items-start gap-2 text-sm text-[#454440]">
+                        <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#0d5c4d]" />
                         {f}
                       </li>
                     ))}
@@ -199,14 +175,24 @@ function PricingContent() {
                     <button
                       type="button"
                       onClick={() => handleUpgradeClick(plan.id as Plan)}
-                      className="w-full rounded-xl py-3 text-sm font-semibold transition-all active:scale-[0.98] bg-blue-600 text-white hover:bg-blue-500"
+                      className={cn(
+                        buttonVariants({
+                          variant: plan.highlight ? "brand" : "primary",
+                          size: "lg",
+                          pill: true,
+                        }),
+                        "w-full"
+                      )}
                     >
                       {plan.cta}
                     </button>
                   ) : (
                     <Link
                       href="/chat"
-                      className="flex w-full items-center justify-center rounded-xl border border-white/10 bg-white/5 py-3 text-sm font-semibold text-slate-300 transition-all hover:border-white/20 hover:bg-white/8 hover:text-white"
+                      className={cn(
+                        buttonVariants({ variant: "secondary", size: "lg", pill: true }),
+                        "w-full"
+                      )}
                     >
                       {plan.cta}
                     </Link>
@@ -216,17 +202,16 @@ function PricingContent() {
             ))}
           </div>
 
-          {/* Trust note */}
           <div className="mt-10 flex flex-col items-center gap-2 text-center">
-            <p className="text-sm text-slate-500">
-              No automated billing. Manual bank transfer required. Upgrade activates within 24 hours after payment confirmation.
+            <p className="text-sm text-[#5c5b57]">
+              No automated recurring charges. Manual bank transfer verification activates within 24 hours after payment confirmation.
             </p>
-            <div className="flex items-center gap-4 text-xs text-slate-600 mt-1">
+            <div className="mt-1 flex items-center gap-4 text-xs text-[#73716b]">
               <span className="flex items-center gap-1.5">
-                <Shield className="h-3 w-3" />
+                <Shield className="h-3.5 w-3.5 text-[#0d5c4d]" />
                 Secure transfer
               </span>
-              <span className="h-3 w-px bg-white/10" />
+              <span className="h-3 w-px bg-[#dcd8ce]" />
               <span className="flex items-center gap-1.5">
                 <Image
                   src="/logos/m-logo.jpeg"
@@ -237,14 +222,13 @@ function PricingContent() {
                 />
                 Moniepoint MFB
               </span>
-              <span className="h-3 w-px bg-white/10" />
+              <span className="h-3 w-px bg-[#dcd8ce]" />
               <span>WhatsApp verified</span>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Payment Modal */}
       <PaymentModal
         isOpen={modalOpen}
         onClose={() => setModalOpen(false)}
@@ -258,8 +242,8 @@ export default function PricingPage() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen bg-[#0a0a0a] flex items-center justify-center">
-          <div className="h-8 w-8 rounded-full border-2 border-cyan-500 border-t-transparent animate-spin" />
+        <div className="min-h-screen bg-[#f7f6f2] flex items-center justify-center">
+          <div className="h-8 w-8 rounded-full border-2 border-[#0d5c4d] border-t-transparent animate-spin" />
         </div>
       }
     >

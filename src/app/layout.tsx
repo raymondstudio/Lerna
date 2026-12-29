@@ -3,62 +3,89 @@ import localFont from "next/font/local";
 import { Analytics } from "@vercel/analytics/next";
 import { Providers } from "@/components/providers";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
-import "highlight.js/styles/github-dark.css";
+import "highlight.js/styles/github.css";
 import "katex/dist/katex.min.css";
 import "./globals.css";
 
-const headingFont = localFont({
-  src: [
-    { path: "./fonts/InstrumentSerif-Regular.ttf", weight: "400", style: "normal" },
-    { path: "./fonts/InstrumentSerif-Italic.ttf", weight: "400", style: "italic" },
-  ],
+const plusJakarta = localFont({
+  src: "./fonts/PlusJakartaSans-Latin.woff2",
+  weight: "400 700",
   display: "swap",
-  variable: "--font-heading",
+  variable: "--font-jakarta",
 });
 
-const bodyFont = localFont({
-  src: "./fonts/space-grotesk-latin-wght-normal.woff2",
-  weight: "300 700",
+const newsreader = localFont({
+  src: [
+    { path: "./fonts/Newsreader-Regular.woff2", weight: "400 600", style: "normal" },
+    { path: "./fonts/Newsreader-Italic.woff2", weight: "400 600", style: "italic" },
+  ],
   display: "swap",
-  variable: "--font-body",
+  variable: "--font-newsreader",
+});
+
+const damion = localFont({
+  src: "./fonts/Damion-Regular.woff2",
+  weight: "400",
+  display: "swap",
+  variable: "--font-damion",
+});
+
+const jetbrainsMono = localFont({
+  src: "./fonts/JetBrainsMono-Latin.woff2",
+  weight: "400 600",
+  display: "swap",
+  variable: "--font-jetbrains-mono",
 });
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.uselerna.app"),
   title: {
     default: "Lerna AI | Understand your materials. Keep what you learn.",
-    template: "%s | Lerna AI"
+    template: "%s | Lerna AI",
   },
-  description: "Ask questions about your learning materials, save notes with study sessions, and reopen your work when you are ready to continue.",
-  keywords: ["AI tutor", "Lerna", "smart learning", "study app", "AI education", "PDF learning", "revision plans", "AI study buddy"],
+  description:
+    "Your complete AI study partner. Chat with your course materials, generate past-question study guides, solve assignments, challenge classmates in Quiz Arena, and keep every session organized.",
+  keywords: [
+    "AI tutor",
+    "Lerna",
+    "smart learning",
+    "study app",
+    "AI education",
+    "past question guides",
+    "quiz arena",
+    "assignment solver",
+    "flashcards",
+  ],
   authors: [{ name: "Raymond Iorliam" }],
   creator: "Raymond Iorliam",
   icons: {
-    icon: "/assets/lerna-logo-white-big.png",
-    shortcut: "/assets/lerna-logo-white-big.png",
-    apple: "/assets/lerna-logo-white-big.png",
+    icon: [{ url: "/icon.svg", type: "image/svg+xml" }],
+    shortcut: "/icon.svg",
+    apple: "/icon.svg",
   },
   openGraph: {
     type: "website",
     locale: "en_US",
     url: "https://www.uselerna.app",
     title: "Lerna AI | Understand your materials. Keep what you learn.",
-    description: "Ask questions about your learning materials and keep notes with your study sessions.",
+    description:
+      "Turn lecture notes, slides, and past papers into cited tutoring, study guides, quizzes, and live study battles.",
     siteName: "Lerna AI",
     images: [
       {
-        url: "https://www.uselerna.app/lerna-og-image.jpg",
+        url: "/assets/redesign/lerna-og-cover.png",
         width: 1200,
-        height: 630,
-        alt: "Lerna AI logo",
+        height: 675,
+        alt: "Lerna AI — Understand your materials. Keep what you learn.",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Lerna AI | Understand your materials. Keep what you learn.",
-    description: "Ask questions about your learning materials and keep notes with your study sessions.",
-    images: ["https://www.uselerna.app/lerna-og-image.jpg"],
+    description:
+      "Turn lecture notes, slides, and past papers into cited tutoring, study guides, quizzes, and live study battles.",
+    images: ["/assets/redesign/lerna-og-cover.png"],
   },
   alternates: {
     canonical: "https://www.uselerna.app",
@@ -69,7 +96,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0a0a0a",
+  themeColor: "#ffffff",
 };
 
 export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
@@ -77,7 +104,9 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
   let initialSession = null;
 
   try {
-    const { data: { user } } = await supabase.auth.getUser();
+    const {
+      data: { user },
+    } = await supabase.auth.getUser();
     if (user) {
       const { data } = await supabase.auth.getSession();
       initialSession = data.session;
@@ -89,8 +118,12 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
   }
 
   return (
-    <html lang="en" suppressHydrationWarning className="h-full bg-[#0a0a0a]">
-      <body className={`${headingFont.variable} ${bodyFont.variable} min-h-screen overflow-x-hidden bg-[#0a0a0a] font-body text-foreground antialiased`}>
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className={`${plusJakarta.variable} ${newsreader.variable} ${damion.variable} ${jetbrainsMono.variable} h-full bg-white text-[#141413] antialiased`}
+    >
+      <body className="min-h-screen overflow-x-hidden bg-white font-sans text-[#141413] antialiased selection:bg-[#eaf4f1] selection:text-[#0d5c4d]">
         <Providers initialSession={initialSession}>{children}</Providers>
         <Analytics />
       </body>

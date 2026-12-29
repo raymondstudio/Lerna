@@ -170,35 +170,35 @@ export function CourseMaterialsWorkspace({ initialPackId }: { initialPackId?: st
   const previewResearchNote = draft?.researchNote ?? savedPack?.research_note;
 
   return (
-    <div className="h-full overflow-y-auto bg-[#0a0a0a] px-4 py-6 text-white sm:px-6 sm:py-8">
+    <div className="h-full overflow-y-auto bg-[#faf9f5] px-4 py-6 text-[#1c2321] sm:px-6 sm:py-8">
       <div className="mx-auto max-w-6xl space-y-6">
-        <header className="flex flex-col gap-4 border-b border-white/10 pb-6 sm:flex-row sm:items-end sm:justify-between">
+        <header className="flex flex-col gap-4 border-b border-[#e3dfd5] pb-6 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="mb-2 text-xs font-semibold uppercase tracking-[0.18em] text-cyan-400">Study workspace</p>
-            <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">Past-question study guides</h1>
-            <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-400">
+            <p className="mb-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#0d5c4d]">Study workspace</p>
+            <h1 className="font-heading text-2xl font-bold tracking-tight sm:text-3xl text-[#1c2321]">Past-question study guides</h1>
+            <p className="mt-2 max-w-2xl text-sm leading-6 text-[#525d58]">
               Upload a past-question document to create a researched, source-cited study guide. Choose a course only if you decide to save it.
             </p>
           </div>
-          <Link href="/courses" className="text-sm font-medium text-cyan-300 underline-offset-4 hover:underline">
+          <Link href="/courses" className="text-sm font-semibold text-[#0d5c4d] underline-offset-4 hover:underline">
             Browse Courses Hub
           </Link>
         </header>
 
-        {actionError && <p role="alert" className="rounded-xl border border-red-500/30 bg-red-500/10 p-4 text-sm text-red-200">{actionError}</p>}
+        {actionError && <p role="alert" className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-800">{actionError}</p>}
 
         <div className="grid gap-6 lg:grid-cols-[minmax(20rem,0.8fr)_minmax(0,1.2fr)]">
           <section className="space-y-5">
-            <div className="rounded-2xl border border-white/10 bg-[#141414] p-5 sm:p-6">
-              <h2 className="text-base font-semibold">Upload past questions</h2>
-              <p className="mt-1 text-sm leading-6 text-slate-400">This upload is the only input used to generate a guide. Choose a destination course only if you decide to save it.</p>
+            <div className="card-3d rounded-2xl border border-[#e3dfd5] bg-white p-5 sm:p-6">
+              <h2 className="text-base font-semibold text-[#1c2321]">Upload past questions</h2>
+              <p className="mt-1 text-sm leading-6 text-[#525d58]">This upload is the only input used to generate a guide. Choose a destination course only if you decide to save it.</p>
 
               <div className="mt-5">
-                <label htmlFor="question-file" className="flex items-center gap-2 text-sm font-semibold text-slate-200">
-                  <FileUp className="h-4 w-4 text-cyan-400" aria-hidden="true" />
+                <label htmlFor="question-file" className="flex items-center gap-2 text-sm font-semibold text-[#1c2321]">
+                  <FileUp className="h-4 w-4 text-[#0d5c4d]" aria-hidden="true" />
                   Past-question document
                 </label>
-                <p id="question-file-help" className="mb-3 mt-1 text-xs leading-5 text-slate-500">
+                <p id="question-file-help" className="mb-3 mt-1 text-xs leading-5 text-[#646e69]">
                   PDF, DOCX, PPTX, TXT, PNG, JPEG, or WEBP; up to 20 MiB. Selecting a file does not upload or process it.
                 </p>
                 <input
@@ -213,11 +213,11 @@ export function CourseMaterialsWorkspace({ initialPackId }: { initialPackId?: st
                     setQuestionFile(event.target.files?.[0] ?? null);
                     setActionError(null);
                   }}
-                  className="block min-h-11 w-full cursor-pointer rounded-lg border border-white/10 bg-[#0a0a0a] text-sm text-slate-300 file:mr-3 file:min-h-11 file:border-0 file:bg-white/10 file:px-3 file:text-sm file:font-semibold file:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+                  className="block min-h-11 w-full cursor-pointer rounded-lg border border-[#e3dfd5] bg-[#faf9f5] text-sm text-[#414a46] file:mr-3 file:min-h-11 file:border-0 file:bg-[#e6f2ef] file:px-3 file:text-sm file:font-semibold file:text-[#0d5c4d] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0d5c4d]"
                 />
                 {questionFile && (
-                  <div className="mt-2 flex items-center justify-between gap-3 rounded-lg bg-white/5 px-3 py-2 text-sm">
-                    <span className="min-w-0 break-all text-slate-300">{questionFile.name}</span>
+                  <div className="mt-2 flex items-center justify-between gap-3 rounded-lg bg-[#faf9f5] border border-[#e3dfd5] px-3 py-2 text-sm">
+                    <span className="min-w-0 break-all text-[#1c2321]">{questionFile.name}</span>
                     <button
                       type="button"
                       aria-label="Remove selected question file"
@@ -226,7 +226,7 @@ export function CourseMaterialsWorkspace({ initialPackId }: { initialPackId?: st
                         setQuestionFile(null);
                         if (fileInputRef.current) fileInputRef.current.value = "";
                       }}
-                      className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md text-slate-300 hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+                      className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md text-[#525d58] hover:bg-[#efece6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0d5c4d]"
                     >
                       <X className="h-4 w-4" aria-hidden="true" />
                     </button>
@@ -234,46 +234,46 @@ export function CourseMaterialsWorkspace({ initialPackId }: { initialPackId?: st
                 )}
               </div>
 
-              <div className="mt-5 rounded-xl border border-cyan-400/15 bg-cyan-400/5 p-4 text-xs leading-5 text-slate-300">
+              <div className="mt-5 rounded-xl border border-[#0d5c4d]/20 bg-[#e6f2ef] p-4 text-xs leading-5 text-[#414a46]">
                 The file is sent for processing only after you click Generate. Images are sent to Gemini for text extraction. Extracted questions and retrieved excerpts are sent to Lerna’s configured AI provider to draft the guide; Wikipedia receives bounded keywords, not the full question text. The original file is not stored.
               </div>
               <button
                 type="button"
                 onClick={() => void generate()}
                 disabled={generating || saving || Boolean(draft) || !questionFile}
-                className="mt-5 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-cyan-400 px-4 text-sm font-bold text-slate-950 transition-colors hover:bg-cyan-300 disabled:cursor-not-allowed disabled:opacity-50"
+                className="btn-tactile-brand mt-5 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl px-4 text-sm font-bold text-white transition-colors disabled:cursor-not-allowed disabled:opacity-50"
               >
                 {generating
                   ? <><Loader2 className="h-4 w-4 animate-spin motion-reduce:animate-none" aria-hidden="true" />Researching and writing…</>
                   : <><BookMarked className="h-4 w-4" aria-hidden="true" />Generate from uploaded questions</>}
               </button>
-              <p className="mt-2 text-center text-xs text-slate-500">The result is a question-derived study aid, not an official or complete syllabus.</p>
+              <p className="mt-2 text-center text-xs text-[#646e69]">The result is a question-derived study aid, not an official or complete syllabus.</p>
             </div>
 
             {draft && (
-              <section className="rounded-2xl border border-cyan-400/20 bg-[#141414] p-5 sm:p-6" aria-labelledby="save-guide-heading">
-                <h2 id="save-guide-heading" className="text-base font-semibold">Save to Courses Hub</h2>
-                <p className="mt-1 text-sm text-slate-400">Saving is optional. Choose the destination course and title yourself.</p>
+              <section className="card-3d rounded-2xl border border-[#0d5c4d]/25 bg-white p-5 sm:p-6" aria-labelledby="save-guide-heading">
+                <h2 id="save-guide-heading" className="text-base font-semibold text-[#1c2321]">Save to Courses Hub</h2>
+                <p className="mt-1 text-sm text-[#525d58]">Saving is optional. Choose the destination course and title yourself.</p>
 
-                <label htmlFor="destination-course" className="mt-4 block text-sm font-medium text-slate-200">Destination course</label>
+                <label htmlFor="destination-course" className="mt-4 block text-sm font-medium text-[#1c2321]">Destination course</label>
                 <select
                   id="destination-course"
                   name="destinationCourse"
                   value={destinationCourseId}
                   onChange={(event) => setDestinationCourseId(event.target.value)}
                   disabled={loadingCourses || saving}
-                  className="mt-2 min-h-11 w-full rounded-lg border border-white/10 bg-[#0a0a0a] px-3 text-sm text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+                  className="mt-2 min-h-11 w-full rounded-lg border border-[#e3dfd5] bg-[#faf9f5] px-3 text-sm text-[#1c2321] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0d5c4d]"
                 >
                   <option value="">Choose a course</option>
                   {courses.map((course) => <option key={course.id} value={course.id}>{course.code} — {course.title}</option>)}
                 </select>
-                {loadingCourses && <p role="status" className="mt-2 text-xs text-slate-400">Loading courses…</p>}
+                {loadingCourses && <p role="status" className="mt-2 text-xs text-[#646e69]">Loading courses…</p>}
                 {!loadingCourses && courses.length === 0 && (
-                  <p className="mt-2 text-xs text-amber-200">No courses are available. Create one in <Link href="/courses" className="underline underline-offset-2">Courses Hub</Link> before saving.</p>
+                  <p className="mt-2 text-xs text-amber-800">No courses are available. Create one in <Link href="/courses" className="underline underline-offset-2">Courses Hub</Link> before saving.</p>
                 )}
 
-                <label htmlFor="guide-title" className="mt-4 block text-sm font-medium text-slate-200">Guide title</label>
-                <p className="mt-1 text-xs text-slate-500">Suggested: {draft.title}</p>
+                <label htmlFor="guide-title" className="mt-4 block text-sm font-medium text-[#1c2321]">Guide title</label>
+                <p className="mt-1 text-xs text-[#646e69]">Suggested: {draft.title}</p>
                 <input
                   id="guide-title"
                   name="guideTitle"
@@ -283,18 +283,18 @@ export function CourseMaterialsWorkspace({ initialPackId }: { initialPackId?: st
                   onChange={(event) => setDraftTitle(event.target.value)}
                   placeholder="Enter a title for this guide…"
                   autoComplete="off"
-                  className="mt-2 min-h-11 w-full rounded-lg border border-white/10 bg-[#0a0a0a] px-3 text-sm text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+                  className="mt-2 min-h-11 w-full rounded-lg border border-[#e3dfd5] bg-[#faf9f5] px-3 text-sm text-[#1c2321] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0d5c4d]"
                 />
                 <div className="mt-4 flex flex-col gap-2 sm:flex-row">
                   <button
                     type="button"
                     onClick={() => void saveDraft()}
                     disabled={saving || loadingCourses || !destinationCourseId || !draftTitle.trim()}
-                    className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-lg bg-emerald-400 px-4 text-sm font-bold text-slate-950 hover:bg-emerald-300 disabled:cursor-not-allowed disabled:opacity-50"
+                    className="btn-tactile-brand inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-lg px-4 text-sm font-bold text-white disabled:cursor-not-allowed disabled:opacity-50"
                   >
                     {saving ? <><Loader2 className="h-4 w-4 animate-spin motion-reduce:animate-none" aria-hidden="true" />Saving…</> : "Save to selected course"}
                   </button>
-                  <button type="button" onClick={discardDraft} className="min-h-11 rounded-lg border border-white/10 px-4 text-sm font-medium text-slate-200 hover:bg-white/5">
+                  <button type="button" onClick={discardDraft} className="btn-tactile-white min-h-11 rounded-lg px-4 text-sm font-medium text-[#414a46]">
                     Discard draft
                   </button>
                 </div>
@@ -302,7 +302,7 @@ export function CourseMaterialsWorkspace({ initialPackId }: { initialPackId?: st
             )}
 
             {savedPack && savedCourseId && (
-              <p role="status" className="rounded-xl border border-emerald-400/20 bg-emerald-400/5 p-4 text-sm text-emerald-100">
+              <p role="status" className="rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-900">
                 Saved to Courses Hub. <Link href={`/courses/${encodeURIComponent(savedCourseId)}`} className="font-semibold underline underline-offset-2">Open course</Link>
               </p>
             )}
@@ -310,17 +310,17 @@ export function CourseMaterialsWorkspace({ initialPackId }: { initialPackId?: st
 
           <section className="min-w-0" aria-label="Study guide preview">
             {loadingPack ? (
-              <p role="status" className="flex items-center gap-2 rounded-2xl border border-white/10 bg-[#141414] p-6 text-sm text-slate-400"><Loader2 className="h-4 w-4 animate-spin motion-reduce:animate-none" aria-hidden="true" />Loading saved guide…</p>
+              <p role="status" className="flex items-center gap-2 rounded-2xl border border-[#e3dfd5] bg-white p-6 text-sm text-[#646e69]"><Loader2 className="h-4 w-4 animate-spin motion-reduce:animate-none text-[#0d5c4d]" aria-hidden="true" />Loading saved guide…</p>
             ) : previewContent ? (
-              <article id="course-material-print" className="course-material-print rounded-2xl border border-white/10 bg-[#141414] p-5 sm:p-7">
-                <div className="course-material-no-print mb-5 flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
-                  <span role="status" aria-live="polite" className={`text-xs font-semibold uppercase tracking-wider ${draft ? "text-amber-300" : "text-emerald-300"}`}>
+              <article id="course-material-print" className="card-3d course-material-print rounded-2xl border border-[#e3dfd5] bg-white p-5 sm:p-7">
+                <div className="course-material-no-print mb-5 flex flex-wrap items-center justify-between gap-3 border-b border-[#e3dfd5] pb-4">
+                  <span role="status" aria-live="polite" className={`text-xs font-semibold uppercase tracking-wider ${draft ? "text-amber-700" : "text-emerald-700"}`}>
                     {draft ? "Unsaved generated guide" : "Saved study guide"}
                   </span>
                   <div className="flex flex-wrap gap-2">
-                    {draft && <button type="button" onClick={discardDraft} className="inline-flex min-h-10 items-center rounded-lg border border-white/10 px-3 text-sm font-medium text-slate-200 hover:bg-white/5">Discard draft</button>}
-                    {savedPack && <button type="button" onClick={startAnotherGuide} className="inline-flex min-h-10 items-center rounded-lg border border-white/10 px-3 text-sm font-medium text-slate-200 hover:bg-white/5">Create another</button>}
-                    <button type="button" onClick={() => window.print()} className="inline-flex min-h-10 items-center gap-2 rounded-lg bg-cyan-400 px-3 text-sm font-semibold text-slate-950 hover:bg-cyan-300">
+                    {draft && <button type="button" onClick={discardDraft} className="btn-tactile-white inline-flex min-h-10 items-center rounded-lg px-3 text-sm font-medium text-[#414a46]">Discard draft</button>}
+                    {savedPack && <button type="button" onClick={startAnotherGuide} className="btn-tactile-white inline-flex min-h-10 items-center rounded-lg px-3 text-sm font-medium text-[#414a46]">Create another</button>}
+                    <button type="button" onClick={() => window.print()} className="btn-tactile-brand inline-flex min-h-10 items-center gap-2 rounded-lg px-3 text-sm font-semibold text-white">
                       <Download className="h-4 w-4" aria-hidden="true" />Save as PDF
                     </button>
                   </div>
@@ -330,18 +330,18 @@ export function CourseMaterialsWorkspace({ initialPackId }: { initialPackId?: st
                   <ReactMarkdown remarkPlugins={[remarkGfm]}>{previewContent}</ReactMarkdown>
                 </div>
 
-                <section className="mt-8 border-t border-white/10 pt-5" aria-labelledby="guide-sources-heading">
-                  <h2 id="guide-sources-heading" className="text-base font-semibold">Sources and attributions</h2>
-                  <ol className="mt-3 list-decimal space-y-3 pl-5 text-sm leading-6 text-slate-300">
+                <section className="mt-8 border-t border-[#e3dfd5] pt-5" aria-labelledby="guide-sources-heading">
+                  <h2 id="guide-sources-heading" className="text-base font-semibold text-[#1c2321]">Sources and attributions</h2>
+                  <ol className="mt-3 list-decimal space-y-3 pl-5 text-sm leading-6 text-[#414a46]">
                     {previewSources.map((source) => (
                       <li key={source.id} id={`source-${source.id}`}>
                         <span className="font-semibold">[{source.id}]</span>{" "}
                         {source.url ? (
-                          <a href={source.url} target="_blank" rel="noopener noreferrer" className="break-words text-cyan-300 underline underline-offset-2">{source.title}</a>
+                          <a href={source.url} target="_blank" rel="noopener noreferrer" className="break-words text-[#0d5c4d] underline underline-offset-2">{source.title}</a>
                         ) : <span>{source.title}</span>}
-                        {source.locator && <span className="text-slate-400"> ({source.locator})</span>}
+                        {source.locator && <span className="text-[#646e69]"> ({source.locator})</span>}
                         {source.license && (
-                          <span className="text-slate-400"> — Wikipedia contributors;{" "}
+                          <span className="text-[#646e69]"> — Wikipedia contributors;{" "}
                             <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">{source.license}</a>
                           </span>
                         )}
@@ -349,19 +349,19 @@ export function CourseMaterialsWorkspace({ initialPackId }: { initialPackId?: st
                     ))}
                   </ol>
                   {previewSources.some((source) => source.type === "wikipedia") && (
-                    <p className="mt-4 text-xs leading-5 text-slate-500">
+                    <p className="mt-4 text-xs leading-5 text-[#646e69]">
                       Wikipedia article text is licensed under CC BY-SA 4.0. This guide includes original AI-generated explanations based on those sources; share adaptations under compatible terms where required. This is a question-derived study aid, not an official syllabus.
                     </p>
                   )}
-                  {previewResearchNote && <p className="mt-3 text-xs text-amber-300">{previewResearchNote}</p>}
+                  {previewResearchNote && <p className="mt-3 text-xs text-amber-800">{previewResearchNote}</p>}
                 </section>
               </article>
             ) : (
-              <div className="flex min-h-64 flex-col items-center justify-center rounded-2xl border border-dashed border-white/10 bg-[#111] p-6 text-center">
-                <BookMarked className="h-8 w-8 text-cyan-400" aria-hidden="true" />
-                <h2 className="mt-3 font-semibold">Your guide will appear here</h2>
-                <p className="mt-2 max-w-sm text-sm leading-6 text-slate-500">Upload a past-question document, then explicitly generate the researched guide.</p>
-                {generating && <p role="status" className="mt-4 inline-flex items-center gap-2 text-sm text-cyan-200"><Loader2 className="h-4 w-4 animate-spin motion-reduce:animate-none" aria-hidden="true" />Extracting questions, researching references, and drafting…</p>}
+              <div className="flex min-h-64 flex-col items-center justify-center rounded-2xl border border-dashed border-[#e3dfd5] bg-white p-6 text-center">
+                <BookMarked className="h-8 w-8 text-[#0d5c4d]" aria-hidden="true" />
+                <h2 className="mt-3 font-semibold text-[#1c2321]">Your guide will appear here</h2>
+                <p className="mt-2 max-w-sm text-sm leading-6 text-[#646e69]">Upload a past-question document, then explicitly generate the researched guide.</p>
+                {generating && <p role="status" className="mt-4 inline-flex items-center gap-2 text-sm text-[#0d5c4d]"><Loader2 className="h-4 w-4 animate-spin motion-reduce:animate-none" aria-hidden="true" />Extracting questions, researching references, and drafting…</p>}
               </div>
             )}
           </section>

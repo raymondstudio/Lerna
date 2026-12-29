@@ -10,7 +10,7 @@ export function ModeCard({ title, description, status }: Readonly<{ title: strin
             <CardTitle>{title}</CardTitle>
             <CardDescription className="mt-1">{description}</CardDescription>
           </div>
-          <Badge className="whitespace-nowrap border-white/10 bg-white/5 text-slate-200">{status}</Badge>
+          <Badge className="whitespace-nowrap border-[#e3dfd5] bg-[#faf9f5] text-[#1c2321]">{status}</Badge>
         </div>
       </CardHeader>
     </Card>

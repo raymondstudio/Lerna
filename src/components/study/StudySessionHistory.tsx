@@ -43,17 +43,17 @@ function OwnedStudySessionHistory({ onOpen }: { onOpen: (id: string) => void }) 
     return () => { abort.abort(); request.current?.abort(); };
   }, []);
   const requestPage = (before?: string) => { setLoading(true); setError(null); void load(before); };
-  return <section aria-labelledby="recent-study-sessions" className="w-full max-w-2xl rounded-2xl border border-white/10 bg-[#141414] p-5">
-    <h2 id="recent-study-sessions" className="text-sm font-semibold text-white">Your study sessions</h2>
-    {loading && !sessions.length && <p role="status" className="mt-3 text-sm text-slate-400">Loading saved sessions…</p>}
-    {error && <div role="alert" className="mt-3 text-sm text-amber-300">{error} <button type="button" onClick={() => requestPage(sessions.length ? cursor ?? undefined : undefined)} className="underline">Retry</button></div>}
-    {!loading && !error && !sessions.length && <p className="mt-3 text-sm text-slate-400">Your saved sessions will appear here. Start with a course above.</p>}
-    <ul className="mt-3 divide-y divide-white/5">{sessions.map(session => <li key={session.id}>
-      <button type="button" onClick={() => onOpen(session.id)} className="flex w-full items-center justify-between gap-3 rounded-lg px-2 py-3 text-left focus-visible:outline focus-visible:outline-cyan-400">
-        <span className="min-w-0"><span className="block truncate text-sm font-medium text-slate-200">{session.title}</span><span className="text-xs text-slate-400">{new Date(session.updatedAt).toLocaleString()} · {session.status === "completed" ? "Completed" : "In progress"}</span></span>
-        <span className="shrink-0 text-xs text-cyan-300">{session.status === "completed" ? "Review" : "Resume"}</span>
+  return <section aria-labelledby="recent-study-sessions" className="card-3d w-full max-w-2xl rounded-2xl border border-[#e3dfd5] bg-white p-5">
+    <h2 id="recent-study-sessions" className="text-sm font-semibold text-[#1c2321]">Your study sessions</h2>
+    {loading && !sessions.length && <p role="status" className="mt-3 text-sm text-[#646e69]">Loading saved sessions…</p>}
+    {error && <div role="alert" className="mt-3 text-sm text-amber-800">{error} <button type="button" onClick={() => requestPage(sessions.length ? cursor ?? undefined : undefined)} className="underline font-semibold">Retry</button></div>}
+    {!loading && !error && !sessions.length && <p className="mt-3 text-sm text-[#646e69]">Your saved sessions will appear here. Start with a course above.</p>}
+    <ul className="mt-3 divide-y divide-[#e3dfd5]/70">{sessions.map(session => <li key={session.id}>
+      <button type="button" onClick={() => onOpen(session.id)} className="flex w-full items-center justify-between gap-3 rounded-xl px-2.5 py-3 text-left transition-colors hover:bg-[#faf9f5] focus-visible:outline focus-visible:outline-[#0d5c4d]">
+        <span className="min-w-0"><span className="block truncate text-sm font-medium text-[#1c2321]">{session.title}</span><span className="text-xs text-[#646e69]">{new Date(session.updatedAt).toLocaleString()} · {session.status === "completed" ? "Completed" : "In progress"}</span></span>
+        <span className="shrink-0 text-xs font-semibold text-[#0d5c4d]">{session.status === "completed" ? "Review" : "Resume"}</span>
       </button>
     </li>)}</ul>
-    {cursor && <button type="button" disabled={loading} onClick={() => requestPage(cursor)} className="mt-3 rounded-lg border border-white/20 px-3 py-2 text-xs text-slate-300 disabled:opacity-40">{loading ? "Loading…" : "Load older sessions"}</button>}
+    {cursor && <button type="button" disabled={loading} onClick={() => requestPage(cursor)} className="btn-tactile-white mt-3 rounded-lg px-3 py-2 text-xs font-semibold text-[#1c2321] disabled:opacity-40">{loading ? "Loading…" : "Load older sessions"}</button>}
   </section>;
 }

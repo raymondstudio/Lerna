@@ -55,14 +55,14 @@ export class ChatErrorBoundary extends Component<ChatErrorBoundaryProps, ChatErr
     }
 
     return (
-      <div className="flex h-full min-h-0 items-center justify-center rounded-[1.75rem] border border-red-500/20 bg-red-500/10 p-6 text-center text-sm text-red-50">
+      <div className="flex h-full min-h-0 items-center justify-center rounded-[1.75rem] border border-red-200 bg-red-50 p-6 text-center text-sm text-red-900">
         <div className="max-w-md">
           <div className="flex items-center justify-center gap-2 font-semibold">
-            <AlertTriangle className="h-4 w-4" />
+            <AlertTriangle className="h-4 w-4 text-red-600" />
             Chat render issue
           </div>
-          <p className="mt-2 leading-6 text-red-100">The chat UI hit an error while rendering. You can reset the view and continue.</p>
-          <Button type="button" variant="outline" onClick={this.reset} className="mt-4 border-red-300/30 bg-white/5 text-red-50 hover:bg-white/10">
+          <p className="mt-2 leading-6 text-red-800">The chat UI hit an error while rendering. You can reset the view and continue.</p>
+          <Button type="button" variant="outline" onClick={this.reset} className="mt-4 border-red-200 bg-white text-red-800 hover:bg-red-100">
             <RotateCcw className="mr-2 h-4 w-4" />
             Reset view
           </Button>

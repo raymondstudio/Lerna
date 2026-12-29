@@ -7,11 +7,13 @@ export default async function ChatPage() {
   await requireUser("/chat");
 
   return (
-    <Suspense fallback={
-      <div className="flex-1 flex items-center justify-center bg-[#0a0a0a]">
-        <Loader2 className="w-8 h-8 text-cyan-500 animate-spin" />
-      </div>
-    }>
+    <Suspense
+      fallback={
+        <div className="flex flex-1 items-center justify-center bg-[#faf9f5]">
+          <Loader2 className="h-8 w-8 animate-spin text-[#0d5c4d]" />
+        </div>
+      }
+    >
       <StudyWorkspace />
     </Suspense>
   );

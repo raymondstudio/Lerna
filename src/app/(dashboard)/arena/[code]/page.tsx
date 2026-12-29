@@ -138,24 +138,24 @@ export default function ArenaBattlePage() {
 
   if (isLoading) {
     return (
-      <div className="h-full overflow-y-auto bg-[#0a0a0a] text-white flex flex-col items-center justify-center p-4">
-        <Loader2 className="h-7 w-7 text-cyan-400 animate-spin mb-3" />
-        <p className="text-xs text-slate-500">Connecting to battle room {code}…</p>
+      <div className="h-full overflow-y-auto bg-[#faf9f5] text-[#1c2321] flex flex-col items-center justify-center p-4">
+        <Loader2 className="h-7 w-7 text-[#0d5c4d] animate-spin mb-3" />
+        <p className="text-xs text-[#646e69]">Connecting to battle room {code}…</p>
       </div>
     );
   }
 
   if (error || !room) {
     return (
-      <div className="h-full overflow-y-auto bg-[#0a0a0a] text-white flex flex-col items-center justify-center p-4 space-y-4">
-        <div className="h-10 w-10 rounded-xl bg-red-500/10 border border-red-500/20 flex items-center justify-center text-red-400">
+      <div className="h-full overflow-y-auto bg-[#faf9f5] text-[#1c2321] flex flex-col items-center justify-center p-4 space-y-4">
+        <div className="h-10 w-10 rounded-xl bg-red-50 border border-red-200 flex items-center justify-center text-red-600">
           <AlertCircle className="h-5 w-5" />
         </div>
         <h2 className="text-lg font-bold">Room Not Found</h2>
-        <p className="text-xs text-slate-400 text-center max-w-sm">
+        <p className="text-xs text-[#525d58] text-center max-w-sm">
           {error instanceof Error ? error.message : "The room code does not exist or has expired."}
         </p>
-        <Button onClick={() => router.push("/arena")} className="bg-cyan-500 text-black font-semibold text-xs">
+        <Button onClick={() => router.push("/arena")} variant="primary" className="text-xs">
           Back to Arena
         </Button>
       </div>
@@ -169,21 +169,21 @@ export default function ArenaBattlePage() {
     const canStart = room.participants.length >= 2;
 
     return (
-      <div className="h-full overflow-y-auto bg-[#0a0a0a] font-body text-white">
+      <div className="h-full overflow-y-auto bg-[#faf9f5] font-body text-[#1c2321]">
         {/* Header */}
-        <div className="border-b border-white/5 bg-[#141414] shrink-0 sticky top-0 z-10">
+        <div className="border-b border-[#e3dfd5] bg-white shrink-0 sticky top-0 z-10">
           <div className="max-w-4xl mx-auto px-6 py-5 flex items-center justify-between">
             <Button
               variant="ghost"
               onClick={() => router.push("/arena")}
-              className="text-xs text-slate-400 hover:text-white flex items-center gap-1.5 p-0 h-auto"
+              className="text-xs text-[#525d58] hover:text-[#1c2321] flex items-center gap-1.5 p-0 h-auto"
             >
               <ChevronLeft className="h-4 w-4" />
               Arena Hub
             </Button>
             <div className="flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse" />
-              <span className="text-xs font-semibold text-cyan-400 uppercase tracking-wider">
+              <span className="w-2 h-2 rounded-full bg-[#0d5c4d] animate-pulse" />
+              <span className="text-xs font-semibold text-[#0d5c4d] uppercase tracking-wider">
                 Lobby Waiting Room
               </span>
             </div>
@@ -192,31 +192,31 @@ export default function ArenaBattlePage() {
 
         <div className="max-w-2xl mx-auto px-6 py-10 space-y-6">
           {/* Room Code Banner */}
-          <div className="bg-[#141414] border border-white/5 rounded-2xl p-6 text-center space-y-4">
+          <div className="card-3d bg-white border border-[#e3dfd5] rounded-2xl p-6 text-center space-y-4">
             <div>
-              <h1 className="text-xl font-bold text-white">{room.title}</h1>
-              <p className="text-xs text-slate-400 mt-1">
+              <h1 className="font-heading text-2xl font-bold text-[#1c2321]">{room.title}</h1>
+              <p className="text-xs text-[#525d58] mt-1">
                 Share this room code with 2 to 4 classmates to join:
               </p>
             </div>
 
-            <div className="inline-flex items-center gap-3 px-6 py-3 rounded-xl bg-[#0a0a0a] border border-white/10">
-              <span className="font-mono text-3xl font-black tracking-widest text-cyan-400">
+            <div className="inline-flex items-center gap-3 px-6 py-3 rounded-xl bg-[#faf9f5] border border-[#e3dfd5]">
+              <span className="font-mono text-3xl font-black tracking-widest text-[#0d5c4d]">
                 {room.code}
               </span>
               <button
                 onClick={handleCopyCode}
                 title="Copy Code"
-                className="p-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 transition-colors cursor-pointer"
+                className="p-1.5 rounded-lg bg-white border border-[#e3dfd5] hover:bg-[#e6f2ef] text-[#414a46] transition-colors cursor-pointer"
               >
-                {copied ? <Check className="h-4 w-4 text-green-400" /> : <Copy className="h-4 w-4" />}
+                {copied ? <Check className="h-4 w-4 text-emerald-600" /> : <Copy className="h-4 w-4" />}
               </button>
             </div>
 
             <div className="flex justify-center pt-1">
               <button
                 onClick={handleShareWhatsApp}
-                className="text-xs text-green-400 hover:text-green-300 flex items-center gap-1.5 transition-colors cursor-pointer"
+                className="text-xs font-medium text-emerald-700 hover:text-emerald-800 flex items-center gap-1.5 transition-colors cursor-pointer"
               >
                 <Share2 className="h-3.5 w-3.5" />
                 Share link on WhatsApp
@@ -226,7 +226,7 @@ export default function ArenaBattlePage() {
 
           {/* Participants */}
           <div className="space-y-3">
-            <div className="flex items-center justify-between text-xs font-semibold text-slate-400 px-1">
+            <div className="flex items-center justify-between text-xs font-semibold text-[#646e69] px-1">
               <span>Participants ({room.participants.length})</span>
               <span>Min 2 required</span>
             </div>
@@ -235,26 +235,26 @@ export default function ArenaBattlePage() {
               {room.participants.map((p) => (
                 <div
                   key={p.id}
-                  className="bg-[#141414] border border-white/5 rounded-xl px-4 py-3 flex items-center justify-between"
+                  className="card-3d bg-white border border-[#e3dfd5] rounded-xl px-4 py-3 flex items-center justify-between"
                 >
                   <div className="flex items-center gap-3">
-                    <div className="w-8 h-8 rounded-lg bg-cyan-500/10 flex items-center justify-center text-xs font-bold text-cyan-400 border border-cyan-500/20">
+                    <div className="w-8 h-8 rounded-lg bg-[#e6f2ef] flex items-center justify-center text-xs font-bold text-[#0d5c4d] border border-[#0d5c4d]/20">
                       {p.displayName.charAt(0).toUpperCase()}
                     </div>
                     <div>
-                      <span className="text-sm font-medium text-white">{p.displayName}</span>
+                      <span className="text-sm font-medium text-[#1c2321]">{p.displayName}</span>
                       {p.userId === room.hostId && (
-                        <span className="ml-2 text-[10px] bg-cyan-500/10 text-cyan-400 px-1.5 py-0.5 rounded font-mono border border-cyan-500/20">
+                        <span className="ml-2 text-[10px] bg-[#e6f2ef] text-[#0d5c4d] px-1.5 py-0.5 rounded font-mono border border-[#0d5c4d]/20">
                           HOST
                         </span>
                       )}
                       {p.userId === user?.id && (
-                        <span className="ml-1 text-[10px] text-slate-500">(You)</span>
+                        <span className="ml-1 text-[10px] text-[#646e69]">(You)</span>
                       )}
                     </div>
                   </div>
 
-                  <span className="text-xs text-green-400 flex items-center gap-1">
+                  <span className="text-xs font-medium text-emerald-700 flex items-center gap-1">
                     <CheckCircle2 className="h-3.5 w-3.5" />
                     Ready
                   </span>
@@ -264,8 +264,8 @@ export default function ArenaBattlePage() {
           </div>
 
           {/* Action Footer */}
-          <div className="bg-[#141414] border border-white/5 rounded-2xl p-5 flex items-center justify-between">
-            <div className="text-xs text-slate-400 space-y-0.5">
+          <div className="card-3d bg-white border border-[#e3dfd5] rounded-2xl p-5 flex items-center justify-between">
+            <div className="text-xs text-[#525d58] space-y-0.5">
               <p>{room.questionCount} Questions</p>
               <p>{Math.round(room.durationSeconds / 60)} Minutes Timer</p>
             </div>
@@ -274,7 +274,8 @@ export default function ArenaBattlePage() {
               <Button
                 onClick={() => startBattle()}
                 disabled={isStarting || !canStart}
-                className="bg-cyan-500 text-black font-semibold text-sm px-6 py-2.5 rounded-xl hover:bg-cyan-400 transition-colors disabled:opacity-50 flex items-center gap-2 cursor-pointer"
+                variant="primary"
+                className="text-sm px-6 py-2.5 rounded-xl transition-colors disabled:opacity-50 flex items-center gap-2 cursor-pointer"
               >
                 {isStarting ? (
                   <>
@@ -289,7 +290,7 @@ export default function ArenaBattlePage() {
                 )}
               </Button>
             ) : (
-              <div className="flex items-center gap-2 text-xs text-cyan-400">
+              <div className="flex items-center gap-2 text-xs font-medium text-[#0d5c4d]">
                 <Loader2 className="h-3.5 w-3.5 animate-spin" />
                 Waiting for host to start…
               </div>
@@ -311,23 +312,23 @@ export default function ArenaBattlePage() {
 
     const timerColor =
       remainingSeconds !== null && remainingSeconds < 20
-        ? "text-red-400"
+        ? "text-red-600"
         : remainingSeconds !== null && remainingSeconds < 60
-        ? "text-amber-400"
-        : "text-cyan-400";
+        ? "text-amber-600"
+        : "text-[#0d5c4d]";
 
     if (isSubmitted) {
       return (
-        <div className="h-full overflow-y-auto bg-[#0a0a0a] text-white flex flex-col items-center justify-center p-6 text-center space-y-4">
-          <div className="h-12 w-12 rounded-2xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-400">
+        <div className="h-full overflow-y-auto bg-[#faf9f5] text-[#1c2321] flex flex-col items-center justify-center p-6 text-center space-y-4">
+          <div className="h-12 w-12 rounded-2xl bg-[#e6f2ef] border border-[#0d5c4d]/20 flex items-center justify-center text-[#0d5c4d]">
             <CheckCircle2 className="h-6 w-6" />
           </div>
-          <h2 className="text-xl font-bold">Quiz Submitted!</h2>
-          <p className="text-xs text-slate-400 max-w-sm">
+          <h2 className="font-heading text-2xl font-bold">Quiz Submitted!</h2>
+          <p className="text-xs text-[#525d58] max-w-sm">
             Waiting for other participants to finish or the timer to expire.
           </p>
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#141414] border border-white/5 font-mono text-xs text-slate-300">
-            <Timer className="h-3.5 w-3.5 text-cyan-400" />
+          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white border border-[#e3dfd5] font-mono text-xs text-[#1c2321]">
+            <Timer className="h-3.5 w-3.5 text-[#0d5c4d]" />
             Time remaining: {formatTimer(remainingSeconds)}
           </div>
         </div>
@@ -335,17 +336,17 @@ export default function ArenaBattlePage() {
     }
 
     return (
-      <div className="h-full overflow-y-auto bg-[#0a0a0a] font-body text-white">
+      <div className="h-full overflow-y-auto bg-[#faf9f5] font-body text-[#1c2321]">
         {/* Top Sticky Bar */}
-        <div className="border-b border-white/5 bg-[#141414] shrink-0 sticky top-0 z-10">
+        <div className="border-b border-[#e3dfd5] bg-white shrink-0 sticky top-0 z-10">
           <div className="max-w-4xl mx-auto px-6 py-4 flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <div className="h-8 w-8 rounded-lg bg-cyan-500/10 flex items-center justify-center border border-cyan-500/20">
-                <Swords className="h-4 w-4 text-cyan-400" />
+              <div className="h-8 w-8 rounded-lg bg-[#e6f2ef] flex items-center justify-center border border-[#0d5c4d]/20">
+                <Swords className="h-4 w-4 text-[#0d5c4d]" />
               </div>
               <div>
-                <h1 className="text-sm font-semibold text-white truncate max-w-xs">{room.title}</h1>
-                <p className="text-[11px] text-slate-500">Question {currentQuestionIndex + 1} of {totalQ}</p>
+                <h1 className="text-sm font-semibold text-[#1c2321] truncate max-w-xs">{room.title}</h1>
+                <p className="text-[11px] text-[#646e69]">Question {currentQuestionIndex + 1} of {totalQ}</p>
               </div>
             </div>
 
@@ -358,8 +359,8 @@ export default function ArenaBattlePage() {
 
         <div className="max-w-3xl mx-auto px-6 py-8 space-y-6">
           {/* Opponent Progress Bar */}
-          <div className="bg-[#141414] border border-white/5 rounded-xl p-4 space-y-2">
-            <p className="text-[10px] font-semibold text-slate-400 uppercase tracking-wider">
+          <div className="card-3d bg-white border border-[#e3dfd5] rounded-xl p-4 space-y-2">
+            <p className="text-[10px] font-semibold text-[#646e69] uppercase tracking-wider">
               Live Progress
             </p>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
@@ -369,13 +370,13 @@ export default function ArenaBattlePage() {
 
                 return (
                   <div key={p.id} className="space-y-1">
-                    <div className="flex justify-between text-[11px] text-slate-300">
-                      <span className="truncate">{p.displayName}</span>
-                      <span className="font-mono text-slate-500">{count}/{totalQ}</span>
+                    <div className="flex justify-between text-[11px] text-[#414a46]">
+                      <span className="truncate font-medium">{p.displayName}</span>
+                      <span className="font-mono text-[#646e69]">{count}/{totalQ}</span>
                     </div>
-                    <div className="h-1 w-full bg-white/5 rounded-full overflow-hidden">
+                    <div className="h-1.5 w-full bg-[#e3dfd5] rounded-full overflow-hidden">
                       <div
-                        className="h-full bg-cyan-500 transition-all duration-300"
+                        className="h-full bg-[#0d5c4d] transition-all duration-300"
                         style={{ width: `${pPct}%` }}
                       />
                     </div>
@@ -388,13 +389,13 @@ export default function ArenaBattlePage() {
           {/* Current Question */}
           {currentQ && (
             <div className="space-y-4">
-              <div className="flex items-center justify-between text-xs text-slate-400">
+              <div className="flex items-center justify-between text-xs text-[#646e69]">
                 <span>Select one answer</span>
                 <button
                   type="button"
                   onClick={() => toggleFlag(currentQuestionIndex)}
-                  className={`flex items-center gap-1 text-xs cursor-pointer ${
-                    flaggedQuestions.has(currentQuestionIndex) ? "text-amber-400" : "text-slate-500 hover:text-slate-300"
+                  className={`flex items-center gap-1 text-xs cursor-pointer font-medium ${
+                    flaggedQuestions.has(currentQuestionIndex) ? "text-amber-600" : "text-[#646e69] hover:text-[#1c2321]"
                   }`}
                 >
                   <Bookmark className="h-3.5 w-3.5" />
@@ -403,8 +404,8 @@ export default function ArenaBattlePage() {
               </div>
 
               {/* Card */}
-              <div className="bg-[#141414] border border-white/5 rounded-2xl p-6 space-y-5">
-                <p className="text-base text-slate-200 leading-relaxed font-medium">
+              <div className="card-3d bg-white border border-[#e3dfd5] rounded-2xl p-6 space-y-5">
+                <p className="text-base text-[#1c2321] leading-relaxed font-medium">
                   {currentQ.question}
                 </p>
 
@@ -420,13 +421,13 @@ export default function ArenaBattlePage() {
                         onClick={() => handleSelectOption(currentQ.id, opt)}
                         className={`w-full flex items-start gap-3 rounded-xl px-4 py-3 text-left transition-colors cursor-pointer ${
                           isSelected
-                            ? "bg-cyan-500/20 border border-cyan-500/50 text-white font-medium"
-                            : "bg-[#1c1f26] border border-white/10 hover:border-cyan-500/40 hover:bg-[#202020] text-slate-300"
+                            ? "bg-[#e6f2ef] border border-[#0d5c4d] text-[#1c2321] font-medium"
+                            : "bg-[#faf9f5] border border-[#e3dfd5] hover:border-[#0d5c4d]/40 hover:bg-[#e6f2ef]/40 text-[#414a46]"
                         }`}
                       >
                         <span
-                          className={`w-5 h-5 rounded flex items-center justify-center text-xs font-bold ${
-                            isSelected ? "bg-cyan-500 text-black" : "bg-white/5 text-slate-400"
+                          className={`w-5 h-5 rounded flex items-center justify-center text-xs font-bold shrink-0 ${
+                            isSelected ? "bg-[#0d5c4d] text-white" : "bg-white border border-[#e3dfd5] text-[#525d58]"
                           }`}
                         >
                           {label}
@@ -439,7 +440,7 @@ export default function ArenaBattlePage() {
               </div>
 
               {/* Question Pills */}
-              <div className="flex flex-wrap items-center gap-1.5 p-3 rounded-xl bg-[#141414] border border-white/5">
+              <div className="flex flex-wrap items-center gap-1.5 p-3 rounded-xl bg-white border border-[#e3dfd5]">
                 {room.questions.map((q, idx) => {
                   const isAnswered = Boolean(answers[q.id]);
                   const isCurrent = idx === currentQuestionIndex;
@@ -451,12 +452,12 @@ export default function ArenaBattlePage() {
                       onClick={() => setCurrentQuestionIndex(idx)}
                       className={`w-7 h-7 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
                         isCurrent
-                          ? "bg-cyan-500 text-black font-bold"
+                          ? "bg-[#0d5c4d] text-white font-bold shadow-sm"
                           : isFlagged
-                          ? "bg-amber-500/20 border border-amber-500/40 text-amber-300"
+                          ? "bg-amber-100 border border-amber-300 text-amber-800"
                           : isAnswered
-                          ? "bg-white/10 text-cyan-300"
-                          : "bg-white/5 text-slate-400 hover:text-white"
+                          ? "bg-[#e6f2ef] text-[#0d5c4d] border border-[#0d5c4d]/25"
+                          : "bg-[#faf9f5] border border-[#e3dfd5] text-[#646e69] hover:text-[#1c2321]"
                       }`}
                     >
                       {idx + 1}
@@ -471,7 +472,7 @@ export default function ArenaBattlePage() {
                   variant="ghost"
                   disabled={currentQuestionIndex === 0}
                   onClick={() => setCurrentQuestionIndex((prev) => Math.max(0, prev - 1))}
-                  className="text-xs text-slate-400 hover:text-white flex items-center gap-1 p-0 h-auto cursor-pointer disabled:opacity-30"
+                  className="text-xs text-[#525d58] hover:text-[#1c2321] flex items-center gap-1 p-0 h-auto cursor-pointer disabled:opacity-30"
                 >
                   <ChevronLeft className="h-4 w-4" />
                   Previous
@@ -486,7 +487,7 @@ export default function ArenaBattlePage() {
                       })
                     }
                     disabled={isSubmitting}
-                    className="bg-green-600 hover:bg-green-500 text-white font-semibold text-xs px-4 py-2 rounded-xl cursor-pointer"
+                    className="bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs px-4 py-2 rounded-xl cursor-pointer"
                   >
                     {isSubmitting ? <Loader2 className="h-4 w-4 animate-spin" /> : "Submit Quiz"}
                   </Button>
@@ -494,7 +495,8 @@ export default function ArenaBattlePage() {
                   {currentQuestionIndex < totalQ - 1 && (
                     <Button
                       onClick={() => setCurrentQuestionIndex((prev) => Math.min(totalQ - 1, prev + 1))}
-                      className="bg-cyan-500 hover:bg-cyan-400 text-black font-semibold text-xs px-4 py-2 rounded-xl flex items-center gap-1 cursor-pointer"
+                      variant="primary"
+                      className="text-xs px-4 py-2 rounded-xl flex items-center gap-1 cursor-pointer"
                     >
                       Next
                       <ChevronRight className="h-4 w-4" />
@@ -521,21 +523,21 @@ export default function ArenaBattlePage() {
   const winner = sortedParticipants[0];
 
   return (
-    <div className="h-full overflow-y-auto bg-[#0a0a0a] font-body text-white">
+    <div className="h-full overflow-y-auto bg-[#faf9f5] font-body text-[#1c2321]">
       {/* Header */}
-      <div className="border-b border-white/5 bg-[#141414] shrink-0 sticky top-0 z-10">
+      <div className="border-b border-[#e3dfd5] bg-white shrink-0 sticky top-0 z-10">
         <div className="max-w-4xl mx-auto px-6 py-5 flex items-center justify-between">
           <Button
             variant="ghost"
             onClick={() => router.push("/arena")}
-            className="text-xs text-slate-400 hover:text-white flex items-center gap-1.5 p-0 h-auto"
+            className="text-xs text-[#525d58] hover:text-[#1c2321] flex items-center gap-1.5 p-0 h-auto"
           >
             <ChevronLeft className="h-4 w-4" />
             Arena Hub
           </Button>
           <div className="flex items-center gap-2">
-            <Trophy className="h-4 w-4 text-amber-400" />
-            <span className="text-xs font-semibold text-amber-400 uppercase tracking-wider">
+            <Trophy className="h-4 w-4 text-amber-600" />
+            <span className="text-xs font-semibold text-amber-700 uppercase tracking-wider">
               Battle Finished
             </span>
           </div>
@@ -544,9 +546,9 @@ export default function ArenaBattlePage() {
 
       <div className="max-w-3xl mx-auto px-6 py-10 space-y-6">
         {/* Results Card */}
-        <div className="bg-[#141414] border border-white/5 rounded-2xl p-6 text-center space-y-4">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-300 text-xs font-semibold uppercase">
-            <Crown className="h-3.5 w-3.5 text-amber-400" />
+        <div className="card-3d bg-white border border-[#e3dfd5] rounded-2xl p-6 text-center space-y-4">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#fef9c3] border border-[#f5d90a] text-[#7a6400] text-xs font-semibold uppercase">
+            <Crown className="h-3.5 w-3.5 text-amber-600" />
             Winner: {winner?.displayName}
           </div>
 
@@ -556,16 +558,16 @@ export default function ArenaBattlePage() {
                 key={p.id}
                 className={`p-4 rounded-xl border text-center space-y-2 ${
                   idx === 0
-                    ? "bg-amber-500/10 border-amber-500/30 text-white"
-                    : "bg-[#0a0a0a] border-white/5 text-slate-300"
+                    ? "bg-[#fefce8] border-[#f5d90a] text-[#1c2321]"
+                    : "bg-[#faf9f5] border-[#e3dfd5] text-[#414a46]"
                 }`}
               >
-                <p className="text-xs text-slate-400 font-mono">
+                <p className="text-xs text-[#646e69] font-mono">
                   {idx === 0 ? "🥇 1st Place" : idx === 1 ? "🥈 2nd Place" : "🥉 3rd Place"}
                 </p>
-                <p className="font-bold text-sm truncate">{p.displayName}</p>
-                <p className="text-2xl font-black text-white">{p.score}/{room.questionCount}</p>
-                <p className="text-[11px] text-slate-500">
+                <p className="font-bold text-sm truncate text-[#1c2321]">{p.displayName}</p>
+                <p className="text-2xl font-black text-[#1c2321]">{p.score}/{room.questionCount}</p>
+                <p className="text-[11px] text-[#646e69]">
                   {p.timeTakenSeconds ? `${Math.round(p.timeTakenSeconds)}s` : "--"}
                 </p>
               </div>
@@ -575,7 +577,7 @@ export default function ArenaBattlePage() {
 
         {/* Review Questions */}
         <div className="space-y-3">
-          <p className="text-xs font-semibold text-slate-400 uppercase tracking-wider">
+          <p className="text-xs font-semibold text-[#525d58] uppercase tracking-wider">
             Review Questions & Explanations
           </p>
 
@@ -585,17 +587,17 @@ export default function ArenaBattlePage() {
               const isCorrect = userChoice && q.correctAnswer && userChoice === q.correctAnswer;
 
               return (
-                <div key={q.id} className="bg-[#141414] border border-white/5 rounded-xl p-5 space-y-3">
+                <div key={q.id} className="card-3d bg-white border border-[#e3dfd5] rounded-xl p-5 space-y-3">
                   <div className="flex items-center justify-between text-xs">
-                    <span className="font-bold text-cyan-400">Question {idx + 1}</span>
+                    <span className="font-bold text-[#0d5c4d]">Question {idx + 1}</span>
                     {userChoice && (
-                      <span className={isCorrect ? "text-green-400" : "text-red-400"}>
+                      <span className={isCorrect ? "text-emerald-700 font-semibold" : "text-red-700 font-semibold"}>
                         {isCorrect ? "Correct" : "Incorrect"}
                       </span>
                     )}
                   </div>
 
-                  <p className="text-sm text-slate-200">{q.question}</p>
+                  <p className="text-sm font-medium text-[#1c2321]">{q.question}</p>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
                     {q.options.map((opt) => {
@@ -607,22 +609,22 @@ export default function ArenaBattlePage() {
                           key={opt}
                           className={`p-2.5 rounded-lg border flex items-center justify-between ${
                             isCorrectOpt
-                              ? "bg-green-500/10 border-green-500/40 text-green-300 font-medium"
+                              ? "bg-emerald-50 border-emerald-300 text-emerald-900 font-medium"
                               : isUserOpt
-                              ? "bg-red-500/10 border-red-500/40 text-red-300"
-                              : "bg-[#0a0a0a] border-white/5 text-slate-400"
+                              ? "bg-red-50 border-red-300 text-red-800"
+                              : "bg-[#faf9f5] border-[#e3dfd5] text-[#525d58]"
                           }`}
                         >
                           <span>{opt}</span>
-                          {isCorrectOpt && <Check className="h-3.5 w-3.5 text-green-400 shrink-0" />}
+                          {isCorrectOpt && <Check className="h-3.5 w-3.5 text-emerald-600 shrink-0" />}
                         </div>
                       );
                     })}
                   </div>
 
                   {q.explanation && (
-                    <div className="p-3 rounded-lg bg-cyan-500/5 border border-cyan-500/15 text-xs text-slate-300 leading-relaxed">
-                      <span className="text-cyan-400 font-semibold block mb-0.5">Explanation:</span>
+                    <div className="p-3 rounded-lg bg-[#e6f2ef] border border-[#0d5c4d]/20 text-xs text-[#414a46] leading-relaxed">
+                      <span className="text-[#0d5c4d] font-semibold block mb-0.5">Explanation:</span>
                       {q.explanation}
                     </div>
                   )}

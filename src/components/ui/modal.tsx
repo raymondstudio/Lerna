@@ -5,6 +5,7 @@ import { useHydrated } from "@/hooks/use-hydrated";
 import { createPortal } from "react-dom";
 import { X } from "lucide-react";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
+import { LernaLogo } from "@/components/ui/lerna-logo";
 
 interface ModalProps {
   isOpen: boolean;
@@ -91,7 +92,7 @@ export function Modal({ isOpen, onClose, children, title }: ModalProps) {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
-            className="absolute inset-0 bg-black/60 backdrop-blur-sm"
+            className="absolute inset-0 bg-[#141413]/28 backdrop-blur-[6px]"
           />
           <motion.div
             ref={dialogRef}
@@ -99,26 +100,32 @@ export function Modal({ isOpen, onClose, children, title }: ModalProps) {
             aria-modal="true"
             aria-labelledby={titleId}
             tabIndex={-1}
-            initial={reduceMotion ? { opacity: 1 } : { opacity: 0, scale: 0.95, y: 20 }}
+            initial={reduceMotion ? { opacity: 1 } : { opacity: 0, scale: 0.97, y: 12 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={reduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.95, y: 20 }}
-            transition={reduceMotion ? { duration: 0 } : { type: "spring", duration: 0.32, bounce: 0 }}
-            className="relative flex max-h-[calc(100dvh-1rem)] min-h-0 w-full max-w-md flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#0f1115] shadow-2xl sm:max-h-[calc(100dvh-2rem)]"
+            exit={reduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.97, y: 12 }}
+            transition={reduceMotion ? { duration: 0 } : { duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
+            className="relative flex max-h-[calc(100dvh-1rem)] min-h-0 w-full max-w-md flex-col overflow-hidden rounded-3xl border border-[#e5e2da] bg-white text-[#141413] shadow-[0_28px_70px_-18px_rgba(20,20,19,0.22),inset_0_1px_0_rgba(255,255,255,0.95)] sm:max-h-[calc(100dvh-2rem)]"
           >
-            <div className="flex min-h-14 shrink-0 items-center justify-between border-b border-white/5 bg-[#0f1115] px-4 sm:px-6">
-              <h2 id={titleId} className="font-heading text-sm font-medium text-white sm:text-base">
-                {title ?? "Lerna AI"}
-              </h2>
+            <div className="flex min-h-14 shrink-0 items-center justify-between border-b border-[#efece6] bg-[#faf9f5] px-5 sm:px-6">
+              {title ? (
+                <h2 id={titleId} className="font-display text-sm font-semibold text-[#141413] sm:text-base">
+                  {title}
+                </h2>
+              ) : (
+                <span id={titleId}>
+                  <LernaLogo href="" size="sm" />
+                </span>
+              )}
               <button
                 type="button"
                 onClick={onClose}
-                className="flex h-11 w-11 items-center justify-center rounded-full text-slate-400 transition-colors hover:bg-white/5 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+                className="flex h-9 w-9 items-center justify-center rounded-full text-[#5c5b57] transition-colors hover:bg-[#efece6] hover:text-[#141413] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0d5c4d]/30"
               >
-                <X className="h-5 w-5" aria-hidden="true" />
+                <X className="h-4 w-4" aria-hidden="true" />
                 <span className="sr-only">Close dialog</span>
               </button>
             </div>
-            <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-4 sm:p-6">
+            <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-5 sm:p-6">
               {children}
             </div>
           </motion.div>

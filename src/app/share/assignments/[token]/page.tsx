@@ -57,8 +57,8 @@ export default function PublicAssignmentPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#0a0a0a] flex flex-col items-center justify-center text-slate-400 space-y-3">
-        <Loader2 className="w-8 h-8 animate-spin text-cyan-400" />
+      <div className="min-h-screen bg-[#faf9f5] flex flex-col items-center justify-center text-[#525d58] space-y-3">
+        <Loader2 className="w-8 h-8 animate-spin text-[#0d5c4d]" />
         <p className="text-sm">Loading shared assignment...</p>
       </div>
     );
@@ -66,15 +66,15 @@ export default function PublicAssignmentPage() {
 
   if (error || !assignment) {
     return (
-      <div className="min-h-screen bg-[#0a0a0a] flex flex-col items-center justify-center p-6 text-center space-y-4 text-slate-200">
-        <div className="w-14 h-14 rounded-2xl bg-[#141414] border border-white/10 flex items-center justify-center text-slate-500">
+      <div className="min-h-screen bg-[#faf9f5] flex flex-col items-center justify-center p-6 text-center space-y-4 text-[#1c2321]">
+        <div className="w-14 h-14 rounded-2xl bg-white border border-[#e3dfd5] flex items-center justify-center text-[#646e69]">
           <Lock className="w-7 h-7" />
         </div>
-        <h2 className="text-xl font-bold text-white">Assignment Unavailable</h2>
-        <p className="text-sm text-slate-400 max-w-md">
+        <h2 className="font-heading text-xl font-bold text-[#1c2321]">Assignment Unavailable</h2>
+        <p className="text-sm text-[#525d58] max-w-md">
           {error || "This link may have been revoked by the owner or has expired."}
         </p>
-        <Button asChild className="bg-cyan-500 hover:bg-cyan-400 text-black font-semibold">
+        <Button asChild variant="primary">
           <Link href="/">Explore Lerna AI</Link>
         </Button>
       </div>
@@ -82,25 +82,25 @@ export default function PublicAssignmentPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#0a0a0a] text-slate-100 flex flex-col">
+    <div className="min-h-screen bg-[#faf9f5] text-[#1c2321] flex flex-col">
       {/* ── Public Top Bar ────────────────────────────────────────── */}
-      <header className="border-b border-white/5 bg-[#0a0a0a]/90 backdrop-blur-md px-4 sm:px-8 py-4 flex items-center justify-between">
+      <header className="border-b border-[#e3dfd5] bg-white/95 backdrop-blur-md px-4 sm:px-8 py-4 flex items-center justify-between">
         <div className="flex items-center gap-3">
           <Link href="/" className="flex items-center gap-2 group">
-            <span className="font-heading text-lg font-bold text-white tracking-tight">
-              Lerna<span className="text-cyan-400"> AI</span>
+            <span className="font-heading text-lg font-bold text-[#1c2321] tracking-tight">
+              Lerna<span className="text-[#0d5c4d]"> AI</span>
             </span>
-            <span className="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded bg-[#141414] text-slate-400 border border-white/10">
+            <span className="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded bg-[#faf9f5] text-[#525d58] border border-[#e3dfd5]">
               Shared Solution
             </span>
           </Link>
         </div>
 
         <div className="flex items-center gap-2">
-          <Button asChild size="sm" variant="outline" className="border-white/10 bg-[#141414] text-slate-300 hover:text-white text-xs">
+          <Button asChild size="sm" variant="outline" className="text-xs">
             <Link href="/?auth=login">Sign In</Link>
           </Button>
-          <Button asChild size="sm" className="bg-cyan-500 hover:bg-cyan-400 text-black font-semibold text-xs">
+          <Button asChild size="sm" variant="primary" className="text-xs">
             <Link href="/?auth=signup">Sign Up Free</Link>
           </Button>
         </div>
@@ -109,29 +109,29 @@ export default function PublicAssignmentPage() {
       {/* ── Main Content Area ──────────────────────────────────────── */}
       <main className="flex-1 max-w-4xl w-full mx-auto p-4 sm:p-6 lg:p-8 space-y-8">
         {/* Assignment Metadata Card */}
-        <div className="rounded-2xl border border-white/5 bg-[#141414] p-6 space-y-4">
+        <div className="card-3d rounded-2xl border border-[#e3dfd5] bg-white p-6 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2">
-              <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">
+              <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#e6f2ef] text-[#0d5c4d] border border-[#0d5c4d]/20">
                 {assignment.courses?.code || "General"}
               </span>
 
-              <span className="text-[11px] font-medium px-2 py-0.5 rounded-md bg-white/5 text-slate-300 border border-white/5">
+              <span className="text-[11px] font-medium px-2 py-0.5 rounded-md bg-[#faf9f5] text-[#414a46] border border-[#e3dfd5]">
                 {assignment.mode === "explain" ? "Explain Mode" : "Answer Mode"}
               </span>
             </div>
 
-            <span className="text-xs text-slate-500">
+            <span className="text-xs text-[#646e69]">
               Read-only verified publication
             </span>
           </div>
 
-          <h1 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
+          <h1 className="font-heading text-2xl sm:text-3xl font-bold text-[#1c2321] tracking-tight">
             {assignment.title}
           </h1>
 
           {assignment.description && (
-            <p className="text-sm text-slate-400 leading-relaxed">
+            <p className="text-sm text-[#525d58] leading-relaxed">
               {assignment.description}
             </p>
           )}
@@ -144,12 +144,12 @@ export default function PublicAssignmentPage() {
             .map((msg, index) => (
               <div
                 key={msg.id}
-                className="rounded-2xl border border-white/5 bg-[#141414] p-6 sm:p-8 shadow-sm space-y-4"
+                className="card-3d rounded-2xl border border-[#e3dfd5] bg-white p-6 sm:p-8 space-y-4"
               >
-                <div className="flex items-center justify-between border-b border-white/5 pb-3">
+                <div className="flex items-center justify-between border-b border-[#e3dfd5] pb-3">
                   <div className="flex items-center gap-2">
-                    <Sparkles className="w-4 h-4 text-cyan-400" />
-                    <span className="text-xs font-semibold uppercase tracking-wider text-cyan-400">
+                    <Sparkles className="w-4 h-4 text-[#0d5c4d]" />
+                    <span className="text-xs font-semibold uppercase tracking-wider text-[#0d5c4d]">
                       {index === 0 ? "Complete Worked Solution" : "Tutor Clarification"}
                     </span>
                   </div>

@@ -12,7 +12,11 @@ type ConversationActionsProps = {
   onRequestDelete: (conversationId: string, conversationTitle: string) => void;
 };
 
-export function ConversationActions({ conversationId, conversationTitle, onRequestDelete }: ConversationActionsProps) {
+export function ConversationActions({
+  conversationId,
+  conversationTitle,
+  onRequestDelete,
+}: ConversationActionsProps) {
   const mounted = useHydrated();
   const [menuOpen, setMenuOpen] = useState(false);
   const [position, setPosition] = useState({ top: 0, left: 0, ready: false });
@@ -33,9 +37,10 @@ export function ConversationActions({ conversationId, conversationTitle, onReque
     const menuHeight = menuRef.current?.offsetHeight ?? 48;
     const gap = 6;
     const roomBelow = viewportTop + viewportHeight - rect.bottom;
-    const top = roomBelow >= menuHeight + gap
-      ? rect.bottom + gap
-      : Math.max(viewportTop + 8, rect.top - menuHeight - gap);
+    const top =
+      roomBelow >= menuHeight + gap
+        ? rect.bottom + gap
+        : Math.max(viewportTop + 8, rect.top - menuHeight - gap);
     const left = Math.min(
       Math.max(viewportLeft + 8, rect.right - menuWidth),
       viewportLeft + viewportWidth - menuWidth - 8,
@@ -99,7 +104,7 @@ export function ConversationActions({ conversationId, conversationTitle, onReque
               animate={{ opacity: position.ready ? 1 : 0, scale: 1, y: 0 }}
               exit={reduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.97, y: -2 }}
               transition={{ duration: reduceMotion ? 0 : 0.1, ease: "easeOut" }}
-              className="fixed z-[45] w-52 rounded-xl border border-white/10 bg-[#181818] p-1.5 shadow-2xl shadow-black/40"
+              className="fixed z-[45] w-52 rounded-xl border border-[#e2dfd7] bg-white p-1.5 shadow-[0_16px_40px_-10px_rgba(20,20,19,0.18)]"
               style={{ top: position.top, left: position.left, visibility: position.ready ? "visible" : "hidden" }}
             >
               <button
@@ -110,7 +115,7 @@ export function ConversationActions({ conversationId, conversationTitle, onReque
                   triggerRef.current?.focus();
                   onRequestDelete(conversationId, conversationTitle);
                 }}
-                className="flex min-h-11 w-full items-center gap-2 rounded-lg px-3 text-left text-sm text-red-300 transition-colors hover:bg-red-500/10 hover:text-red-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-400"
+                className="flex min-h-10 w-full items-center gap-2 rounded-lg px-3 text-left text-sm text-rose-700 transition-colors hover:bg-rose-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500"
               >
                 <Trash2 className="h-4 w-4" aria-hidden="true" />
                 Delete conversation
@@ -134,13 +139,12 @@ export function ConversationActions({ conversationId, conversationTitle, onReque
           setPosition((current) => ({ ...current, ready: false }));
           setMenuOpen((current) => !current);
         }}
-        className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-slate-500 transition-colors hover:bg-white/5 hover:text-slate-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 md:h-8 md:w-8 md:opacity-0 md:group-hover/conversation:opacity-100 md:group-focus-within/conversation:opacity-100"
+        className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-[#8c8a82] transition-colors hover:bg-[#efece6] hover:text-[#141413] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0d5c4d]/30 md:h-7 md:w-7 md:opacity-0 md:group-hover/conversation:opacity-100 md:group-focus-within/conversation:opacity-100"
       >
         <MoreHorizontal className="h-4 w-4" aria-hidden="true" />
       </button>
 
       {portal}
-
     </>
   );
 }

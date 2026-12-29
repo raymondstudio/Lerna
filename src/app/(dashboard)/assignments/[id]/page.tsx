@@ -166,8 +166,8 @@ export default function AssignmentWorkspacePage() {
 
   if (loading) {
     return (
-      <div className="h-full bg-[#0a0a0a] flex flex-col items-center justify-center text-slate-400 space-y-3">
-        <Loader2 className="w-8 h-8 animate-spin text-cyan-400" />
+      <div className="h-full bg-[#faf9f5] flex flex-col items-center justify-center text-[#525d58] space-y-3">
+        <Loader2 className="w-8 h-8 animate-spin text-[#0d5c4d]" />
         <p className="text-sm">Opening assignment workspace...</p>
       </div>
     );
@@ -175,13 +175,13 @@ export default function AssignmentWorkspacePage() {
 
   if (error && !assignment) {
     return (
-      <div className="h-full bg-[#0a0a0a] flex flex-col items-center justify-center p-6 text-center space-y-4">
-        <AlertCircle className="w-12 h-12 text-red-400" />
-        <h2 className="text-xl font-bold text-white">Assignment Unavailable</h2>
-        <p className="text-sm text-slate-400 max-w-md">{error}</p>
+      <div className="h-full bg-[#faf9f5] flex flex-col items-center justify-center p-6 text-center space-y-4">
+        <AlertCircle className="w-12 h-12 text-red-600" />
+        <h2 className="font-heading text-xl font-bold text-[#1c2321]">Assignment Unavailable</h2>
+        <p className="text-sm text-[#525d58] max-w-md">{error}</p>
         <Link
           href="/assignments"
-          className="px-5 py-2.5 bg-cyan-500 hover:bg-cyan-400 text-black text-sm font-semibold rounded-xl transition-colors"
+          className="btn-tactile-brand px-5 py-2.5 text-white text-sm font-semibold rounded-xl transition-colors"
         >
           Back to Assignments
         </Link>
@@ -190,13 +190,13 @@ export default function AssignmentWorkspacePage() {
   }
 
   return (
-    <div className="h-full flex flex-col bg-[#0a0a0a] text-slate-100 overflow-hidden">
+    <div className="h-full flex flex-col bg-[#faf9f5] text-[#1c2321] overflow-hidden">
       {/* ── Top Workspace Bar ──────────────────────────────────────── */}
-      <header className="sticky top-0 z-30 border-b border-white/5 bg-[#0a0a0a]/90 backdrop-blur-md px-4 sm:px-6 py-3 flex items-center justify-between gap-4 shrink-0">
+      <header className="sticky top-0 z-30 border-b border-[#e3dfd5] bg-white/95 backdrop-blur-md px-4 sm:px-6 py-3 flex items-center justify-between gap-4 shrink-0">
         <div className="flex items-center gap-3 min-w-0">
           <Link
             href="/assignments"
-            className="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-white/5 transition-colors shrink-0"
+            className="p-2 rounded-xl text-[#525d58] hover:text-[#1c2321] hover:bg-[#efece6] transition-colors shrink-0"
             title="Back to assignments"
           >
             <ArrowLeft className="w-4 h-4" />
@@ -204,25 +204,25 @@ export default function AssignmentWorkspacePage() {
 
           <div className="min-w-0">
             <div className="flex items-center gap-2">
-              <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">
+              <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded bg-[#e6f2ef] text-[#0d5c4d] border border-[#0d5c4d]/20">
                 {assignment?.courses?.code || "GENERAL"}
               </span>
 
               {assignment?.status === "completed" && (
-                <span className="flex items-center gap-1 text-[11px] text-emerald-400 font-medium">
+                <span className="flex items-center gap-1 text-[11px] text-emerald-700 font-medium">
                   <CheckCircle2 className="w-3.5 h-3.5" />
                   <span>Solved</span>
                 </span>
               )}
               {assignment?.status === "processing" && (
-                <span className="flex items-center gap-1 text-[11px] text-cyan-400 font-medium">
+                <span className="flex items-center gap-1 text-[11px] text-[#0d5c4d] font-medium">
                   <Loader2 className="w-3.5 h-3.5 animate-spin" />
                   <span>Solving...</span>
                 </span>
               )}
             </div>
 
-            <h1 className="text-sm sm:text-base font-semibold text-white truncate mt-0.5">
+            <h1 className="text-sm sm:text-base font-semibold text-[#1c2321] truncate mt-0.5">
               {assignment?.title}
             </h1>
           </div>
@@ -231,14 +231,14 @@ export default function AssignmentWorkspacePage() {
         {/* Right Actions: Mode Switch & Share */}
         <div className="flex items-center gap-2.5 shrink-0">
           {/* Mode Switcher */}
-          <div className="hidden sm:flex items-center bg-[#141414] p-1 rounded-xl border border-white/10 text-xs">
+          <div className="hidden sm:flex items-center bg-[#faf9f5] p-1 rounded-xl border border-[#e3dfd5] text-xs">
             <button
               onClick={() => assignment?.mode !== "answer" && handleSwitchModeAndRegenerate("answer")}
               disabled={regenerating}
               className={`px-3 py-1.5 rounded-lg font-medium transition-all ${
                 assignment?.mode === "answer"
-                  ? "bg-cyan-500 text-black font-semibold"
-                  : "text-slate-400 hover:text-white"
+                  ? "bg-[#0d5c4d] text-white font-semibold shadow-sm"
+                  : "text-[#525d58] hover:text-[#1c2321]"
               }`}
             >
               Answer Mode
@@ -248,8 +248,8 @@ export default function AssignmentWorkspacePage() {
               disabled={regenerating}
               className={`px-3 py-1.5 rounded-lg font-medium transition-all ${
                 assignment?.mode === "explain"
-                  ? "bg-cyan-500 text-black font-semibold"
-                  : "text-slate-400 hover:text-white"
+                  ? "bg-[#0d5c4d] text-white font-semibold shadow-sm"
+                  : "text-[#525d58] hover:text-[#1c2321]"
               }`}
             >
               Explain Mode
@@ -258,9 +258,9 @@ export default function AssignmentWorkspacePage() {
 
           <button
             onClick={() => setShareModalOpen(true)}
-            className="flex items-center gap-1.5 px-3 py-1.5 bg-[#141414] hover:bg-[#1a1a1a] border border-white/10 text-white rounded-xl text-xs font-medium transition-colors"
+            className="btn-tactile-white flex items-center gap-1.5 px-3 py-1.5 text-[#1c2321] rounded-xl text-xs font-medium transition-colors"
           >
-            <Share2 className="w-3.5 h-3.5 text-cyan-400" />
+            <Share2 className="w-3.5 h-3.5 text-[#0d5c4d]" />
             <span className="hidden sm:inline">Share</span>
           </button>
         </div>
@@ -268,26 +268,26 @@ export default function AssignmentWorkspacePage() {
 
       {/* ── Extracted Questions Collapsible Drawer ─────────────────── */}
       {assignment?.extractedQuestions && assignment.extractedQuestions.length > 0 && (
-        <div className="border-b border-white/5 bg-[#141414] px-4 sm:px-6 py-2.5 shrink-0">
+        <div className="border-b border-[#e3dfd5] bg-[#f7f6f2] px-4 sm:px-6 py-2.5 shrink-0">
           <button
             onClick={() => setShowQuestions(!showQuestions)}
-            className="flex items-center justify-between w-full text-xs text-slate-400 hover:text-white transition-colors"
+            className="flex items-center justify-between w-full text-xs text-[#525d58] hover:text-[#1c2321] transition-colors"
           >
             <span className="flex items-center gap-2 font-medium">
-              <FileText className="w-3.5 h-3.5 text-cyan-400" />
+              <FileText className="w-3.5 h-3.5 text-[#0d5c4d]" />
               <span>Extracted Questions ({assignment.extractedQuestions.length})</span>
             </span>
             {showQuestions ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
           </button>
 
           {showQuestions && (
-            <div className="mt-3 pt-3 border-t border-white/5 space-y-2 max-h-56 overflow-y-auto pr-2 scrollbar-thin">
+            <div className="mt-3 pt-3 border-t border-[#e3dfd5] space-y-2 max-h-56 overflow-y-auto pr-2 scrollbar-thin">
               {assignment.extractedQuestions.map((q) => (
                 <div
                   key={q.id}
-                  className="rounded-xl border border-white/5 bg-[#0a0a0a] p-3 text-xs text-slate-200"
+                  className="rounded-xl border border-[#e3dfd5] bg-white p-3 text-xs text-[#1c2321]"
                 >
-                  <span className="font-semibold text-cyan-400 block mb-1">
+                  <span className="font-semibold text-[#0d5c4d] block mb-1">
                     Question {q.id}
                   </span>
                   <p className="line-clamp-2 leading-relaxed">{q.question}</p>
@@ -301,12 +301,12 @@ export default function AssignmentWorkspacePage() {
       {/* ── Main Conversation Stream ───────────────────────────────── */}
       <main className="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8 max-w-4xl w-full mx-auto space-y-6">
         {assignment?.status === "failed" && (
-          <div className="rounded-2xl border border-red-500/20 bg-red-500/10 p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div className="rounded-2xl border border-red-200 bg-red-50 p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
             <div className="flex items-center gap-3">
-              <AlertCircle className="w-5 h-5 text-red-400 shrink-0" />
+              <AlertCircle className="w-5 h-5 text-red-600 shrink-0" />
               <div>
-                <h4 className="text-sm font-semibold text-white">Solution Generation Incomplete</h4>
-                <p className="text-xs text-slate-300 mt-0.5">
+                <h4 className="text-sm font-semibold text-red-900">Solution Generation Incomplete</h4>
+                <p className="text-xs text-red-700 mt-0.5">
                   The AI solver encountered a temporary issue while processing your assignment.
                 </p>
               </div>
@@ -314,7 +314,7 @@ export default function AssignmentWorkspacePage() {
             <button
               onClick={handleRetryProcessing}
               disabled={regenerating}
-              className="flex items-center gap-1.5 px-4 py-2 bg-red-500 hover:bg-red-400 text-white text-xs font-semibold rounded-xl transition-colors shrink-0"
+              className="flex items-center gap-1.5 px-4 py-2 bg-red-600 hover:bg-red-700 text-white text-xs font-semibold rounded-xl transition-colors shrink-0"
             >
               <RotateCw className={`w-3.5 h-3.5 ${regenerating ? "animate-spin" : ""}`} />
               <span>Retry Solution</span>
@@ -330,7 +330,7 @@ export default function AssignmentWorkspacePage() {
               className={`flex gap-3 sm:gap-4 ${isUser ? "justify-end" : "justify-start"}`}
             >
               {!isUser && (
-                <div className="w-8 h-8 rounded-xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center shrink-0 text-cyan-400 mt-1">
+                <div className="w-8 h-8 rounded-xl bg-[#e6f2ef] border border-[#0d5c4d]/20 flex items-center justify-center shrink-0 text-[#0d5c4d] mt-1">
                   <Sparkles className="w-4 h-4" />
                 </div>
               )}
@@ -338,8 +338,8 @@ export default function AssignmentWorkspacePage() {
               <div
                 className={`rounded-2xl p-5 sm:p-6 max-w-3xl leading-relaxed text-sm ${
                   isUser
-                    ? "bg-cyan-500/10 border border-cyan-500/20 text-white rounded-br-sm"
-                    : "bg-[#141414] border border-white/5 text-slate-200 rounded-bl-sm shadow-sm w-full"
+                    ? "bg-[#16302B] text-white rounded-br-sm shadow-sm"
+                    : "card-3d bg-white border border-[#e3dfd5] text-[#1c2321] rounded-bl-sm w-full"
                 }`}
               >
                 {!isUser ? (
@@ -354,11 +354,11 @@ export default function AssignmentWorkspacePage() {
 
         {sendingFollowUp && (
           <div className="flex gap-3 justify-start">
-            <div className="w-8 h-8 rounded-xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center shrink-0 text-cyan-400">
+            <div className="w-8 h-8 rounded-xl bg-[#e6f2ef] border border-[#0d5c4d]/20 flex items-center justify-center shrink-0 text-[#0d5c4d]">
               <Loader2 className="w-4 h-4 animate-spin" />
             </div>
-            <div className="rounded-2xl p-4 bg-[#141414] border border-white/5 text-xs text-slate-400 flex items-center gap-2">
-              <Loader2 className="w-3.5 h-3.5 animate-spin text-cyan-400" />
+            <div className="rounded-2xl p-4 bg-white border border-[#e3dfd5] text-xs text-[#646e69] flex items-center gap-2 shadow-sm">
+              <Loader2 className="w-3.5 h-3.5 animate-spin text-[#0d5c4d]" />
               <span>Thinking and formulating response...</span>
             </div>
           </div>
@@ -368,7 +368,7 @@ export default function AssignmentWorkspacePage() {
       </main>
 
       {/* ── Follow-Up Input Footer ─────────────────────────────────── */}
-      <footer className="border-t border-white/5 bg-[#0a0a0a] p-4 shrink-0">
+      <footer className="border-t border-[#e3dfd5] bg-white p-4 shrink-0">
         <form
           onSubmit={(e) => {
             e.preventDefault();
@@ -382,13 +382,13 @@ export default function AssignmentWorkspacePage() {
             onChange={(e) => setFollowUpText(e.target.value)}
             placeholder="Ask a clarifying question or request deeper explanation on any step..."
             disabled={sendingFollowUp || assignment?.status === "processing"}
-            className="flex-1 bg-[#141414] border border-white/10 rounded-xl px-4 py-2.5 text-xs sm:text-sm text-white placeholder:text-slate-600 focus:outline-none focus:border-cyan-500/50 transition-colors disabled:opacity-50"
+            className="flex-1 bg-[#faf9f5] border border-[#e3dfd5] rounded-xl px-4 py-2.5 text-xs sm:text-sm text-[#1c2321] placeholder:text-[#828c87] focus:outline-none focus:border-[#0d5c4d] focus:bg-white transition-colors disabled:opacity-50"
           />
 
           <button
             type="submit"
             disabled={sendingFollowUp || !followUpText.trim() || assignment?.status === "processing"}
-            className="p-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-black transition-colors disabled:opacity-50 shrink-0"
+            className="btn-tactile-brand p-2.5 rounded-xl text-white transition-colors disabled:opacity-50 shrink-0"
             title="Send follow-up"
           >
             {sendingFollowUp ? (

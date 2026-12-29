@@ -2,12 +2,13 @@
 
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { LernaMascot } from "@/components/ui/lerna-mascot";
 
 const THINKING_STAGES = [
   "Thinking…",
-  "Analyzing context…",
-  "Synthesizing response…",
-  "Formulating explanation…",
+  "Reviewing your notes…",
+  "Synthesizing explanation…",
+  "Formatting response…",
 ];
 
 export function TypingIndicator() {
@@ -27,17 +28,19 @@ export function TypingIndicator() {
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: -4 }}
       transition={{ duration: 0.2 }}
-      className="flex w-full flex-col items-start my-2.5"
+      className="my-2 flex w-full items-center gap-3"
     >
-      <div className="flex items-center gap-2.5 py-1 text-slate-400 select-none">
-        {/* Subtle pulsing indicator */}
+      <div className="hidden shrink-0 sm:block">
+        <LernaMascot size="sm" mood="study" />
+      </div>
+
+      <div className="flex items-center gap-2.5 rounded-2xl border border-[#e6e3da] bg-white px-4 py-2.5 text-[#5c5b57] shadow-sm select-none">
         <span className="relative flex h-2 w-2">
-          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-50" />
-          <span className="relative inline-flex rounded-full h-2 w-2 bg-cyan-400" />
+          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#0d5c4d] opacity-50" />
+          <span className="relative inline-flex h-2 w-2 rounded-full bg-[#0d5c4d]" />
         </span>
 
-        {/* Thought state text */}
-        <div className="h-5 flex items-center overflow-hidden">
+        <div className="flex h-5 items-center overflow-hidden">
           <AnimatePresence mode="wait">
             <motion.span
               key={stageIndex}
@@ -45,7 +48,7 @@ export function TypingIndicator() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -3 }}
               transition={{ duration: 0.22, ease: "easeOut" }}
-              className="italic text-slate-400 font-normal text-sm md:text-[15px] tracking-wide"
+              className="text-sm font-normal italic tracking-wide text-[#5c5b57]"
             >
               {THINKING_STAGES[stageIndex]}
             </motion.span>

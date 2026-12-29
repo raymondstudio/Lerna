@@ -153,7 +153,7 @@ export function ChatContainer() {
 
   return (
     <div className="flex h-full min-h-[calc(100dvh-20rem)] w-full flex-col gap-4">
-      <div className="scrollbar-hide flex-1 overflow-y-auto rounded-[2rem] border border-white/10 bg-gradient-to-b from-white/[0.05] to-white/[0.02] p-4 shadow-glow sm:p-6">
+      <div className="scrollbar-hide flex-1 overflow-y-auto rounded-[2rem] border border-[#e3dfd5] bg-white p-4 shadow-soft-card sm:p-6">
         <div className="flex flex-col gap-4">
           {messages.map((msg) => (
             <ChatMessageComponent key={msg.id} message={msg} />
@@ -188,10 +188,10 @@ export function ChatContainer() {
                 type="button"
                 onClick={() => handleSend(prompt)}
                 disabled={loading}
-                className="group flex w-full items-center gap-4 py-3 text-left transition-colors disabled:pointer-events-none disabled:opacity-50"
+                className="group flex w-full items-center gap-4 rounded-xl px-2 py-3 text-left transition-colors hover:bg-[#e6f2ef]/50 disabled:pointer-events-none disabled:opacity-50"
               >
-                <Sparkles className="h-5 w-5 shrink-0 text-slate-400 group-hover:text-cyan-400" />
-                <span className="flex-1 truncate text-[15px] text-slate-300 group-hover:text-white">
+                <Sparkles className="h-5 w-5 shrink-0 text-[#646e69] group-hover:text-[#0d5c4d]" />
+                <span className="flex-1 truncate text-[15px] text-[#414a46] group-hover:text-[#1c2321]">
                   {prompt}
                 </span>
               </button>

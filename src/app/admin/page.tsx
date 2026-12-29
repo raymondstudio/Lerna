@@ -11,8 +11,8 @@ export default async function AdminPage() {
 
   return (
     <Suspense fallback={
-      <div className="h-screen w-full flex items-center justify-center bg-[#0a0a0a]">
-        <Loader2 className="w-8 h-8 text-cyan-500 animate-spin" />
+      <div className="h-screen w-full flex items-center justify-center bg-[#faf9f5]">
+        <Loader2 className="w-8 h-8 text-[#0d5c4d] animate-spin" />
       </div>
     }>
       <AdminDashboardShell />

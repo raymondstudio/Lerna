@@ -120,8 +120,8 @@ function PomodoroCircle({
       <div
         className={`px-4 py-1.5 rounded-full text-[10px] md:text-xs font-semibold uppercase tracking-widest ${
           mode === 'work'
-            ? 'bg-cyan-500/10 text-cyan-400 border border-cyan-500/20'
-            : 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20'
+            ? 'bg-[#e6f2ef] text-[#0d5c4d] border border-[#0d5c4d]/20'
+            : 'bg-emerald-50 text-emerald-700 border border-emerald-200'
         }`}
       >
         {mode === 'work' ? 'Focus Work' : 'Short Break'}
@@ -139,7 +139,7 @@ function PomodoroCircle({
             cy="110"
             r={CIRCLE_RADIUS}
             fill="none"
-            stroke="#ffffff08"
+            stroke="#e8e5dc"
             strokeWidth="10"
           />
           {/* Progress */}
@@ -148,7 +148,7 @@ function PomodoroCircle({
             cy="110"
             r={CIRCLE_RADIUS}
             fill="none"
-            stroke={mode === 'work' ? '#06b6d4' : '#10b981'}
+            stroke={mode === 'work' ? '#0d5c4d' : '#10b981'}
             strokeWidth="10"
             strokeLinecap="round"
             strokeDasharray={CIRCLE_CIRCUMFERENCE}
@@ -159,10 +159,10 @@ function PomodoroCircle({
 
         {/* Time Text */}
         <div className="absolute flex flex-col items-center gap-0.5 md:gap-1">
-          <span className="text-3xl md:text-5xl font-mono font-bold text-white tracking-tight tabular-nums">
+          <span className="text-3xl md:text-5xl font-mono font-bold text-[#1c2321] tracking-tight tabular-nums">
             {formatTime(seconds)}
           </span>
-          <span className="text-[9px] md:text-xs text-slate-500 uppercase tracking-widest">
+          <span className="text-[9px] md:text-xs text-[#646e69] uppercase tracking-widest">
             remaining
           </span>
         </div>
@@ -172,7 +172,7 @@ function PomodoroCircle({
       <div className="flex items-center gap-3">
         <button
           onClick={onStop}
-          className="flex items-center gap-1.5 px-3 md:px-4 py-1.5 md:py-2 rounded-xl border border-white/10 text-slate-400 hover:bg-[#202020] hover:text-white transition-all text-xs md:text-sm"
+          className="btn-tactile-white flex items-center gap-1.5 px-3 md:px-4 py-1.5 md:py-2 rounded-xl text-[#414a46] hover:text-[#1c2321] transition-all text-xs md:text-sm font-medium"
         >
           <Square size={13} />
           Reset
@@ -181,8 +181,8 @@ function PomodoroCircle({
           onClick={onPlayPause}
           className={`flex items-center gap-1.5 px-4 md:px-6 py-2 md:py-2.5 rounded-xl font-semibold text-xs md:text-sm transition-all ${
             mode === 'work'
-              ? 'bg-cyan-500 hover:bg-cyan-400 text-black'
-              : 'bg-emerald-500 hover:bg-emerald-400 text-black'
+              ? 'btn-tactile-brand text-white'
+              : 'bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm'
           }`}
         >
           {isRunning ? <Pause size={13} /> : <Play size={13} />}
@@ -211,8 +211,8 @@ function TopicTracker({
 
   return (
     <div className="flex flex-col gap-3">
-      <div className="flex items-center gap-2 text-sm font-semibold text-white">
-        <BookOpen size={15} className="text-cyan-400" />
+      <div className="flex items-center gap-2 text-sm font-semibold text-[#1c2321]">
+        <BookOpen size={15} className="text-[#0d5c4d]" />
         Topic Tracker
       </div>
 
@@ -224,12 +224,12 @@ function TopicTracker({
           onChange={(e) => setInput(e.target.value)}
           onKeyDown={(e) => e.key === 'Enter' && handleMark()}
           placeholder="Current topic..."
-          className="flex-1 bg-[#0a0a0a] border border-white/10 rounded-xl px-3 py-2 text-sm text-white placeholder-slate-600 focus:outline-none focus:border-cyan-500/50 transition-colors"
+          className="flex-1 bg-[#faf9f5] border border-[#e3dfd5] rounded-xl px-3 py-2 text-sm text-[#1c2321] placeholder-[#828c87] focus:outline-none focus:border-[#0d5c4d] focus:bg-white transition-colors"
         />
         <button
           onClick={handleMark}
           disabled={!input.trim()}
-          className="flex items-center gap-1 px-3 py-2 bg-cyan-500/10 border border-cyan-500/20 rounded-xl text-cyan-400 text-sm hover:bg-cyan-500/20 disabled:opacity-30 disabled:cursor-not-allowed transition-all"
+          className="flex items-center gap-1 px-3 py-2 bg-[#e6f2ef] border border-[#0d5c4d]/20 rounded-xl text-[#0d5c4d] font-medium text-sm hover:bg-[#d5ebe5] disabled:opacity-40 disabled:cursor-not-allowed transition-all"
         >
           <Plus size={14} />
           Mark
@@ -240,7 +240,7 @@ function TopicTracker({
       <div className="flex flex-col gap-1.5 max-h-48 overflow-y-auto pr-1">
         <AnimatePresence initial={false}>
           {topics.length === 0 && (
-            <p className="text-xs text-slate-600 italic px-1">
+            <p className="text-xs text-[#646e69] italic px-1">
               No topics marked yet.
             </p>
           )}
@@ -251,10 +251,10 @@ function TopicTracker({
               animate={{ opacity: 1, x: 0 }}
               exit={{ opacity: 0, x: 8 }}
               transition={{ duration: 0.2 }}
-              className="flex items-start gap-2 px-3 py-2 bg-[#0a0a0a] rounded-xl border border-white/5"
+              className="flex items-start gap-2 px-3 py-2 bg-[#faf9f5] rounded-xl border border-[#e3dfd5]"
             >
-              <CheckCircle2 size={14} className="text-cyan-500 mt-0.5 shrink-0" />
-              <span className="text-sm text-slate-300 leading-tight">{t}</span>
+              <CheckCircle2 size={14} className="text-[#0d5c4d] mt-0.5 shrink-0" />
+              <span className="text-sm text-[#414a46] leading-tight">{t}</span>
             </motion.div>
           ))}
         </AnimatePresence>
@@ -348,12 +348,12 @@ function InlineChat({
       <div className="flex-1 overflow-y-auto flex flex-col gap-5 px-1 pb-4 min-h-0 scrollbar-thin">
         {messages.length === 0 && (
           <div className="flex flex-col items-center justify-center h-full gap-3 text-center py-10">
-            <div className="w-12 h-12 rounded-2xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center">
-              <BookOpen size={20} className="text-cyan-400" />
+            <div className="w-12 h-12 rounded-2xl bg-[#e6f2ef] border border-[#0d5c4d]/20 flex items-center justify-center">
+              <BookOpen size={20} className="text-[#0d5c4d]" />
             </div>
             <div>
-              <p className="text-sm font-medium text-white">AI Study Assistant</p>
-              <p className="text-xs text-slate-500 mt-1 max-w-xs leading-relaxed">
+              <p className="text-sm font-semibold text-[#1c2321]">AI Study Assistant</p>
+              <p className="text-xs text-[#646e69] mt-1 max-w-xs leading-relaxed">
                 Ask anything related to your course. I&apos;m here to help you understand concepts, solve problems, and stay on track.
               </p>
             </div>
@@ -374,9 +374,9 @@ function InlineChat({
             animate={{ opacity: 1 }}
             className="flex justify-start"
           >
-            <div className="px-4 py-2.5 rounded-2xl rounded-bl-md bg-[#1a1a1a] border border-white/5 flex items-center gap-2">
-              <Loader2 size={14} className="text-cyan-400 animate-spin" />
-              <span className="text-xs text-slate-500">Thinking…</span>
+            <div className="px-4 py-2.5 rounded-2xl rounded-bl-md bg-white border border-[#e3dfd5] shadow-sm flex items-center gap-2">
+              <Loader2 size={14} className="text-[#0d5c4d] animate-spin" />
+              <span className="text-xs text-[#646e69]">Thinking…</span>
             </div>
           </motion.div>
         )}
@@ -384,7 +384,7 @@ function InlineChat({
       </div>
 
       {/* Input */}
-      <div className="flex gap-2 pt-3 border-t border-white/5 mt-2 shrink-0">
+      <div className="flex gap-2 pt-3 border-t border-[#e3dfd5] mt-2 shrink-0">
         <textarea
           value={input}
           onChange={(e) => setInput(e.target.value)}
@@ -396,12 +396,12 @@ function InlineChat({
           }}
           placeholder="Ask a question about this course…"
           rows={2}
-          className="flex-1 bg-[#0a0a0a] border border-white/10 rounded-xl px-3 py-2 text-sm text-white placeholder-slate-600 focus:outline-none focus:border-cyan-500/50 transition-colors resize-none"
+          className="flex-1 bg-white border border-[#e3dfd5] rounded-xl px-3.5 py-2.5 text-sm text-[#1c2321] placeholder-[#828c87] focus:outline-none focus:border-[#0d5c4d] transition-colors resize-none"
         />
         <button
           onClick={send}
           disabled={!input.trim() || isSending}
-          className="self-end px-3 py-2.5 bg-cyan-500 hover:bg-cyan-400 text-black rounded-xl disabled:opacity-30 disabled:cursor-not-allowed transition-all h-10 flex items-center justify-center shrink-0"
+          className="btn-tactile-brand self-end px-3.5 py-2.5 text-white rounded-xl disabled:opacity-40 disabled:cursor-not-allowed transition-all h-10 flex items-center justify-center shrink-0"
         >
           <Send size={16} />
         </button>
@@ -776,26 +776,26 @@ function StudySessionEditor() {
 
   if (authLoading) {
     return (
-      <div className="min-h-screen bg-[#0a0a0a] flex items-center justify-center">
-        <Loader2 size={28} className="text-cyan-500 animate-spin" />
+      <div className="min-h-screen bg-[#faf9f5] flex items-center justify-center">
+        <Loader2 size={28} className="text-[#0d5c4d] animate-spin" />
       </div>
     );
   }
 
   if (!user) return null;
-  if (sessionError) return <div className="flex h-full flex-col items-center justify-center gap-4 p-6 text-center">
-    <p role="alert" className="text-sm text-amber-300">{sessionError}</p>
-    <button type="button" onClick={() => setRestoreAttempt(attempt => attempt + 1)} className="rounded-lg bg-cyan-400 px-4 py-2 text-sm font-semibold text-black">Retry opening session</button>
-    <button type="button" onClick={() => router.push('/study')} className="text-sm text-slate-300 underline">All study sessions</button>
+  if (sessionError) return <div className="flex h-full flex-col items-center justify-center gap-4 bg-[#faf9f5] p-6 text-center text-[#1c2321]">
+    <p role="alert" className="text-sm text-amber-800">{sessionError}</p>
+    <button type="button" onClick={() => setRestoreAttempt(attempt => attempt + 1)} className="btn-tactile-brand rounded-lg px-4 py-2 text-sm font-semibold text-white">Retry opening session</button>
+    <button type="button" onClick={() => router.push('/study')} className="text-sm text-[#525d58] underline hover:text-[#1c2321]">All study sessions</button>
   </div>;
-  if (sessionLoading || (querySessionId && (sessionData?.id !== querySessionId || sessionOwnerId !== user.id))) return <div role="status" className="flex h-full items-center justify-center gap-3 p-6 text-sm text-slate-300"><Loader2 size={20} className="animate-spin text-cyan-400" />Opening saved session…</div>;
+  if (sessionLoading || (querySessionId && (sessionData?.id !== querySessionId || sessionOwnerId !== user.id))) return <div role="status" className="flex h-full items-center justify-center gap-3 bg-[#faf9f5] p-6 text-sm text-[#525d58]"><Loader2 size={20} className="animate-spin text-[#0d5c4d]" />Opening saved session…</div>;
 
   // ─── Render ────────────────────────────────────────────────────────────────
 
   return (
     
-      <div className="h-full w-full flex flex-col min-h-0 bg-[#0a0a0a] text-white">
-        {actionError && <div role="alert" className="shrink-0 border-b border-amber-500/30 bg-amber-500/10 px-4 py-3 text-sm text-amber-200">{actionError}</div>}
+      <div className="h-full w-full flex flex-col min-h-0 bg-[#faf9f5] text-[#1c2321]">
+        {actionError && <div role="alert" className="shrink-0 border-b border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-900">{actionError}</div>}
         <AnimatePresence mode="wait">
         {/* ═══════════════════════════════ SETUP PHASE ══════════════════════════ */}
         {phase === 'setup' && (
@@ -815,29 +815,29 @@ function StudySessionEditor() {
                 transition={{ delay: 0.1, duration: 0.3 }}
                 className="flex justify-center mb-8"
               >
-                <div className="w-20 h-20 rounded-3xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center">
-                  <Timer size={36} className="text-cyan-400" />
+                <div className="w-20 h-20 rounded-3xl bg-[#e6f2ef] border border-[#0d5c4d]/20 flex items-center justify-center shadow-sm">
+                  <Timer size={36} className="text-[#0d5c4d]" />
                 </div>
               </motion.div>
 
-              <h1 className="text-3xl font-bold text-center mb-2 tracking-tight">
+              <h1 className="font-heading text-3xl font-bold text-center mb-2 tracking-tight text-[#1c2321]">
                 Study Session
               </h1>
-              <p className="text-slate-400 text-center text-sm mb-10 leading-relaxed">
+              <p className="text-[#525d58] text-center text-sm mb-10 leading-relaxed">
                 Choose a course and start a focused Pomodoro session with AI assistance.
               </p>
 
               {/* Card */}
-              <div className="bg-[#141414] border border-white/5 rounded-3xl p-8 flex flex-col gap-6">
+              <div className="card-3d bg-white border border-[#e3dfd5] rounded-3xl p-8 flex flex-col gap-6">
                 {/* Course picker */}
                 <div className="flex flex-col gap-2">
-                  <label htmlFor="study-course" className="text-sm font-medium text-slate-300">
+                  <label htmlFor="study-course" className="text-sm font-medium text-[#1c2321]">
                     Select Course
                   </label>
                   {coursesLoading ? (
-                    <div className="w-full h-11 bg-white/5 animate-pulse rounded-xl border border-white/5" />
+                    <div className="w-full h-11 bg-[#efece6] animate-pulse rounded-xl border border-[#e3dfd5]" />
                   ) : courses.length === 0 ? (
-                    <p className="text-sm text-slate-500 italic">
+                    <p className="text-sm text-[#646e69] italic">
                       No courses found. Please enroll in a course first.
                     </p>
                   ) : (
@@ -846,7 +846,7 @@ function StudySessionEditor() {
                       disabled={starting}
                       value={selectedCourseId}
                       onChange={(e) => setSelectedCourseId(e.target.value)}
-                      className="w-full bg-[#0a0a0a] border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-cyan-500/50 transition-colors appearance-none cursor-pointer"
+                      className="w-full bg-[#faf9f5] border border-[#e3dfd5] rounded-xl px-4 py-3 text-sm text-[#1c2321] focus:outline-none focus:border-[#0d5c4d] focus:bg-white transition-colors appearance-none cursor-pointer"
                     >
                       {courses.map((c: Course) => (
                         <option key={c.id} value={c.id}>
@@ -858,18 +858,18 @@ function StudySessionEditor() {
                 </div>
 
                 {/* Session info */}
-                <div className="flex flex-col gap-2 px-4 py-3 bg-[#0a0a0a] rounded-2xl border border-white/5">
-                  <div className="flex items-center justify-between text-xs text-slate-500">
+                <div className="flex flex-col gap-2 px-4 py-3 bg-[#faf9f5] rounded-2xl border border-[#e3dfd5]">
+                  <div className="flex items-center justify-between text-xs text-[#646e69]">
                     <span>Work interval</span>
-                    <span className="text-slate-300 font-medium">25 minutes</span>
+                    <span className="text-[#1c2321] font-medium">25 minutes</span>
                   </div>
-                  <div className="flex items-center justify-between text-xs text-slate-500">
+                  <div className="flex items-center justify-between text-xs text-[#646e69]">
                     <span>Break interval</span>
-                    <span className="text-slate-300 font-medium">5 minutes</span>
+                    <span className="text-[#1c2321] font-medium">5 minutes</span>
                   </div>
-                  <div className="flex items-center justify-between text-xs text-slate-500">
+                  <div className="flex items-center justify-between text-xs text-[#646e69]">
                     <span>AI assistance</span>
-                    <span className="text-cyan-400 font-medium">Enabled</span>
+                    <span className="text-[#0d5c4d] font-semibold">Enabled</span>
                   </div>
                 </div>
 
@@ -877,7 +877,7 @@ function StudySessionEditor() {
                 <button
                   onClick={startSession}
                   disabled={!selectedCourseId || coursesLoading || starting}
-                  className="w-full py-3.5 bg-cyan-500 hover:bg-cyan-400 disabled:bg-cyan-500/30 disabled:cursor-not-allowed text-black font-semibold rounded-2xl transition-all text-sm flex items-center justify-center gap-2"
+                  className="btn-tactile-brand w-full py-3.5 disabled:opacity-40 disabled:cursor-not-allowed text-white font-semibold rounded-2xl transition-all text-sm flex items-center justify-center gap-2"
                 >
                   <Play size={16} />
                   {starting ? 'Starting…' : 'Start Session'}
@@ -899,13 +899,13 @@ function StudySessionEditor() {
             className="h-full w-full flex flex-col min-h-0 overflow-hidden"
           >
             {/* ── Header ── */}
-            <header className="flex flex-wrap items-center justify-between gap-3 px-4 py-4 border-b border-white/5 bg-[#141414] shrink-0">
+            <header className="flex flex-wrap items-center justify-between gap-3 px-4 py-4 border-b border-[#e3dfd5] bg-white shrink-0">
               <div className="flex items-center gap-3">
-                <div className="w-8 h-8 rounded-xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center">
-                  <Timer size={15} className="text-cyan-400" />
+                <div className="w-8 h-8 rounded-xl bg-[#e6f2ef] border border-[#0d5c4d]/20 flex items-center justify-center">
+                  <Timer size={15} className="text-[#0d5c4d]" />
                 </div>
                 {selectedCourse && (
-                  <div className="px-3 py-1 bg-[#0a0a0a] border border-white/10 rounded-full text-xs font-medium text-slate-300">
+                  <div className="px-3 py-1 bg-[#faf9f5] border border-[#e3dfd5] rounded-full text-xs font-medium text-[#1c2321]">
                     {selectedCourse.code} · {selectedCourse.title}
                   </div>
                 )}
@@ -913,8 +913,8 @@ function StudySessionEditor() {
 
               <div className="flex items-center gap-4">
                 {/* Elapsed */}
-                <div className="flex items-center gap-2 text-sm text-slate-400 font-mono">
-                  <div className="w-1.5 h-1.5 rounded-full bg-cyan-500 animate-pulse" />
+                <div className="flex items-center gap-2 text-sm text-[#525d58] font-mono">
+                  <div className="w-1.5 h-1.5 rounded-full bg-[#0d5c4d] animate-pulse" />
                   {formatTime(elapsedSeconds)}
                 </div>
 
@@ -922,7 +922,7 @@ function StudySessionEditor() {
                 <button
                   onClick={endSession}
                   disabled={ending}
-                  className="flex items-center gap-2 px-4 py-2 rounded-xl border border-red-500/40 text-red-400 hover:bg-red-500/10 transition-all text-sm font-medium"
+                  className="flex items-center gap-2 px-4 py-2 rounded-xl border border-red-200 bg-red-50 text-red-700 hover:bg-red-100 transition-all text-sm font-medium"
                 >
                   <Square size={14} />
                   {ending ? 'Saving session…' : 'End Session'}
@@ -931,13 +931,13 @@ function StudySessionEditor() {
             </header>
 
             {/* Mobile Tab Switcher */}
-            <div className="flex lg:hidden border-b border-white/5 bg-[#141414] shrink-0">
+            <div className="flex lg:hidden border-b border-[#e3dfd5] bg-white shrink-0">
               <button
                 onClick={() => setActiveTab('study')}
                 className={`flex-1 py-3 text-xs font-semibold uppercase tracking-wider border-b-2 transition-all ${
                   activeTab === 'study'
-                    ? 'border-cyan-500 text-cyan-400'
-                    : 'border-transparent text-slate-400 hover:text-slate-200'
+                    ? 'border-[#0d5c4d] text-[#0d5c4d]'
+                    : 'border-transparent text-[#646e69] hover:text-[#1c2321]'
                 }`}
               >
                 Focus & Assistant
@@ -946,8 +946,8 @@ function StudySessionEditor() {
                 onClick={() => setActiveTab('notes')}
                 className={`flex-1 py-3 text-xs font-semibold uppercase tracking-wider border-b-2 transition-all ${
                   activeTab === 'notes'
-                    ? 'border-cyan-500 text-cyan-400'
-                    : 'border-transparent text-slate-400 hover:text-slate-200'
+                    ? 'border-[#0d5c4d] text-[#0d5c4d]'
+                    : 'border-transparent text-[#646e69] hover:text-[#1c2321]'
                 }`}
               >
                 Notes & Tracker
@@ -958,11 +958,11 @@ function StudySessionEditor() {
             <div className="flex flex-1 overflow-hidden min-h-0">
               {/* ── Left/Main Panel ── */}
               <div className={cn(
-                "flex-1 flex flex-col md:flex-row overflow-hidden min-w-0 bg-[#0a0a0a]",
+                "flex-1 flex flex-col md:flex-row overflow-hidden min-w-0 bg-[#faf9f5]",
                 activeTab === 'study' ? "flex" : "hidden lg:flex"
               )}>
                 {/* Pomodoro */}
-                <div className="flex justify-center items-center py-4 md:py-8 px-4 md:px-6 border-b md:border-b-0 md:border-r border-white/5 shrink-0 bg-[#0c0c0c] w-full md:w-80">
+                <div className="flex justify-center items-center py-4 md:py-8 px-4 md:px-6 border-b md:border-b-0 md:border-r border-[#e3dfd5] shrink-0 bg-[#f7f6f2] w-full md:w-80">
                   <PomodoroCircle
                     seconds={pomSeconds}
                     totalSeconds={pomMode === 'work' ? WORK_SECONDS : BREAK_SECONDS}
@@ -979,17 +979,17 @@ function StudySessionEditor() {
 
                 {/* Inline Chat */}
                 <div className="flex-1 flex flex-col overflow-hidden px-4 md:px-6 pt-5 pb-4 min-h-0">
-                  <div className="flex items-center gap-2 text-sm font-semibold text-white mb-4 shrink-0">
-                    <BookOpen size={15} className="text-cyan-400" />
+                  <div className="flex items-center gap-2 text-sm font-semibold text-[#1c2321] mb-4 shrink-0">
+                    <BookOpen size={15} className="text-[#0d5c4d]" />
                     AI Study Assistant
                     {selectedCourse && (
-                      <span className="text-xs text-slate-500 font-normal">
+                      <span className="text-xs text-[#646e69] font-normal">
                         — scoped to {selectedCourse.code}
                       </span>
                     )}
                   </div>
                   <div className="flex-1 min-h-0 overflow-hidden flex flex-col">
-                    {historyCursor && <button type="button" disabled={historyLoading} onClick={() => { void loadOlderMessages(); }} className="mb-3 rounded-lg border border-white/15 px-3 py-2 text-xs text-slate-300">{historyLoading ? 'Loading…' : 'Load earlier messages'}</button>}
+                    {historyCursor && <button type="button" disabled={historyLoading} onClick={() => { void loadOlderMessages(); }} className="btn-tactile-white mb-3 rounded-lg px-3 py-2 text-xs font-medium text-[#1c2321]">{historyLoading ? 'Loading…' : 'Load earlier messages'}</button>}
                     <InlineChat
                       messages={chatMessages}
                       courseId={selectedCourseId}
@@ -1002,23 +1002,23 @@ function StudySessionEditor() {
 
               {/* ── Right Sidebar ── */}
               <aside className={cn(
-                "w-full lg:w-80 shrink-0 bg-[#141414] border-l border-white/5 flex flex-col gap-6 p-5 overflow-y-auto scrollbar-thin",
+                "w-full lg:w-80 shrink-0 bg-white border-l border-[#e3dfd5] flex flex-col gap-6 p-5 overflow-y-auto scrollbar-thin",
                 activeTab === 'notes' ? "flex" : "hidden lg:flex"
               )}>
                 <TopicTracker topics={topics} onAdd={addTopic} />
-                <div className="border-t border-white/5" />
+                <div className="border-t border-[#e3dfd5]" />
                 <QuickNotes notes={notesSave} disabled={ending} />
-                <div className="border-t border-white/5" />
+                <div className="border-t border-[#e3dfd5]" />
                 
                 {/* Course Materials List */}
                 <div className="flex flex-col gap-3">
-                  <div className="flex items-center justify-between text-sm font-semibold text-white">
+                  <div className="flex items-center justify-between text-sm font-semibold text-[#1c2321]">
                     <span className="flex items-center gap-2">
-                      <Paperclip size={15} className="text-cyan-400" />
+                      <Paperclip size={15} className="text-[#0d5c4d]" />
                       Course Materials
                     </span>
                     {selectedCourseId && (
-                      <label className="flex items-center gap-1 text-xs text-cyan-400 hover:text-cyan-300 cursor-pointer">
+                      <label className="flex items-center gap-1 text-xs font-semibold text-[#0d5c4d] hover:text-[#16302B] cursor-pointer">
                         <Plus size={12} />
                         Upload
                         <input
@@ -1032,14 +1032,14 @@ function StudySessionEditor() {
                     )}
                   </div>
                   {isUploading && (
-                    <div className="flex items-center gap-2 text-xs text-cyan-400 bg-cyan-500/5 border border-cyan-500/10 rounded-xl px-3 py-2">
+                    <div className="flex items-center gap-2 text-xs text-[#0d5c4d] bg-[#e6f2ef] border border-[#0d5c4d]/20 rounded-xl px-3 py-2">
                       <Loader2 size={12} className="animate-spin" />
                       Uploading document...
                     </div>
                   )}
                   <div className="flex flex-col gap-1.5 max-h-48 overflow-y-auto pr-1 scrollbar-thin">
                     {courseMaterials.length === 0 ? (
-                      <p className="text-xs text-slate-600 italic px-1">
+                      <p className="text-xs text-[#646e69] italic px-1">
                         No materials uploaded for this course.
                       </p>
                     ) : (
@@ -1047,13 +1047,13 @@ function StudySessionEditor() {
                         <div
                           key={mat.id}
                           onClick={() => handleViewMaterial(mat.id)}
-                          className="flex items-center justify-between px-3 py-2 bg-[#0a0a0a] rounded-xl border border-white/5 hover:border-white/10 cursor-pointer group/item transition-colors"
+                          className="flex items-center justify-between px-3 py-2 bg-[#faf9f5] rounded-xl border border-[#e3dfd5] hover:border-[#0d5c4d]/30 cursor-pointer group/item transition-colors"
                         >
                           <div className="flex items-center gap-2 truncate">
-                            <FileText size={14} className="text-slate-500 group-hover/item:text-cyan-400 shrink-0" />
-                            <span className="text-xs text-slate-300 truncate leading-none">{mat.file_name}</span>
+                            <FileText size={14} className="text-[#646e69] group-hover/item:text-[#0d5c4d] shrink-0" />
+                            <span className="text-xs text-[#414a46] truncate leading-none">{mat.file_name}</span>
                           </div>
-                          <span className="text-[10px] text-slate-600 group-hover/item:text-cyan-400 shrink-0 capitalize">{mat.status}</span>
+                          <span className="text-[10px] text-[#646e69] group-hover/item:text-[#0d5c4d] shrink-0 capitalize">{mat.status}</span>
                         </div>
                       ))
                     )}
@@ -1077,12 +1077,12 @@ function StudySessionEditor() {
             <div className="w-full max-w-2xl flex flex-col gap-6">
               {/* Header */}
               <div className="flex flex-col items-center gap-4 text-center mb-2">
-                <div className="w-16 h-16 rounded-3xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center">
-                  <Trophy size={28} className="text-cyan-400" />
+                <div className="w-16 h-16 rounded-3xl bg-[#e6f2ef] border border-[#0d5c4d]/20 flex items-center justify-center shadow-sm">
+                  <Trophy size={28} className="text-[#0d5c4d]" />
                 </div>
                 <div>
-                  <h1 className="text-3xl font-bold tracking-tight">Session Complete!</h1>
-                  <p className="text-slate-400 text-sm mt-1">
+                  <h1 className="font-heading text-3xl font-bold tracking-tight text-[#1c2321]">Session Complete!</h1>
+                  <p className="text-[#525d58] text-sm mt-1">
                     Here&apos;s a summary of your study session.
                   </p>
                 </div>
@@ -1109,29 +1109,29 @@ function StudySessionEditor() {
                 ].map(({ label, value, icon: Icon }) => (
                   <div
                     key={label}
-                    className="bg-[#141414] border border-white/5 rounded-2xl px-4 py-4 flex flex-col gap-1"
+                    className="card-3d bg-white border border-[#e3dfd5] rounded-2xl px-4 py-4 flex flex-col gap-1"
                   >
-                    <Icon size={16} className="text-cyan-400 mb-1" />
-                    <span className="text-lg font-bold text-white">{value}</span>
-                    <span className="text-xs text-slate-500">{label}</span>
+                    <Icon size={16} className="text-[#0d5c4d] mb-1" />
+                    <span className="text-lg font-bold text-[#1c2321]">{value}</span>
+                    <span className="text-xs text-[#646e69]">{label}</span>
                   </div>
                 ))}
               </div>
 
               {/* Topics list */}
               {topics.length > 0 && (
-                <div className="bg-[#141414] border border-white/5 rounded-2xl p-5 flex flex-col gap-3">
-                  <h2 className="text-sm font-semibold text-white flex items-center gap-2">
-                    <BookOpen size={14} className="text-cyan-400" />
+                <div className="card-3d bg-white border border-[#e3dfd5] rounded-2xl p-5 flex flex-col gap-3">
+                  <h2 className="text-sm font-semibold text-[#1c2321] flex items-center gap-2">
+                    <BookOpen size={14} className="text-[#0d5c4d]" />
                     Topics Covered
                   </h2>
                   <div className="flex flex-col gap-2">
                     {topics.map((t, i) => (
                       <div
                         key={i}
-                        className="flex items-center gap-2 text-sm text-slate-300"
+                        className="flex items-center gap-2 text-sm text-[#414a46]"
                       >
-                        <CheckCircle2 size={13} className="text-cyan-500 shrink-0" />
+                        <CheckCircle2 size={13} className="text-[#0d5c4d] shrink-0" />
                         {t}
                       </div>
                     ))}
@@ -1140,16 +1140,16 @@ function StudySessionEditor() {
               )}
 
               {/* Quick notes */}
-              <div className="bg-[#141414] border border-white/5 rounded-2xl p-5"><QuickNotes notes={notesSave} /></div>
+              <div className="card-3d bg-white border border-[#e3dfd5] rounded-2xl p-5"><QuickNotes notes={notesSave} /></div>
 
               {/* AI Summary */}
-              <div className="bg-[#141414] border border-white/5 rounded-2xl p-5 flex flex-col gap-3">
-                <h2 className="text-sm font-semibold text-white flex items-center gap-2">
-                  <BookOpen size={14} className="text-cyan-400" />
+              <div className="card-3d bg-white border border-[#e3dfd5] rounded-2xl p-5 flex flex-col gap-3">
+                <h2 className="text-sm font-semibold text-[#1c2321] flex items-center gap-2">
+                  <BookOpen size={14} className="text-[#0d5c4d]" />
                   AI Session Summary
                 </h2>
-                {summaryError && <p role="alert" className="text-xs text-amber-300">{summaryError}</p>}
-                {!summaryLoading && !aiSummary && sessionId && <button type="button" onClick={() => { void requestSummary(sessionId); }} className="self-start rounded-lg border border-cyan-500/40 px-3 py-2 text-xs text-cyan-300">{summaryError ? 'Retry AI summary' : 'Generate AI summary'}</button>}
+                {summaryError && <p role="alert" className="text-xs text-amber-800">{summaryError}</p>}
+                {!summaryLoading && !aiSummary && sessionId && <button type="button" onClick={() => { void requestSummary(sessionId); }} className="self-start rounded-lg border border-[#0d5c4d]/25 bg-[#e6f2ef] px-3 py-2 text-xs font-semibold text-[#0d5c4d]">{summaryError ? 'Retry AI summary' : 'Generate AI summary'}</button>}
                 <AnimatePresence mode="wait">
                   {summaryLoading ? (
                     <motion.div
@@ -1159,9 +1159,9 @@ function StudySessionEditor() {
                       exit={{ opacity: 0 }}
                       className="space-y-3 animate-pulse py-3"
                     >
-                      <div className="h-4 bg-white/10 rounded w-full" />
-                      <div className="h-4 bg-white/5 rounded w-5/6" />
-                      <div className="h-4 bg-white/5 rounded w-2/3" />
+                      <div className="h-4 bg-[#efece6] rounded w-full" />
+                      <div className="h-4 bg-[#f5f3ed] rounded w-5/6" />
+                      <div className="h-4 bg-[#f5f3ed] rounded w-2/3" />
                     </motion.div>
                   ) : (
                     <motion.p
@@ -1169,7 +1169,7 @@ function StudySessionEditor() {
                       initial={{ opacity: 0, y: 6 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ duration: 0.3 }}
-                      className="text-sm text-slate-300 leading-relaxed whitespace-pre-wrap"
+                      className="text-sm text-[#414a46] leading-relaxed whitespace-pre-wrap"
                     >
                       {aiSummary}
                     </motion.p>
@@ -1181,14 +1181,14 @@ function StudySessionEditor() {
               <div className="flex gap-3">
                 <button
                   onClick={resetToSetup}
-                  className="flex-1 py-3 bg-cyan-500 hover:bg-cyan-400 text-black font-semibold rounded-2xl transition-all text-sm flex items-center justify-center gap-2"
+                  className="btn-tactile-brand flex-1 py-3 text-white font-semibold rounded-2xl transition-all text-sm flex items-center justify-center gap-2"
                 >
                   <Play size={15} />
                   Start New Session
                 </button>
                 <button
                   onClick={() => { void leaveSession('/dashboard'); }}
-                  className="px-6 py-3 bg-[#141414] border border-white/10 text-slate-300 hover:bg-[#202020] hover:text-white rounded-2xl transition-all text-sm font-medium"
+                  className="btn-tactile-white px-6 py-3 text-[#1c2321] rounded-2xl transition-all text-sm font-medium"
                 >
                   Dashboard
                 </button>
@@ -1205,8 +1205,8 @@ function StudySessionEditor() {
 export default function StudyPage() {
   return (
     <Suspense fallback={
-      <div className="min-h-screen bg-[#0a0a0a] flex items-center justify-center">
-        <Loader2 size={28} className="text-cyan-500 animate-spin" />
+      <div className="min-h-screen bg-[#faf9f5] flex items-center justify-center">
+        <Loader2 size={28} className="text-[#0d5c4d] animate-spin" />
       </div>
     }>
       <StudyPageContent />
