@@ -34,7 +34,7 @@ describe("reserved provider boundary with synthetic SDK (zero network calls)", (
   });
   it("uncertain provider failure remains charged and never becomes a sample answer", async () => {
     fake.generate.mockRejectedValue(new Error("Synthetic lost acknowledgement"));
-    await expect(generateText("Fixture prompt")).rejects.toThrow("could not be confirmed");
+    await expect(generateText("Fixture prompt")).rejects.toThrow("failed before confirming a response");
     expect(fake.finalize).toHaveBeenCalledWith("unknown", expect.anything());
     expect(fake.generate).toHaveBeenCalledTimes(1); expect(fake.release).not.toHaveBeenCalled();
   });

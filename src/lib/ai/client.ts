@@ -78,6 +78,39 @@ function getFallbackChain(primary: AIProviderId, fallbackEnabled: boolean): AIPr
   return chain;
 }
 
+function getErrorStatus(error: unknown): number | undefined {
+  if (!error || typeof error !== "object" || !("status" in error)) return undefined;
+  return typeof error.status === "number" ? error.status : undefined;
+}
+
+function providerFailure(error: unknown, providerId: AIProviderId): OperationError {
+  const providerName = providerId === "xai" ? "xAI" : providerId === "groq" ? "Groq" : "Gemini";
+  const status = getErrorStatus(error);
+
+  if (status === 401 || status === 403) {
+    return new OperationError(`${providerName} rejected the server credentials or model access. Check provider configuration.`, 503);
+  }
+  if (status === 404) {
+    return new OperationError(`The configured ${providerName} model is unavailable. Check the model setting.`, 503);
+  }
+  if (status === 429) {
+    return new OperationError(`${providerName} quota or rate limit reached. Check provider quota and retry shortly.`, 429);
+  }
+  if (status !== undefined && status >= 500) {
+    return new OperationError(`${providerName} is temporarily unavailable (HTTP ${status}). Please retry shortly.`, 503);
+  }
+  if (status !== undefined) {
+    return new OperationError(`${providerName} rejected the generation request (HTTP ${status}). Check the configured model and request limits.`, 502);
+  }
+  if (error instanceof Error && error.name === "TimeoutError") {
+    return new OperationError(`${providerName} request timed out. Please retry shortly.`, 504);
+  }
+  if (error instanceof Error && error.name === "AbortError") {
+    return new OperationError("The tutoring request was cancelled.", 400);
+  }
+  return new OperationError(`${providerName} failed before confirming a response. Check the server logs for provider diagnostics.`, 502);
+}
+
 export async function generateText(
   prompt: string,
   options?: ProviderOptions
@@ -156,6 +189,7 @@ export async function generateText(
   let executedProviderId: AIProviderId = configuredProviders[0];
   let executedModel: string = getProviderModel(executedProviderId);
   let lastError: unknown = null;
+  let lastFailedProviderId = configuredProviders[0];
 
   for (const providerId of configuredProviders) {
     const provider = providers[providerId];
@@ -170,6 +204,7 @@ export async function generateText(
       break;
     } catch (err) {
       lastError = err;
+      lastFailedProviderId = providerId;
       console.warn(
         `[AI Client] Provider ${providerId} (${model}) failed: ${
           err instanceof Error ? err.message : String(err)
@@ -186,7 +221,7 @@ export async function generateText(
     if (lastError instanceof OperationError) {
       throw lastError;
     }
-    throw new OperationError("The tutoring request could not be confirmed. Please retry later.");
+    throw providerFailure(lastError, lastFailedProviderId);
   }
 
   let outcome: "succeeded" | "simulated" | "pending" = "succeeded";
